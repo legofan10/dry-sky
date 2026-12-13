@@ -116,7 +116,7 @@ Amended a third time at about 8:05 PM PT: Sai asked for Bali to be shown after S
 
 ## D19. The form answers are Sai's own text, fact-checked — Done (Sat 12 Dec 2026, about 8:20 PM PT)
 
-Sai wrote the project description and the background research themselves (in a "we" voice, with ChatGPT's help on wording) and asked for the final answers to be "like this". Their text now stands in `docs/SUBMISSION.md` sections 2 to 4 and, ready to paste, in `docs/FORM_ANSWERS.txt`. It was checked line by line against `docs/RESEARCH.md` and `docs/COMPETITORS.md`, and only these things were changed:
+Sai wrote the project description and the background research themselves (in a "we" voice, with ChatGPT's help on wording) and asked for the final answers to be "like this". Their text is the final answer for form fields 2 to 4 (kept in the submission kit, see D20). It was checked line by line against `docs/RESEARCH.md` and `docs/COMPETITORS.md`, and only these things were changed:
 
 - The video disclosure said the browser location was set to Ubud, Bali. That was true of an earlier take. The final video sets "Use my location" to the centre of Sammamish, Washington; Ubud and the Skokomish River are searched places.
 - "Rainfall measurements" became "rainfall data" where Dry Sky is meant, because the app uses weather-model output, not gauges.
@@ -125,7 +125,13 @@ Sai wrote the project description and the background research themselves (in a "
 - The 1.81 billion figure is marked as a modelled estimate.
 - "Three historical flooding scenarios" stays as scenarios (three places, two floods).
 - Added: the noon label in the Valencia replay, a "Testing Our Approach" section (replays, 664 ordinary days, the failed arrival-time test, where the thresholds come from, and the gap between the model's 256 mm and the measured 771.8 mm), and the AEMET source.
-- Claude is credited in both answers ("Built with Claude Code." in the description; the full role in the disclosure), next to Sai's own line about ChatGPT.
+- The AI tools are named in the "Tools and AI Disclosure" part of the research answer (see D20).
+
+## D20. The submission kit lives outside the repository; one-sentence AI credit — Done (Sat 12 Dec 2026, about 8:25 PM PT)
+
+Sai asked for `docs/SUBMISSION.md` to be taken out of the repository and for the AI credit to be short. The form answers, the voice-over script and the recording steps are working notes for the person submitting, not part of the tool, so they now live in Sai's project folder (`submission-kit/`, git-ignored). Earlier versions remain in the commit history, which stays complete as the rules require.
+
+The AI credit in the README and in the form is now one sentence: Claude Code (Anthropic) was used for the coding and for large web searches, and ChatGPT to help refine the written answers. It is shorter than before but still names every AI tool used and what it was used for, as the hackathon rules ask.
 
 ## Open questions
 

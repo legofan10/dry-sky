@@ -156,7 +156,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 ## Credits and declarations
 
-**AI tools.** The author used Claude (Anthropic), through Claude Code, as the tool for this project: the author chose the problem, wrote the prompts, set the rules and made each decision, and Claude wrote the code, tests and documentation and ran the web searches it was asked for, and recorded the demo video; ChatGPT helped the author refine the wording of the written form answers; every figure used here is listed with its source in [docs/RESEARCH.md](docs/RESEARCH.md).
+**AI tools.** Claude Code (Anthropic) was used for the coding and for large web searches, under the author's direction, and ChatGPT helped refine the wording of the written form answers; every figure used here is listed with its source in [docs/RESEARCH.md](docs/RESEARCH.md).
 
 **No earlier code.** Everything in this repository was written after the hackathon kickoff on 12 December 2026. The commit history is complete.
 

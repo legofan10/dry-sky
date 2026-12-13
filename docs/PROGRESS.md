@@ -62,10 +62,10 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 - [x] "How unusual is this?", official US warnings, upstream river gauges, watch list
 - [ ] Tested on Sai's iPhone
 - [x] README with sources, limits, AI and library credits
-- [x] Form answers final: Sai's own description (1,989 of 2,000 characters) and background research, fact-checked (D19); paste-ready in `docs/FORM_ANSWERS.txt`; timed video script in `docs/SUBMISSION.md`
+- [x] Form answers final: Sai's own description (1,989 of 2,000 characters) and background research, fact-checked (D19); kept with the timed video script in the submission kit, outside the repository (D20)
 - [x] False-alarm check for the Paiporta pin over 664 days (`npm run false-alarms`)
 - [x] Silent 2-minute demo video recorded from the live app (D18)
-- [ ] Sai records the voice over it and uploads it (steps in `docs/SUBMISSION.md`)
+- [ ] Sai records the voice over it and uploads it (steps in the submission kit)
 - [ ] Submission form sent
 
 ## Known risks

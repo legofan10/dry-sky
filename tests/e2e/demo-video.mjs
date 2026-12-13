@@ -32,7 +32,7 @@ const FRAMES = `${OUT}/frames`;
 rmSync(FRAMES, { recursive: true, force: true });
 mkdirSync(FRAMES, { recursive: true });
 
-/** The voice-over, sentence by sentence: [second it starts, second it ends, the words]. Also printed in docs/SUBMISSION.md. */
+/** The voice-over, sentence by sentence: [second it starts, second it ends, the words]. */
 const WORDS = [
   [0.5, 2.6, 'This is Dry Sky.'],
   [2.6, 6.6, 'A flash flood can arrive where it is not raining.'],
