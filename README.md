@@ -29,7 +29,12 @@ How many people this touches: about 1.81 billion people live where a 1-in-100-ye
    - the **wettest spot upstream**, with its distance and direction.
 4. It shows the rain hour by hour, and where in the basin it fell.
 5. It **replays real events** (Valencia 2024, Texas 2025) with archived data, next to what was actually measured and when things happened.
-6. It says plainly what it cannot know.
+6. **How unusual is this?** On request it ranks the basin's rain against about two years of the same weather model's archive for that basin ("more rain than on 712 of the 730 days on record"). A rank, not a flood probability.
+7. For pins in the **United States** it adds two official sources: warnings in effect at the pin and upstream (National Weather Service), and **measured river levels from the gauges that lie inside your watershed**, with the official flood level and how fast the level is changing.
+8. A **watch list**: the places you choose are re-checked every time you open the app and every half hour while it stays open.
+9. It says plainly what it cannot know.
+
+**Why no predicted flood depth or percentage?** Rain is how hard the tap is running. Depth also depends on the shape of the tub and the size of the drain: soil wetness, slope, the channel where you stand. We do not have those, so any depth or percentage would be invented. We show a rank, official warnings and real gauge readings instead.
 
 Think of a bathtub. A weather app tells you whether water is dripping on the drain. Dry Sky looks at the whole tub.
 
@@ -74,11 +79,13 @@ What this shows, honestly:
 ## What it must never be mistaken for
 
 - It never says a place is safe.
-- It shows rain, not floods. No depth, no extent, no arrival time.
+- It shows rain, not floods. No predicted depth, no extent, no arrival time, no flood probability.
 - It uses weather-model output, not measurements.
 - Watershed outlines are unreliable for very small basins, flat land, cities and karst.
 - It knows nothing about dams, snowmelt, storm surge, soil wetness or drains.
-- It has no alerts yet.
+- It cannot alert you while it is closed. The watch list only re-checks while the app is open; background alerts need a server.
+- Official warnings and river gauges are connected for the United States only so far.
+- "How unusual" compares with two years of model archive. That is far too short to call anything a "1-in-100-year" storm.
 - It does not replace official warnings.
 
 ## Is anyone else doing this? What we searched
@@ -94,7 +101,7 @@ We ran seventeen searches across the open web and restricted to the App Store, G
 | [Google Flood Hub](https://support.google.com/flood-hub/answer/16811681) | River forecasts; flash-flood likelihood on a coarse grid | No watershed or upstream rain for your point |
 | [Global Watersheds](https://mghydro.com/watersheds/) (Matthew Heberger) | Draws the watershed for any point | No rain. **We build on it** |
 | [drainage](https://github.com/mislavkos/drainage) (open source) | US only: upstream basin and forecast at a few sampled points | Not global; no basin average, past rain or pin comparison |
-| River apps (RiverApp, Rivercast, RiverAware) | River levels from gauges | Small ravines have no gauge |
+| River apps (RiverApp, Rivercast, RiverAware) | River levels from gauges you pick by name | They do not find the gauges upstream of your point; small ravines have no gauge |
 
 Limits of our search: done through a web search engine, mostly from listings and not by installing apps, and in English only. A tool in another language could have been missed.
 
@@ -107,7 +114,9 @@ pin ──> watershed outline ──> ~70 sample points inside it ──> hourly
         three numbers  <── average, wettest point, distance  <──────────┘
 ```
 
-Everything runs in the browser. There is no server of ours, no database, no account and no API key. The only data that leaves your device is the coordinates of your pin and of the sample points, sent to the two services so they can answer.
+Everything runs in the browser. There is no server of ours, no database, no account and no API key. The only data that leaves your device is the coordinates of your pin and of the sample points, sent to the two services so they can answer. For pins in the United States, the pin and two upstream points also go to the National Weather Service, and the box around the basin to NOAA's river gauge service.
+
+The extras use the same idea. "How unusual is this?" asks Open-Meteo's archive for two years of daily rain at 6 of the sample points and counts the days with less rain than now. Upstream gauges are found by asking NOAA for the gauges in the box around the basin and keeping those that fall inside the outline.
 
 The sentence at the top of the result is chosen by four plain comparisons, printed on the app's "How this works" page. There is no hidden risk score.
 
@@ -152,6 +161,9 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 - Watershed outlines: Heberger, Matthew (2022), *Global Watersheds* (web application), mghydro.com/watersheds, built on MERIT-Hydro (Yamazaki and others, 2019; CC BY-NC 4.0 or ODbL 1.0).
 - Rainfall: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), free non-commercial tier, redistributing models from Météo-France, NOAA, DWD, the UK Met Office and others.
+- Rain archive for "How unusual is this?": Open-Meteo Historical Forecast API (same licence).
+- Official warnings: [US National Weather Service API](https://www.weather.gov/documentation/services-web-api) (public domain).
+- River levels: [US National Water Prediction Service](https://water.noaa.gov/) (NOAA), many gauges run by the USGS (public domain).
 - Map: [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Event facts: Maldita.es; Beneyto and others (Universitat Politècnica de València, 2025); Rombeek, Hrachowitz and Uijlenhoet (*HESS*, 2025); US National Weather Service; KSAT; EFE. Links are in the app and in [docs/RESEARCH.md](docs/RESEARCH.md).
 
@@ -161,7 +173,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 1. False-alarm counts for many more basins and events, checked against flood records.
 2. Measured rain from radar where it exists.
-3. Alerts for saved places.
+3. Real background alerts for the watch list (needs a small server), and official warnings and gauges outside the United States.
 4. Our own copy of the watershed service, so the app does not lean on one volunteer's server.
 5. Spanish, then more languages.
 6. App Store and Google Play versions.

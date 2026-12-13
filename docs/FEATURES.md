@@ -24,7 +24,10 @@ Difficulty: S is under an hour, M is one to two hours, L is more.
 | C2 | **Travel-time band** | "Water from there could take roughly 2 to 6 hours" | M | Channel distance ÷ speed range. Ships only if it matches the replay timings and the speed range has a source |
 | C3 | **Replay: Texas 2025, with a time slider** | A second event in a second country; shows the average-versus-hotspot lesson | M | Kerrville and Comfort pins |
 | C4 | **Place search** | Faster than panning the map | S | Open-Meteo geocoding |
-| C5 | **Saved places** | Home, campsite, parents' house | S | Phone storage only |
+| C5 | **Watch list** (was "Saved places") | Home, campsite, parents' house, re-checked each time the app opens and every half hour while open | S | Phone storage only. Not a background alert (D14) |
+| C10 | **"How unusual is this?"** | Context without an invented score: rank against the basin's last two years | M | Built Sat evening. On request, cached a week (D12) |
+| C11 | **Official warnings, pin and upstream** | Put the forecasters' judgement next to our numbers | S | US National Weather Service; US only (D13) |
+| C12 | **Upstream river gauges** | Measured level, official flood level, rate of rise | M | NOAA water prediction service; US only (D13) |
 | C6 | **Units** | mm or inches, km or miles | S | Follows the phone's region, with a switch |
 | C7 | **Dark mode** | Night use | S | Tokens already defined |
 | C8 | **Add to home screen** | Feels like an app | S | Web manifest and icon |
@@ -43,9 +46,11 @@ Difficulty: S is under an hour, M is one to two hours, L is more.
 
 | Feature | Why later |
 |---|---|
-| **Alerts for saved places** | Needs a server that checks while the phone sleeps. First priority after the hackathon |
+| **Background alerts for the watch list** | Needs a server that checks while the phone sleeps. First priority after the hackathon. The watch list (C5) is the server-less version |
 | **Measured rain** (radar and gauges, such as NOAA MRMS in the US) | Much better than model rain; needs server-side decoding |
-| **"How unusual is this for this basin?"** | Compare with 20 years of history. The honest way to add context without an invented score |
+| **"How unusual" against 20 years or more** | Version 1 compares with two years of model archive (C10). A long record needs a different dataset and its own validation |
+| **Predicted flood depth or probability** | Asked for and declined (D12): needs soil, slope and channel data we do not have. Would be an invented number |
+| **Official warnings and gauges outside the US** | Each country publishes these differently. Europe (MeteoAlarm) is the next candidate |
 | **Route check** | Mark the stream crossings on a drive and the rain above each |
 | **Upstream dams layer** | Open dataset exists (Global Dam Watch) |
 | **Official alerts beside our numbers** | US first (tested and working), then Europe |

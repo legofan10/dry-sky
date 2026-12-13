@@ -59,6 +59,18 @@ Alerts need a server that checks the weather while the phone sleeps. That is rea
 
 Wireframes are in `USER_FLOW.md`. Instead of drawing polished mockups and then rebuilding them, the first working screen becomes the mockup Sai reviews, at about hour two of the build. This saves over an hour. If Sai wants a mockup first, we do that.
 
+## D12. No predicted flood depth and no flood percentage; a rank against the basin's own past instead — Built, awaiting Sai's review (Sat 12 Dec 2026, about 5:40 PM PT)
+
+Sai asked (5:17 PM PT) for "depth analysis so it can predict depth and probability of flash flood". Claude challenged this, as the development rules ask: depth needs soil wetness, slope, channel shape and local structures, none of which we have, so a depth or a percentage would be an invented number and would break "never present simulated results as real" and D5. Built instead: **"How unusual is this?"**, which ranks the basin's last 24 hours and next 24 hours against about 730 days of daily rain from the archive of the same weather model at 6 sample points. On request only (the archive call is large and can take up to a minute the first time), cached on the device for a week. The words "chance", "probability", "risk" and "safe" are barred from this text by a unit test.
+
+## D13. Official warnings and measured river levels for the United States — Built, awaiting Sai's review (Sat 12 Dec 2026, about 5:40 PM PT)
+
+The honest answer to "how deep?" is a measurement. For pins in the US the app now reads (a) alerts in effect at the pin and at two upstream sample points from the National Weather Service, and (b) river gauges from NOAA's National Water Prediction Service, keeping the gauges that fall **inside the watershed outline** (so their water is heading for the pin) or within 10 km of the pin, with the official flood level and the change over the last one and three hours. Both services were tested from a real browser. Outside the US the app says these are not connected and points to the WMO list of national services. Gauge level is labelled as height on the gauge's own scale, not water depth at the pin.
+
+## D14. A watch list instead of push alerts (amends D10) — Built, awaiting Sai's review (Sat 12 Dec 2026, about 5:40 PM PT)
+
+Sai asked for "alerts based on your location". D10 still holds: true background alerts need a server. What a server-less app can do honestly: "Save this place" became "Watch this place", and the first screen re-checks up to 5 watched places when the app opens and every 30 minutes while it is open and visible, listing places with an official flood alert or upstream rain first. Claude first said "every ten minutes"; it is 30 because each check costs about 70 weather calls and the free tier allows 10,000 a day per device. The list says in plain words that it cannot alert while closed.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

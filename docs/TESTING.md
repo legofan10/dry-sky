@@ -20,6 +20,8 @@ Honesty is a judged criterion, so the second matters as much as the first.
 | Real phone | Sai's iPhone, Safari | Touch feel, sheet dragging, text size, add to home screen, dark mode, location permission | At the first working screen and before submission |
 | Live services | The browser on Sai's Mac | That the real services still answer | Before recording the video |
 
+The walk-through also covers "How unusual is this?" (against the live archive), the watch list, and a United States pin with official warnings and river gauges. The cloud machine that runs it cannot reach `api.weather.gov` or `api.water.noaa.gov`, so for those two the walk-through tries the live service and falls back to the recorded real answers, and prints which one it used. On that machine the Kerrville pin therefore shows a recorded Florida flood warning: that is a layout check only. The live behaviour of both services is checked through the browser on Sai's Mac.
+
 Recorded responses are real ones captured from the services, saved with the date and address they came from. They are never invented.
 
 ### Rules for running tests
@@ -39,6 +41,9 @@ Recorded responses are real ones captured from the services, saved with the date
 7. Turn on dark mode in Control Centre. Still readable?
 8. Make the phone's text larger in Settings. Anything cut off?
 9. Turn on aeroplane mode and open the app. Do the replays still work?
+10. (Aeroplane mode off again.) Search for "Kerrville", pull the sheet up and scroll down. Do you see "Official warnings" and "Measured river levels" with real gauges?
+11. On the same screen tap "Compare with the last two years". Does an answer appear within a minute, and does the sentence make sense to you?
+12. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
 
 Tell Claude anything that confused you. Confusion is a bug.
 

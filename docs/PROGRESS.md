@@ -4,7 +4,7 @@ Running record. Update after every meaningful change. Times are Pacific.
 
 ## Status
 
-**The app is built and working. Waiting on GitHub Pages being switched on so the public link goes live, then Sai's iPhone check.**
+**The app is live at https://legofan10.github.io/dry-sky/. Sai asked for depth, probability and alerts; honest versions of all three are built (see D12 to D14). Next: Sai's iPhone check, video, submission.**
 
 Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 
@@ -23,9 +23,16 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 - Automatic test, build and publish workflow. Tests and build pass on GitHub; publishing waits for Pages to be enabled.
 - README, licence, submission kit (description, video script, credits).
 
+- 5:12 PM — Sai switched GitHub Pages on. The public link is live.
+- 5:17 PM — Sai asked for flood depth and probability, and for location alerts. Built by about 5:40 PM, with the swaps explained in `DECISIONS.md` D12 to D14:
+  - "How unusual is this?": the basin's rain ranked against about two years of the same model's archive.
+  - Official warnings at the pin and upstream, and measured river levels from gauges inside the watershed (United States only).
+  - Watch list: watched places re-checked when the app opens and every half hour while it is open.
+- Tests now: 57 unit tests, 27 walk-through checks. The cloud test machine cannot reach the two US government services, so the walk-through serves their recorded real answers there; they are checked live through the browser on Sai's Mac.
+
 ## Next
 
-1. Sai: set Pages source to "GitHub Actions" in the repository settings.
+1. Sai: say whether the new features (D12 to D14) should stay as built.
 2. Sai: run the iPhone checklist in `docs/TESTING.md` and say what feels off.
 3. Claude: fixes from that feedback; final check of every number against `docs/RESEARCH.md`.
 4. Sai: record the video, fill in the form, submit by 9:00 AM Sunday.
@@ -40,7 +47,8 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 - [ ] Travel-time band — **cut for version 1**: no citable speed range was found in time, and an unsourced number would break the honesty rule
 - [x] Method and limits page
 - [x] Tests passing (unit and phone-size flow)
-- [ ] Public link live
+- [x] Public link live
+- [x] "How unusual is this?", official US warnings, upstream river gauges, watch list
 - [ ] Tested on Sai's iPhone
 - [x] README with sources, limits, AI and library credits
 - [x] 300-word description and video script drafted (`docs/SUBMISSION.md`)

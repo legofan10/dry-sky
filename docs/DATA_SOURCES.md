@@ -16,6 +16,10 @@ Checked on Sat 12 Dec 2026. Three levels of confidence are used:
 | Map | MapLibre GL JS with OpenFreeMap | MapTiler free tier (needs a key; unverified terms) |
 | Place search | Open-Meteo Geocoding API | Drop the pin by hand |
 
+| "How unusual is this?" | Open-Meteo Historical Forecast API, daily totals, same model as the live rain | Feature shows an error and nothing else changes |
+| Official warnings (US) | US National Weather Service alerts API | Link to weather.gov |
+| Measured river levels (US) | NOAA National Water Prediction Service API | None; the section says no gauge was found |
+
 All of these are free and need no key.
 
 ---
@@ -92,13 +96,23 @@ River flow from the GloFAS model, 5 km, daily values (Documented). Too coarse an
 - OpenFreeMap style: `https://tiles.openfreemap.org/styles/liberty`. No key, no stated limit, donation-funded (Documented). **Tested: works from a browser.**
 - Attribution required: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.
 
-## 8. United States extras (after version 1)
+## 8. United States extras (warnings and gauges are in the app since Sat 12 Dec, 5:40 PM PT)
+
+**Tested from the browser on Sai's Mac, 13 Dec 2026 about 01:00 UTC:**
+
+- `https://api.weather.gov/alerts/active?point=lat,lng` answers cross-origin with a list of alerts (`properties.event`, `headline`, `severity`, `areaDesc`, `senderName`, `ends`, `expires`). A point outside the US gets HTTP 400 "out of bounds", so the app does not ask there at all. A Flood Warning for the St Johns River, Florida, was recorded as a test fixture.
+- `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=…&bbox.ymin=…&bbox.xmax=…&bbox.ymax=…&srid=EPSG_4326` answers cross-origin: six gauges around Kerrville, each with position, latest level in feet, flow, the service's flood category and the time of the reading.
+- `…/gauges/{id}` gives the official flood levels (`flood.categories.action/minor/moderate/major.stage`; -9999 means none is set). Kerrville: 7, 9, 12 and 20 ft.
+- `…/gauges/{id}/stageflow/observed` gives about 30 days of 15-minute readings, from which the app works out the change over one and three hours.
+- Limits: US only; most small streams have no gauge; a gauge level is a height on that gauge's own scale; readings older than six hours are not shown.
+
+**Archive for "How unusual is this?"** (tested 13 Dec 2026): `https://historical-forecast-api.open-meteo.com/v1/forecast?...&daily=precipitation_sum&start_date=…&end_date=…&models=…` returned 730 days with no gaps for all eight regional models in our list and for the default model. A first request for six points took 2 to 19 seconds (one single-point request took 68 seconds for the Canadian model); repeats are under a second. Open-Meteo counts a long, multi-point request as many calls (about 300 for this one), which is why it runs only on request and is cached for a week.
 
 | Source | Use | Status |
 |---|---|---|
 | USGS NLDI `https://api.water.usgs.gov/nldi/linked-data/...` | Backup watershed outlines in the US | **Tested: answers browser requests.** US only (Unverified) |
-| US National Weather Service `https://api.weather.gov/alerts/active?point=lat,lng` | Official alerts next to our numbers | **Tested: works.** Do not set a custom User-Agent from the browser |
-| NOAA water prediction service, USGS gauges | Real river levels where gauges exist | Documented; browser access Unverified |
+| US National Weather Service `https://api.weather.gov/alerts/active?point=lat,lng` | Official alerts next to our numbers | **In the app.** Do not set a custom User-Agent from the browser |
+| NOAA National Water Prediction Service `https://api.water.noaa.gov/nwps/v1/gauges` | Real river levels where gauges exist | **In the app.** Browser access tested |
 
 ## 9. Looked at and set aside
 

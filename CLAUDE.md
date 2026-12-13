@@ -36,6 +36,8 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 4. The result is **three numbers** (pin, basin average, wettest upstream spot), not one risk score.
 5. The app never says "safe" and never predicts flood depth or extent.
 6. Replays use real archived model data, labelled as such, shown next to published gauge measurements.
+7. No predicted depth and no flood percentage (Sai asked; declined in D12 because it would be an invented number). In their place: "How unusual is this?" (a rank against about two years of the same model's archive for the basin), official US warnings at the pin and upstream, and measured levels from US river gauges inside the watershed.
+8. "Saved places" is a **watch list**: re-checked when the app opens and every 30 minutes while open. It is not a background alert and says so (D14).
 
 ## Development rules (Sai's words, keep verbatim)
 
@@ -100,6 +102,6 @@ In a sandbox that needs a proxy for Node's fetch, prefix network scripts with `N
 
 - Imports name the file exactly, with its `.ts` or `.tsx` ending, so the same code runs in Node scripts and in the browser build.
 - `src/core/` is pure logic: no network, no screen code. Everything there has unit tests.
-- `src/services/` has one file per outside service. Parsing is a separate, tested function from fetching.
+- `src/services/` has one file per outside service (`watershed`, `rainfall`, `geocode`, `history`, `alerts`, `gauges`; `watchCheck` strings them together for the watch list). Parsing is a separate, tested function from fetching.
 - Recorded real answers for tests live in `tests/fixtures/`. Never invent fixture data.
 - All colours, type sizes and spacing come from `src/design/tokens.css`.

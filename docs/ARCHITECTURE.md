@@ -16,7 +16,7 @@ flowchart TD
         UI[Screens: map, result sheet, replay, method]
         CORE[Core logic: sample points, basin average, wettest spot, travel band, wording rules]
         API[Service clients with caching and error handling]
-        STORE[(Phone storage: saved places, cached results)]
+        STORE[(Phone storage: watch list, cached results)]
         BAKED[(Bundled replay data: Valencia 2024, Texas 2025)]
         UI --> CORE --> API
         CORE --> STORE
@@ -80,7 +80,7 @@ Versions: install the latest stable release of each on build day and lock them i
 
 - The app talks to mghydro.com, open-meteo.com and openfreemap.org over HTTPS. Nothing else.
 - The only personal data leaving the phone is the pin's coordinates. No name, no account, no device ID, no analytics.
-- Saved places live in the phone's own storage and can be wiped in Settings.
+- The watch list lives in the phone's own storage and can be wiped in Settings.
 
 ## Do we need...
 
@@ -94,7 +94,7 @@ Versions: install the latest stable release of each on build day and lock them i
 | Push notifications | No | Needs a server; first feature after the hackathon |
 | Background processing | No | Same reason |
 | Cloud storage / accounts | No | Nothing to sync yet |
-| Local storage | Yes | Saved places and cache |
+| Local storage | Yes | Watch list and cache |
 | Offline | Partly | Replays and last results work offline; new pins need a connection |
 | Caching | Yes | Outlines kept indefinitely; rain for 10 minutes |
 | Scheduled updates | No | Arrives with alerts |
@@ -122,7 +122,7 @@ Dry Sky/
 │   ├── services/        watershed.ts, rainfall.ts, geocode.ts (one file per outside service)
 │   ├── core/            pure logic: sampling.ts, basin.ts, travel.ts, wording.ts, units.ts
 │   ├── data/replays/    bundled outlines and rainfall for the replay events, with sources
-│   ├── storage/         saved places and cache
+│   ├── storage/         watch list and cache
 │   ├── design/          tokens.css (colours, type, spacing), global styles
 │   ├── types/           shared TypeScript types
 │   └── config.ts        service addresses and constants in one place
@@ -136,3 +136,17 @@ Dry Sky/
 ```
 
 The important boundary: `core/` contains only pure logic with no network and no screen code, so it can be tested on its own and reused in a native app.
+
+
+## Added Sat 12 Dec, 5:40 PM PT (decisions D12 to D14)
+
+Three more outside services, each behind its own file in `src/services/` and each optional: if one fails, the three numbers still show.
+
+| File | Service | When it is called |
+|---|---|---|
+| `history.ts` | Open-Meteo Historical Forecast API, two years of daily rain at 6 sample points | Only when the person taps "Compare with the last two years". Kept on the device for a week |
+| `alerts.ts` | US National Weather Service alerts | Once per pin, for the pin and two upstream points. Not called outside a rough box around the US |
+| `gauges.ts` | NOAA National Water Prediction Service | Once per pin in the US: one list request for the box around the basin, then two small requests for each of up to 3 gauges |
+| `watchCheck.ts` | (uses the watershed, rainfall and alerts files) | For each watched place when the first screen opens and every 30 minutes while it is open and visible |
+
+The pure logic is in `src/core/rarity.ts` (rank and wording) and `src/core/watch.ts` (ordering and wording), with unit tests on recorded real answers.
