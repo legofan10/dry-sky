@@ -11,6 +11,8 @@ interface Props {
   watershed: Watershed;
   series: RainSeries;
   units: UnitSystem;
+  /** Tells the screen which official flood alerts are in effect, so the step label can use them. */
+  onFloodAlerts?: (events: string[]) => void;
 }
 
 type Loaded<T> = { state: 'loading' } | { state: 'ready'; data: T } | { state: 'error'; message: string };
@@ -52,7 +54,7 @@ function GaugeRow({ g, units }: { g: Gauge; units: UnitSystem }) {
  * Official information for the pin and the land above it: warnings in effect and
  * measured river levels. Real measurements and real warnings, United States only.
  */
-export function Official({ pin, watershed, series, units }: Props) {
+export function Official({ pin, watershed, series, units, onFloodAlerts }: Props) {
   const us = inUsBounds(pin);
   const [alerts, setAlerts] = useState<Loaded<AlertResult>>({ state: 'loading' });
   const [gauges, setGauges] = useState<Loaded<GaugeResult>>({ state: 'loading' });
@@ -66,7 +68,11 @@ export function Official({ pin, watershed, series, units }: Props) {
       if (!abort.signal.aborted && err.name !== 'AbortError') set({ state: 'error', message: err.message });
     };
     fetchAlerts(pin, upstreamPoints(pin, series), abort.signal)
-      .then((data) => !abort.signal.aborted && setAlerts({ state: 'ready', data }))
+      .then((data) => {
+        if (abort.signal.aborted) return;
+        setAlerts({ state: 'ready', data });
+        onFloodAlerts?.(data.alerts.filter((a) => a.flood).map((a) => a.event));
+      })
       .catch(fail(setAlerts));
     fetchGauges(pin, watershed, abort.signal)
       .then((data) => !abort.signal.aborted && setGauges({ state: 'ready', data }))

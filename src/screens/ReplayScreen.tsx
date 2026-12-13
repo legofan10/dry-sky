@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { LevelChip, LevelDetail } from '../components/LevelChip.tsx';
 import { MapView } from '../components/MapView.tsx';
 import { RainBars } from '../components/RainBars.tsx';
 import { RouteNote } from '../components/RouteNote.tsx';
@@ -7,6 +8,7 @@ import { StatTrio } from '../components/StatTrio.tsx';
 import { useRoute } from '../components/useRoute.ts';
 import { WORDING } from '../config.ts';
 import { hourlyBasinAverage, summarise } from '../core/basin.ts';
+import { levelOf } from '../core/level.ts';
 import { areaText, clock, distanceText, type UnitSystem } from '../core/units.ts';
 import { NOT_SAFETY, sentence, sentenceKind } from '../core/wording.ts';
 import { REPLAYS } from '../data/replays/index.ts';
@@ -69,6 +71,7 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
     const far = summary.wettestDistanceKm != null ? distanceText(summary.wettestDistanceKm, units) : null;
     return {
       summary,
+      level: levelOf(summary, sentenceKind(summary)),
       text: sentence(sentenceKind(summary), 'past', far),
       basin: hourlyBasinAverage(series),
       dots: series.points.map((p, i) => ({ at: p.at, mm: summary.pointTotals[i] })),
@@ -113,7 +116,8 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
           <div className="stack">
             <div>
               <p className="caption">Replay · {replay.title} · {replay.dateLabel}</p>
-              <p className="sentence" data-testid="sentence">{view.text}</p>
+              <LevelChip level={view.level} />
+              <p className="sentence" data-testid="sentence" style={{ marginTop: 8 }}>{view.text}</p>
             </div>
             <StatTrio summary={view.summary} units={units} pinLabel={`at ${replay.pinName}`} />
             <div>
@@ -144,6 +148,8 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
             </div>
 
             <div className="more stack-lg">
+              <LevelDetail level={view.level} official={0} tense="past" />
+
               <div className="stack">
                 <h2 className="label">What happened, and when</h2>
                 <ol className="timeline">

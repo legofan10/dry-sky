@@ -111,6 +111,30 @@ a { color: var(--water); }
 .banner { border-left: 3px solid var(--you); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: var(--s3); font: var(--label); font-weight: 400; }
 .source { font: var(--caption); color: var(--muted); }
 
+/* ---------- the three-step label ---------- */
+.level { display: inline-flex; align-items: center; gap: var(--s2); padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--line); font: var(--label); white-space: nowrap; }
+.level-bars { display: inline-flex; gap: 2px; align-items: flex-end; }
+.level-bars i { width: 5px; border-radius: 1.5px; background: var(--line); }
+.level-bars i:nth-child(1) { height: 7px; }
+.level-bars i:nth-child(2) { height: 11px; }
+.level-bars i:nth-child(3) { height: 15px; }
+.level.l1 .level-bars i:nth-child(1) { background: var(--muted); }
+.level.l2 { border-color: var(--you); }
+.level.l2 .level-bars i:nth-child(-n + 2) { background: var(--you); }
+.level.l3 { background: var(--you); border-color: var(--you); color: var(--on-you); font-weight: 600; }
+.level.l3 .level-bars i { background: var(--on-you); }
+
+/* ---------- a band across the top when a watched place moves up a step ---------- */
+.news { position: absolute; z-index: 8; top: calc(env(safe-area-inset-top) + 64px); left: var(--s4); right: var(--s4); max-width: 420px; margin-left: auto;
+  background: var(--surface); border: 1px solid var(--you); border-left-width: 4px; border-radius: var(--radius); padding: var(--s3); box-shadow: 0 2px 16px rgba(22, 34, 43, 0.14); font: var(--label); font-weight: 400; }
+.news button.go { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; }
+.news strong { font-weight: 600; }
+
+/* ---------- first-time intro ---------- */
+.intro-picture { width: 100%; height: auto; max-height: 190px; display: block; margin: var(--s3) 0 var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.page ol.steps { padding-left: 1.4rem; }
+.page ol.steps li { margin-bottom: var(--s3); }
+
 /* ---------- lists of facts: warnings, gauges, watched places ---------- */
 .facts { list-style: none; padding: 0; margin: 0; }
 .facts > li + li { margin-top: var(--s2); }
@@ -118,6 +142,7 @@ a { color: var(--water); }
 .fact strong { font-weight: 600; }
 .fact.flagged { border-left: 3px solid var(--you); }
 button.fact.watch { width: 100%; background: none; color: inherit; text-align: left; min-height: var(--touch); }
+.link.label { font: var(--label); }
 .link:disabled { color: var(--muted); text-decoration: none; }
 .divider { height: 1px; background: var(--line); border: 0; margin: var(--s5) 0; }
 

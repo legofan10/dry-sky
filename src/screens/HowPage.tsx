@@ -1,5 +1,5 @@
 import { BackIcon } from '../components/Icons.tsx';
-import { HISTORY_POINTS, WATCH_MAX, WORDING } from '../config.ts';
+import { HISTORY_POINTS, LEVEL, WATCH_MAX, WORDING } from '../config.ts';
 
 /** Method, data, limits, test results, credits and privacy, in plain language. */
 export function HowPage({ onBack }: { onBack: () => void }) {
@@ -37,6 +37,41 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           <li>If the basin average is at least {WORDING.upstreamMinAvgMm} mm and at least {WORDING.upstreamRatio} times the rain at your pin: most of the rain is upstream of you.</li>
           <li>Otherwise: rain here and upstream is similar.</li>
         </ul>
+
+        <h2>How serious is this? The three steps</h2>
+        <p>
+          People asked for one plain answer: could this be deadly? Nobody can promise that from rain data, in either direction. What Dry Sky can do is say how
+          seriously to take what it sees, in three steps, by rules anyone can check.
+        </p>
+        <ul>
+          <li><strong>Take this seriously (step 3):</strong> an official flood warning is in effect, or the wettest point has {LEVEL.seriousMm} mm or more.</li>
+          <li><strong>Worth watching (step 2):</strong> an official flood watch or advisory is in effect, or the wettest point has {LEVEL.heavyMm} mm or more, or most of the rain is upstream of you.</li>
+          <li><strong>Nothing stands out (step 1):</strong> none of the above. This is not an all-clear. The data can miss a storm.</li>
+        </ul>
+        <p>
+          Where the numbers come from: Spain's weather agency issues an orange warning at 80 mm and a red warning at 120 mm of rain in 12 hours for most of the
+          country (180 mm in Valencia), and describes red as a very high risk for the population. We borrowed those two numbers before running the tests below
+          and did not tune them afterwards. They are provisional. A place used to monsoon rain and a desert need different numbers, and we apply them to
+          windows of 6 to 24 hours.
+        </p>
+        <p>What the tests showed:</p>
+        <ul>
+          <li>
+            <strong>664 ordinary days</strong> for the Paiporta basin at 17:00: step 1 on 656 days, step 2 on 6, step 3 on 2. The two were 29 October 2024,
+            the disaster, and 11 October 2025, which news reports called the worst day of another severe storm on the same coast. We have not checked
+            whether this basin flooded that day.
+          </li>
+          <li><strong>Valencia replay:</strong> step 3 from 12:00. Water was in the streets of Paiporta at 18:55 and the phone alert came at 20:11.</li>
+          <li><strong>Texas replays:</strong> step 3 from 01:00 for Kerrville and Comfort. The river reached flood stage at Kerrville at 05:45 and at Comfort at 09:20.</li>
+          <li>
+            That is three floods we already knew about and one basin's ordinary days. It does not show the label would catch the next flood, and it says
+            nothing about places where the weather model misses the storm, as coarse models did for Valencia.
+          </li>
+        </ul>
+        <p>
+          Why take step 3 seriously: any flash flood can kill. The US National Weather Service says 6 inches (15 cm) of fast-moving water can knock over an
+          adult and 12 inches (30 cm) can carry away most cars, and that over half of flood drownings happen in vehicles.
+        </p>
 
         <h2>What it cannot do</h2>
         <ul>
@@ -109,9 +144,10 @@ export function HowPage({ onBack }: { onBack: () => void }) {
 
         <h2>The watch list</h2>
         <p>
-          Places you choose to watch are re-checked when you open Dry Sky and every half hour while it stays open, {WATCH_MAX} places at most. Places with an
-          official flood alert or with most of the rain upstream are listed first. This is not a background alert: a web page cannot wake a sleeping phone
-          without a server, and Dry Sky has no server. For warnings that reach you while your phone is in your pocket, use your country's official alert system.
+          Your location (if you allow it) and the places you choose to watch are re-checked when you open Dry Sky and every half hour while it stays open,
+          {WATCH_MAX} places at most, whatever screen you are on. When a place moves up a step, a band appears at the top, and if you turned on alerts for
+          this device you also get a notification. This only works while Dry Sky is open, in front or in the background. A web page cannot wake a sleeping
+          phone without a server, and Dry Sky has no server. For warnings that reach you while your phone is in your pocket, use your country's official alert system.
         </p>
 
         <h2>What our tests showed, including what failed</h2>
@@ -168,6 +204,11 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           <li>
             <strong>River levels:</strong> <a href="https://water.noaa.gov/" target="_blank" rel="noreferrer">US National Water Prediction Service</a> (NOAA), with many gauges run by the USGS. Public domain.
           </li>
+          <li>
+            <strong>Step thresholds and safety facts:</strong> AEMET warning thresholds as listed by{' '}
+            <a href="https://maldita.es/clima/20241029/aviso-lluvia-nieve-aemet" target="_blank" rel="noreferrer">Maldita.es</a>; water depths from the US National Weather Service,{' '}
+            <a href="https://www.weather.gov/safety/flood-turn-around-dont-drown" target="_blank" rel="noreferrer">Turn Around Don't Drown</a>.
+          </li>
           <li><strong>Replay facts and times:</strong> each one is shown with its source inside the replay.</li>
         </ul>
 
@@ -183,7 +224,7 @@ export function HowPage({ onBack }: { onBack: () => void }) {
 
         <h2>Privacy</h2>
         <p>
-          No account, no tracking, no analytics. The only thing that leaves your device is the coordinates of your pin and of the sample points, sent to the watershed and weather services so they can answer. For pins in the United States, the pin and two upstream points are also sent to the US National Weather Service, and the area around the basin to the US river gauge service. Your watch list stays in this browser. You can erase them from the menu.
+          No account, no tracking, no analytics. The only thing that leaves your device is the coordinates of your pin and of the sample points, sent to the watershed and weather services so they can answer. For pins in the United States, the pin and two upstream points are also sent to the US National Weather Service, and the area around the basin to the US river gauge service. If you turn on "Use my location", your device's location is rounded to about 100 metres and used as a pin like any other; it is not stored, only the fact that you turned the setting on. Your watch list stays in this browser. You can erase them from the menu.
         </p>
 
         <h2>About</h2>

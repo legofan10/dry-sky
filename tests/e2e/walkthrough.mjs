@@ -54,31 +54,42 @@ await page.route('**/*', async (route) => {
   const url = route.request().url();
   if (url.startsWith(BASE) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
   const usGov = /api\.weather\.gov|api\.water\.noaa\.gov/.test(url);
+  // If the page has moved on by the time an answer is ready, there is nobody to hand it to. That is not an error.
+  const answer = (options) => route.fulfill(options).catch(() => undefined);
+  let r;
   try {
-    const r = await fetch(url, usGov ? { signal: AbortSignal.timeout(8000) } : undefined);
-    await route.fulfill({
-      status: r.status,
-      headers: { 'content-type': r.headers.get('content-type') ?? 'application/octet-stream', 'access-control-allow-origin': '*' },
-      body: Buffer.from(await r.arrayBuffer()),
-    });
+    // One retry for the open services: the test machine's connection drops a request now and then.
+    r = usGov
+      ? await fetch(url, { signal: AbortSignal.timeout(8000) })
+      : await fetch(url).catch(() => new Promise((resolve) => setTimeout(resolve, 1500)).then(() => fetch(url)));
   } catch {
     const body = usGov ? recorded(url) : null;
     if (body) {
       usedRecorded = true;
-      await route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body });
-    } else if (usGov) {
-      await route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
-    } else {
-      console.log(`     (could not fetch ${url.slice(0, 120)})`);
-      await route.abort();
+      return answer({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body });
     }
+    if (usGov) return answer({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+    console.log(`     (could not fetch ${url.slice(0, 120)})`);
+    return route.abort().catch(() => undefined);
   }
+  return answer({
+    status: r.status,
+    headers: { 'content-type': r.headers.get('content-type') ?? 'application/octet-stream', 'access-control-allow-origin': '*' },
+    body: Buffer.from(await r.arrayBuffer()),
+  });
 });
 
 // 1. First open
 await page.goto(BASE);
+await page.getByTestId('intro').waitFor({ timeout: 15000 });
+check('a first visit starts with the intro', await page.getByRole('heading', { name: 'A flood can arrive under a dry sky.' }).isVisible());
+await page.screenshot({ path: `${SHOTS}/0-intro.png`, fullPage: false });
+await page.getByRole('button', { name: 'Choose a place myself' }).click();
 await page.getByText('Drop a pin where you are').waitFor({ timeout: 15000 });
 check('first screen shows the invitation', true);
+await page.reload();
+await page.getByText('Drop a pin where you are').waitFor({ timeout: 15000 });
+check('the intro does not come back on the next visit', (await page.getByTestId('intro').count()) === 0);
 await page.waitForTimeout(2500);
 await page.screenshot({ path: `${SHOTS}/1-home.png` });
 
@@ -88,11 +99,14 @@ await page.getByTestId('sentence').waitFor({ timeout: 15000 });
 check('replay sentence', (await page.getByTestId('sentence').innerText()) === 'Most of the rain fell upstream of you, not on you.');
 const trio = (await page.getByTestId('trio').innerText()).replace(/\s+/g, ' ');
 check('replay numbers are 20, 85 and 256 mm', /20\s?mm/.test(trio) && /85\s?mm/.test(trio) && /256\s?mm/.test(trio), trio);
+check('replay shows step 3 of 3 at 17:00', (await page.getByTestId('level').first().innerText()).trim() === 'Take this seriously');
 check('replay clock starts at 17:00', (await page.getByTestId('replay-clock').innerText()) === '17:00');
 await page.waitForTimeout(3500);
 await page.screenshot({ path: `${SHOTS}/2-replay.png` });
 
 // 3. Slider
+await page.locator('#replay-time').fill('6');
+check('early in the replay nothing stands out yet', (await page.getByTestId('level').first().innerText()).trim() === 'Nothing stands out');
 await page.locator('#replay-time').fill('12');
 check('slider moves the clock', (await page.getByTestId('replay-clock').innerText()) === '12:00');
 await page.locator('#replay-time').fill('17');
@@ -158,6 +172,12 @@ await page.getByRole('button', { name: 'Menu' }).click();
 check('watched place appears in the menu', await page.getByRole('button', { name: /^Pin 39\.430/ }).isVisible());
 await page.screenshot({ path: `${SHOTS}/7-menu.png` });
 
+// 7b. Appearance: the person can force dark or light
+await page.getByRole('tab', { name: 'Dark', exact: true }).click();
+check('dark can be chosen by hand', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
+await page.getByRole('tab', { name: 'Match device' }).click();
+check('and switched back to match the device', (await page.evaluate(() => document.documentElement.dataset.theme)) === undefined);
+
 // 8. Units
 await page.getByRole('tab', { name: 'inches and miles' }).click();
 await page.getByRole('button', { name: 'Menu' }).click();
@@ -201,6 +221,22 @@ console.log('     ' + official.slice(0, 700));
 await page.getByTestId('official').scrollIntoViewIfNeeded();
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${SHOTS}/10-official.png` });
+
+// 13. With permission, the app uses the device's location, and remembers to on the next visit
+await context.grantPermissions(['geolocation']);
+await context.setGeolocation({ latitude: 39.4301, longitude: -0.4152 });
+await page.goto(BASE);
+await page.getByRole('button', { name: 'Use my location' }).first().click();
+await page.waitForURL(/#\/pin\/39\.43,-0\.415$/, { timeout: 20000 });
+await page.getByTestId('sentence').waitFor({ timeout: 45000 });
+check('"Use my location" opens the result for where the device is, rounded to about 100 m', true);
+await page.goto('about:blank');
+await page.goto(BASE);
+await page.waitForURL(/#\/pin\/39\.43,-0\.415$/, { timeout: 20000 });
+check('the next visit opens on my location without asking again', true);
+await page.getByRole('link', { name: /Dry Sky, back to the start/ }).click();
+await page.waitForFunction(() => /My location/.test(document.querySelector('[data-testid=watchlist]')?.textContent ?? ''), null, { timeout: 30000 });
+check('my location is first in the list of places', /^Your places\s*(Checking…|Check now)\s*My location/.test((await page.getByTestId('watchlist').innerText()).replace(/\s+/g, ' ')));
 
 const real = errors.filter((e) => !/404/.test(e));
 check('no errors in the browser console', real.length === 0, real.slice(0, 3).join(' | '));
