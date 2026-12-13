@@ -81,6 +81,29 @@ Sai asked (5:38 PM PT) whether the app could "calculate whether the rain will re
 
 What we could measure is shown "for scale" only: the 2025 Guadalupe flood wave moved 6.6 to 11.5 km/h between gauges (NWS times over our traced channel distances), in line with the 3 m/s typical of extreme European flash floods (Marchi and others, 2010). This closes open question Q4.
 
+## D16. A three-step "how serious is this" label (amends D5) — Built, awaiting Sai's review (Sat 12 Dec 2026, about 6:10 PM PT)
+
+Sai asked (5:56 PM PT) for the app to "determine if it could be deadly or no". A yes-or-no on deadliness cannot be given honestly from rain data, in either direction, and a "no" would be the "safe" statement D8 forbids. But Sai has now asked three times for a plain bottom line, and a first-time user needs one. The honest form is a label for how seriously to take what the data shows:
+
+- **Step 3, "Take this seriously":** an official flood warning in effect, or 120 mm or more at the wettest point.
+- **Step 2, "Worth watching":** an official flood watch or advisory, or 80 mm or more at the wettest point, or the upstream or hotspot sentence.
+- **Step 1, "Nothing stands out":** otherwise. The text says this is not an all-clear.
+
+D5 said "never one risk score". This is a rule-based label with its rules printed in the app, not a computed score, and the three numbers stay on screen above everything else. The thresholds are AEMET's orange and red levels for 12 hours of rain in most of Spain (80 and 120 mm), chosen before the tests were run and not tuned afterwards. Tests: 664 ordinary days for the Paiporta basin gave step 3 on 2 days (the disaster and 11 Oct 2025, the worst day of storm Alice) and step 2 on 6; the Valencia replay reaches step 3 at 12:00 and both Texas replays at 01:00. Limits are stated in the app: borrowed thresholds, three known floods, one basin's ordinary days, climate-dependent.
+
+Colour: amber only, as before. Still no red and no green.
+
+## D17. Intro, "My location", a places list, alerts while open, and a light/dark switch — Built, awaiting Sai's review (Sat 12 Dec 2026, about 6:10 PM PT)
+
+Sai asked for a first-time explanation, automatic use of the device's location, places "like the weather app", constant monitoring with alerts, and was unsure which of the light and dark looks was the right one.
+
+- **Intro:** shown once on a first visit to the start screen, and from the menu. A picture, three steps, three buttons.
+- **My location:** asked for only when the person taps "Use my location". After that the app uses it each time it opens and shows the result for that spot. Rounded to about 100 m. Only the on/off choice is stored, never the coordinates. It can be switched off in the menu.
+- **Places:** the start screen lists My location and the watched places, each with its step, sentence and three numbers, highest step first.
+- **Monitoring:** the checks now run on every screen (they used to run only on the start screen), 4 seconds after opening and every 30 minutes. When a place moves up to step 2 or 3 a band appears across the top, and a notification is sent if the person turned on alerts for the device.
+- **Still true (D10):** nothing can run while the app is closed. On an iPhone that means when you leave the app. Real background alerts need a server that holds each person's places, which means accounts, cost and privacy work. That is the first job after the hackathon, and the app says plainly what it can and cannot do.
+- **Light and dark:** both are right. The app follows the device, and the menu now lets the person pick.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

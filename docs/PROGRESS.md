@@ -32,6 +32,8 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 
 - 5:38 PM — Sai asked whether the app can work out if and when upstream rain reaches the pin. Built by about 5:50 PM (D15): the water's route from the wettest spot is drawn on the map with its channel distance. An arrival-time estimate was tested against all three replays and failed (too early by 2 to 4 hours or more), so none is shown; the test and its numbers are on the method page and in `docs/arrival-check.json`. Tests now: 61 unit tests, 29 walk-through checks.
 
+- 5:56 PM — Sai asked for a deadly-or-not verdict, an intro for first-time users, automatic use of location, a weather-app style list of places, and constant monitoring with alerts. Built by about 6:10 PM (D16, D17): the three-step "how serious is this" label with its tests; first-time intro; "Use my location" that is remembered; places list on the start screen; checks that run on every screen with a band and optional notifications when a place moves up a step; light/dark switch. Tests now: 66 unit tests, 38 walk-through checks.
+
 ## Next
 
 1. Sai: say whether the new features (D12 to D14) should stay as built.
@@ -47,6 +49,7 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 - [x] Watershed plus rainfall working for any pin
 - [x] Replays: Valencia 2024, Texas 2025
 - [x] Water's route and channel distance from the wettest spot to the pin
+- [x] Three-step "how serious is this" label, intro, My location, places list, alerts while open, light/dark switch
 - [ ] Travel-time band — **cut after testing** (D15): a sourced speed range was found, but the arrival estimate was wrong in all three replays
 - [x] Method and limits page
 - [x] Tests passing (unit and phone-size flow)

@@ -21,6 +21,7 @@ How many people this touches: about 1.81 billion people live where a 1-in-100-ye
 
 ## What Dry Sky does
 
+0. The first time, a short intro explains the idea. With your permission it then opens on **your location**, and the start screen lists your places like a weather app.
 1. You drop a pin, search for a place, or use your location.
 2. It draws the **watershed**: all the land whose rain runs downhill to that pin.
 3. It shows three numbers for the last 6 hours, the last 24, or the next 24:
@@ -33,7 +34,9 @@ How many people this touches: about 1.81 billion people live where a 1-in-100-ye
 7. For pins in the **United States** it adds two official sources: warnings in effect at the pin and upstream (National Weather Service), and **measured river levels from the gauges that lie inside your watershed**, with the official flood level and how fast the level is changing.
 8. A **watch list**: the places you choose are re-checked every time you open the app and every half hour while it stays open.
 9. **Is that water heading for you?** When rain shows upstream it draws the route the water takes from the wettest spot down to your pin and gives its length along the channel. It gives **no arrival time**: we tested an estimate against all three replays and it was wrong every time (numbers in the app and in [docs/RESEARCH.md](docs/RESEARCH.md)).
-10. It says plainly what it cannot know.
+10. **How serious is this?** One label in three steps: "Nothing stands out", "Worth watching", "Take this seriously". Fixed, printed rules: an official flood warning or 120 mm at the wettest point gives step 3; a flood watch, 80 mm, or most of the rain upstream gives step 2. Over 664 ordinary days for the Paiporta basin step 3 appeared on 2 days, both real storms; in the Valencia replay it appears at 12:00, eight hours before the phone alert. It is a label, not a flood forecast, and step 1 is not an all-clear.
+11. **It keeps watching while it is open.** Your location and watched places are re-checked every half hour on any screen. When one moves up a step you get a band across the top and, if you allow it, a notification.
+12. It says plainly what it cannot know.
 
 **Why no predicted flood depth or percentage?** Rain is how hard the tap is running. Depth also depends on the shape of the tub and the size of the drain: soil wetness, slope, the channel where you stand. We do not have those, so any depth or percentage would be invented. We show a rank, official warnings and real gauge readings instead.
 
@@ -84,7 +87,8 @@ What this shows, honestly:
 - It uses weather-model output, not measurements.
 - Watershed outlines are unreliable for very small basins, flat land, cities and karst.
 - It knows nothing about dams, snowmelt, storm surge, soil wetness or drains.
-- It cannot alert you while it is closed. The watch list only re-checks while the app is open; background alerts need a server.
+- It cannot alert you while it is closed. Checks and alerts only run while the app is open; background alerts need a server.
+- The three-step label uses rain thresholds borrowed from Spain's weather agency. They are provisional and will be wrong for some climates. It has been tested on three floods we already knew about and one basin's ordinary days.
 - Official warnings and river gauges are connected for the United States only so far.
 - "How unusual" compares with two years of model archive. That is far too short to call anything a "1-in-100-year" storm.
 - It does not replace official warnings.
@@ -163,6 +167,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 - Watershed outlines: Heberger, Matthew (2022), *Global Watersheds* (web application), mghydro.com/watersheds, built on MERIT-Hydro (Yamazaki and others, 2019; CC BY-NC 4.0 or ODbL 1.0).
 - Rainfall: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), free non-commercial tier, redistributing models from Météo-France, NOAA, DWD, the UK Met Office and others.
 - The water's route: Global Watersheds flow-path service (same author and terrain data as the outlines). Flood-wave pace quoted in the app: our calculation from US National Weather Service gauge times; comparison figure from Marchi, Borga, Preciso and Gaume, *Journal of Hydrology* 394 (2010).
+- Step thresholds: AEMET rain-warning levels as listed by [Maldita.es](https://maldita.es/clima/20241029/aviso-lluvia-nieve-aemet). Water-depth facts: US National Weather Service, [Turn Around Don't Drown](https://www.weather.gov/safety/flood-turn-around-dont-drown).
 - Rain archive for "How unusual is this?": Open-Meteo Historical Forecast API (same licence).
 - Official warnings: [US National Weather Service API](https://www.weather.gov/documentation/services-web-api) (public domain).
 - River levels: [US National Water Prediction Service](https://water.noaa.gov/) (NOAA), many gauges run by the USGS (public domain).

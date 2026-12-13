@@ -198,3 +198,16 @@ Channel distance against straight-line distance on the five routes we traced: 1.
 | Comfort, 02:00 | 02:16 / 03:46 / 07:04 | Flood stage 09:20, crest 11:00 |
 
 **Result: failed, three out of three, always too early.** Likely reasons: the model's rain is too light and too early compared with what gauges measured (Valencia's heaviest rain fell from about 16:00); rain kept falling after the look time; and the delay while hillsides shed water into channels is not modelled. A number that says "already passed" while the flood is still coming is worse than no number, so the app shows the route and its length and no time.
+
+
+## The three-step "how serious is this" label: sources and tests (13 Dec 2026 UTC)
+
+**Thresholds.** AEMET (Spain's weather agency) issues rain warnings at these amounts, as listed by [Maldita.es, 29 Oct 2024](https://maldita.es/clima/20241029/aviso-lluvia-nieve-aemet): in most of Spain, yellow / orange / red at 40 / 80 / 120 mm in 12 hours (15 / 30 / 60 mm in one hour); in the Valencia region 60 / 100 / 180 mm in 12 hours (20 / 40 / 90 mm in one hour). Red means "riesgo muy alto para la población" (very high risk for the population). We use 80 and 120 mm at the wettest sample point. Chosen before the tests below; not tuned after.
+
+**Why "seriously".** US National Weather Service, [Turn Around Don't Drown](https://www.weather.gov/safety/flood-turn-around-dont-drown): "A mere 6 inches of fast-moving flood water can knock over an adult", "12 inches of rushing water" can carry away most cars, and over half of flood drownings happen in vehicles (attributed there to the CDC).
+
+**Test 1, ordinary days** (`npm run false-alarms`, same 664 days at 17:00 for the Paiporta basin): step 1 on 656 days, step 2 on 6, step 3 on 2. The two step-3 days: 29 Oct 2024 (19.7 / 85.2 / 255.6 mm) and 11 Oct 2025 (126.3 / 86.6 / 128.4 mm). The second was, by a news headline, "the worst day" of storm (DANA) Alice with torrential rain on that coast ([El Independiente, 11 Oct 2025](https://www.elindependiente.com/futuro/meteorologia/2025/10/11/el-peor-dia-de-la-dana-alice-deja-lluvias-torrenciales-en-el-levante-y-mantiene-en-alerta-a-cuatro-comunidades/amp/); headline only, and we have not checked flooding in this basin that day).
+
+**Test 2, replays** (locked by unit tests): Valencia reaches step 2 at 07:00 and step 3 at 12:00 on 29 Oct 2024 (water in the streets 18:55, phone alert 20:11). Kerrville and Comfort both reach step 3 at 01:00 on 4 Jul 2025 (flash flood warning 01:14; flood stage at Kerrville 05:45, at Comfort 09:20).
+
+**Limits.** Three floods chosen because they were disasters; one basin's ordinary days; thresholds from one country's warning system applied to 6 to 24 hour windows; model rain, which coarse models got wrong for Valencia. The label has never been tested on a flood we did not already know about.

@@ -39,6 +39,8 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 7. No predicted depth and no flood percentage (Sai asked; declined in D12 because it would be an invented number). In their place: "How unusual is this?" (a rank against about two years of the same model's archive for the basin), official US warnings at the pin and upstream, and measured levels from US river gauges inside the watershed.
 8. "Saved places" is a **watch list**: re-checked when the app opens and every 30 minutes while open. It is not a background alert and says so (D14).
 9. The app draws the water's **route** from the wettest spot to the pin and gives its channel length, but **no arrival time**: the estimate failed its replay test (D15, `npm run arrival-check`). Do not add a time without re-running that test and passing it.
+10. A three-step label, "Nothing stands out / Worth watching / Take this seriously", answers Sai's "could it be deadly?" (D16). Fixed printed rules (official flood warning or 120 mm at the wettest point for step 3; watch, 80 mm or upstream rain for step 2). Never a yes/no on deadliness, never "safe"; step 1 says it is not an all-clear. Do not change the thresholds without re-running `npm run false-alarms` and the replay tests.
+11. First-time intro; "Use my location" (opt-in, remembered, rounded to about 100 m, never stored); start screen lists My location and watched places; checks run on every screen every 30 minutes with a band and optional notification when a place moves up a step; light/dark switch in the menu (D17). Nothing runs while the app is closed.
 
 ## Development rules (Sai's words, keep verbatim)
 

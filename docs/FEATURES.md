@@ -22,6 +22,11 @@ Difficulty: S is under an hour, M is one to two hours, L is more.
 |---|---|---|---|---|
 | C1 | **Rain dots on the map** | See where in the basin the rain fell | S | Same data as E3, drawn as coloured dots with a legend |
 | C2 | ~~Travel-time band~~ | "Water from there could take roughly 2 to 6 hours" | M | **Cut after testing (D15).** The rule was: ships only if it matches the replay timings. It did not, in any of the three |
+| C14 | **"How serious is this?"** | One plain bottom line in three steps, by published rules | M | Built Sat evening (D16). Tested on 664 days and the three replays |
+| C15 | **First-time intro** | Someone who has never seen the app understands it in a minute | S | Picture, three steps, three buttons; also in the menu |
+| C16 | **My location and places list** | Opens on where you are; lists your places like a weather app | M | Location only after a tap; rounded to about 100 m; not stored (D17) |
+| C17 | **Alerts while open** | A band, and an optional notification, when a place moves up a step | S | Cannot run while the app is closed (D10 still holds) |
+| C18 | **Light / dark switch** | Follows the device, or the person's choice | S | Menu, "Appearance" |
 | C13 | **The water's route** | Answers "is that water heading for me?": dashed line from the wettest spot to the pin, and its length along the channel | S | Built Sat evening. Global Watersheds flow-path service. No arrival time |
 | C3 | **Replay: Texas 2025, with a time slider** | A second event in a second country; shows the average-versus-hotspot lesson | M | Kerrville and Comfort pins |
 | C4 | **Place search** | Faster than panning the map | S | Open-Meteo geocoding |

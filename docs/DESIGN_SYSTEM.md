@@ -149,3 +149,11 @@ Errors are plain sentences that say what happened and what to do. No error codes
 - **Mark:** a solid dot (you) at the base of a branching line (a river and its tributaries). It is the product's idea drawn in two shapes.
 - **Wordmark:** "Dry Sky" in the system font, weight 600, slightly tight spacing.
 - **App icon:** the mark in `water` on `paper`. No gradient.
+
+
+## Added Sat 12 Dec, evening (D16, D17)
+
+- **Step label.** A pill with three small bars and a name. Step 1: neutral outline, one grey bar. Step 2: amber outline, two amber bars. Step 3: solid amber with the text in `--on-you` (white on light, near-black on dark; white on `#A85A00` is 5.2 to 1). Amber is the "you" colour: the label is about what you should do. There is still no red and no green.
+- **Band.** When a watched place moves up a step, a card with an amber left edge appears under the top bar. One tap opens the place; "Dismiss" closes it.
+- **Intro.** One scrolling page: headline, a line drawing in the token colours (rain on hills, a river, "you" under a sun), three numbered steps, three full-width buttons.
+- **Appearance.** `Match device` (default), `Light`, `Dark`, in the menu. Chosen themes set `data-theme` on the page and reuse the same token values.

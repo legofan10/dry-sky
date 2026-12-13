@@ -32,7 +32,7 @@ Recorded responses are real ones captured from the services, saved with the date
 
 ### iPhone checklist for Sai (about ten minutes)
 
-1. Open the link in Safari. Does the map appear within a few seconds?
+1. Open the link in Safari. The first time, an intro appears. Read it once: does it make sense? Tap "Use my location" and allow it. Does the map show your area with an outline and a label such as "Nothing stands out"?
 2. Tap "See what happened in Valencia". Do you understand the screen without explanation?
 3. Drag the time slider. Does it follow your finger?
 4. Go back and tap the map somewhere you know. Does an outline appear? Does it look believable?
@@ -44,7 +44,9 @@ Recorded responses are real ones captured from the services, saved with the date
 10. (Aeroplane mode off again.) Search for "Kerrville", pull the sheet up and scroll down. Do you see "Official warnings" and "Measured river levels" with real gauges?
 11. On the same screen tap "Compare with the last two years". Does an answer appear within a minute, and does the sentence make sense to you?
 12. Open the Valencia replay again. Can you see the dashed line from the ringed wettest spot to the town? Pull the panel up: does "Is that water heading for you?" make sense?
-13. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
+13. In the Valencia replay, is "Take this seriously" shown above the sentence? Drag the slider to early morning: does it change to "Nothing stands out"?
+14. Menu, "Appearance": try Light and Dark. Both should be readable.
+15. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
 
 Tell Claude anything that confused you. Confusion is a bug.
 
