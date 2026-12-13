@@ -47,6 +47,11 @@ const NWS_URL = 'https://www.weather.gov/media/ewx/Hydro/MonthlyReports/E-5%20EW
 
 const texasMeasured: Replay['measured'] = [
   {
+    text: 'The model puts its wettest point in a different part of the basin from where the heaviest rain was reported, which was upstream around Hunt and Ingram, west of Kerrville (4 to 10 inches by about 4 am). Models often place a storm in the wrong spot. The total over the basin is more trustworthy than the exact location.',
+    source: 'Wikipedia, "July 2025 Central Texas floods" (a secondary source)',
+    url: 'https://en.wikipedia.org/wiki/July_2025_Central_Texas_floods',
+  },
+  {
     text: 'The Guadalupe River at Hunt, upstream, crested at a record 37.52 ft at 5:10 am. The gauge was destroyed.',
     source: NWS,
     url: NWS_URL,

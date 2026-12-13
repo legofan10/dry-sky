@@ -80,6 +80,23 @@ Forecast check: for one point near Chiva, the AROME forecast issued the day befo
 
 Reading: the basin average is low because a large basin dilutes a concentrated storm. The wettest spot tells the story. This is why the app shows three numbers.
 
+### The app's own replay data (built 13 Dec 2026 UTC by `scripts/build-replays.ts`)
+
+The app uses its own sampling grid (about 70 points, at least one model grid cell apart), so its numbers differ slightly from the quick checks above. These are the numbers shown in the app, quoted in the README and locked by a unit test.
+
+| Replay | Time | At the pin | Basin average | Wettest sample point |
+|---|---|---|---|---|
+| Paiporta, 413 km², AROME France 2.5 km, 67 points | by 17:00, 29 Oct 2024 | 19.7 mm | 85.2 mm | 255.6 mm, 35 km west |
+| Kerrville, 1,260 km², HRRR 3 km, 70 points | by 02:00, 4 Jul 2025 | 26.3 mm | 14.8 mm | 166.5 mm, 11 km north |
+| Comfort, 2,170 km², HRRR 3 km, 70 points | by 02:00, 4 Jul 2025 | 59.2 mm | 16.1 mm | 150.4 mm, 29 km north-west |
+
+Hour by hour for Paiporta, the basin average was about four times the pin from 11:00 (62 mm against 13 mm) to 23:00 (110 mm against 26 mm).
+
+Two cautions found while building:
+
+- **Storm placement.** In the Texas archive the model's wettest point lies north of Kerrville. Reports put the heaviest rain upstream around Hunt and Ingram, to the west. The app says this in the replay.
+- **Clock offsets.** The weather service reports today's UTC offset for a place, not the offset on the event day. The replay builder sets the offset that applied on the day (Central Daylight Time for Texas in July). Timestamps themselves are absolute.
+
 ### What these tests do not show
 
 - They use a stitched archive, which is closer to "what the model knew at the time" than to a forecast made hours ahead.

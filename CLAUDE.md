@@ -22,7 +22,7 @@ Long-term aim: a real consumer product on iOS and Android.
 
 ## Who you are working with
 
-The owner is Sai. Sai is **very new to coding**, learns best from **analogies**, and wants plain words, tips and step-by-step help. Claude writes the code. Explain what you did and why in simple sentences. When Sai must do something by hand, give exact clicks.
+The owner is Sai, who prefers plain words, **analogies**, tips and step-by-step help over jargon. Claude writes the code. Explain what you did and why in simple sentences. When Sai must do something by hand, give exact clicks.
 
 ## Current state
 
@@ -82,6 +82,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `docs/ROADMAP.md` | Ten phases with times, and what Sai must do personally |
 | `docs/DECISIONS.md` | Dated log of decisions and open questions |
 | `docs/PROGRESS.md` | Running record of done and outstanding work |
+| `docs/SUBMISSION.md` | The 300-word description, video script and credits for the form |
 
 ## Commands
 

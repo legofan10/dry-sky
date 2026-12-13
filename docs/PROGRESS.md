@@ -4,7 +4,7 @@ Running record. Update after every meaningful change. Times are Pacific.
 
 ## Status
 
-**Phase 1 (initialization and research) and Phase 2 (product planning) are done. Waiting for Sai to approve the plan. No application code exists.**
+**The app is built and working. Waiting on GitHub Pages being switched on so the public link goes live, then Sai's iPhone check.**
 
 Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 
@@ -12,39 +12,40 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 
 ### Sat 12 Dec
 
-- 3:41 PM — Sai chose Dry Sky.
-- Found the `Coding Projects` folder on the Mac and created the `Dry Sky` project folder.
-- Verified data sources against their documentation (`DATA_SOURCES.md`).
-- Researched case studies, scale, science and competitors (`RESEARCH.md`, `COMPETITORS.md`).
-- Live tests from a real browser: the watershed service, Open-Meteo (forecast, historical forecast, previous runs, archive, geocoding), OpenFreeMap, USGS NLDI and the US weather service all answered direct browser requests.
-- Replay tests on real archived data for Valencia 2024 and Texas 2025. Two findings changed the design (see `PROJECT_OVERVIEW.md`).
-- Checked colour contrast for the proposed palette. All text pairs pass 4.5 to 1.
-- Wrote the 13 planning documents.
+- 3:41 PM — Sai chose Dry Sky. Planning documents written; data services verified and live-tested.
+- 4:18 PM — Sai approved the plan (installable web app). Repository `legofan10/dry-sky` connected.
+- Scaffolded the project (Vite, React, TypeScript). Three runtime libraries only: React, React DOM, MapLibre GL JS.
+- Data layer: watershed client, rainfall client that picks the finest regional model, sampling grid, the three numbers, wording rules, units. 37 unit tests, using recorded real service answers.
+- Replay data for Valencia 2024 (Paiporta) and Texas 2025 (Kerrville, Comfort), built from the real archives by `scripts/build-replays.ts`.
+- Screens: map with bottom sheet, three numbers, hourly bars, replays with a time slider and sourced timeline, "How this works" page, place search, saved places, units, shareable pin links, dark mode, side-panel layout on wide screens.
+- Offline: the app shell and any replay already opened work without a connection.
+- Phone-size walk-through in a real browser against the live services: 20 checks pass, no console errors.
+- Automatic test, build and publish workflow. Tests and build pass on GitHub; publishing waits for Pages to be enabled.
+- README, licence, submission kit (description, video script, credits).
 
-## Next (after approval)
+## Next
 
-1. Sai: approve the plan and answer the web-app question.
-2. Sai: create an empty **public** GitHub repository named `dry-sky`.
-3. Claude: scaffold the project, set up tests and automatic deployment.
-4. Claude: build the data layer, then the map screen, then replays.
-5. Sai: open the link on an iPhone and react to the first working screen.
-
-Full sequence in `ROADMAP.md`.
+1. Sai: set Pages source to "GitHub Actions" in the repository settings.
+2. Sai: run the iPhone checklist in `docs/TESTING.md` and say what feels off.
+3. Claude: fixes from that feedback; final check of every number against `docs/RESEARCH.md`.
+4. Sai: record the video, fill in the form, submit by 9:00 AM Sunday.
 
 ## Outstanding
 
-- [ ] Plan approved by Sai
-- [ ] Public GitHub repo exists
-- [ ] Project scaffolded
-- [ ] Watershed plus rainfall working for any pin
-- [ ] Replays: Valencia 2024, Texas 2025
-- [ ] Travel-time band, with a cited speed range
-- [ ] Method and limits page
-- [ ] Tests passing (unit and phone-size flow)
+- [x] Plan approved by Sai
+- [x] Public GitHub repo exists
+- [x] Project scaffolded
+- [x] Watershed plus rainfall working for any pin
+- [x] Replays: Valencia 2024, Texas 2025
+- [ ] Travel-time band — **cut for version 1**: no citable speed range was found in time, and an unsourced number would break the honesty rule
+- [x] Method and limits page
+- [x] Tests passing (unit and phone-size flow)
+- [ ] Public link live
 - [ ] Tested on Sai's iPhone
-- [ ] README with sources, limits, AI and library credits
-- [ ] 300-word description
-- [ ] Demo video script; Sai records the video
+- [x] README with sources, limits, AI and library credits
+- [x] 300-word description and video script drafted (`docs/SUBMISSION.md`)
+- [ ] False-alarm count for one pin (stretch; README already says it is not done)
+- [ ] Sai records the video
 - [ ] Submission form sent
 
 ## Known risks
