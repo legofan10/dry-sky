@@ -139,10 +139,6 @@ Amended at about 8:45 PM PT: Sai read that script in 100 seconds and asked for a
 
 Amended at about 9:00 PM PT: Sai asked for the forecast and the other features to be shown, for the light and dark look to be named as style only, and for no subtitles. A fifth take was recorded at about 8:53 PM PT (1 min 59.5 s, all live): it adds the "Next 24 h" forecast and the rain-by-hour chart at Sammamish and the light/dark switch in the menu, and the other scenes were tightened to make room. After the forecast tab is chosen it stays chosen, so Ubud and Skokomish are shown as forecasts. The script has 314 words in 32 sentences, each timed to the thing it describes; the lines that quote numbers (21 and 43 mm at Sammamish, "nine days out of ten" at Ubud) are taken from this take. The recorder now notes the second of each on-screen event (`marks` in its output) and makes the read-along version only when asked (`READ_ALONG=1`). Still left out for time: the Texas replays, the units switch, Share and the "Last 24 h" tab.
 
-## D21. Say plainly who did what in the research — Done (Sat 12 Dec 2026, about 9:40 PM PT)
-
-Sai asked for the repository to show their part in the research. The README, `docs/RESEARCH.md` and the roadmap now say it as it happened: Sai wrote the research brief (questions, what to record, scoring, and the rules against inflated numbers and against calling a limited competitor search complete), judged the results, turned down the first ideas and chose this problem; Claude Code ran the web searches against that brief. The credit for the searches stays, because the hackathon asks for AI tools and their use to be declared.
-
 ## Open questions
 
 | # | Question | Who | Needed by |

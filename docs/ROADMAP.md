@@ -10,7 +10,7 @@ Total cost of every phase below: **$0.**
 
 | Phase | What | When (PT) | Who |
 |---|---|---|---|
-| 1 | Initialization and research | Done | Sai set the research brief and chose the problem; Claude ran the searches |
+| 1 | Initialization and research | Done | Claude |
 | 2 | Product planning | Done, awaiting approval | Claude, then Sai |
 | 3 | UI/UX design | Done on paper; visual review at about 8 PM | Claude, then Sai |
 | 4 | Development environment | 5:15 to 5:45 PM | Sai 5 minutes, then Claude |
