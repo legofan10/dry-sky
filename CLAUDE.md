@@ -1,0 +1,104 @@
+# CLAUDE.md — Dry Sky
+
+This file is the standing context for any Claude Code session opened in this folder. Read it first, then `docs/PROGRESS.md` (what is done, what is next) and `docs/DECISIONS.md` (what was decided and why).
+
+## What this project is
+
+**Dry Sky** shows you the rain that is falling on the land that drains to where you are standing, not only the rain falling on you.
+
+You drop a pin. The app outlines the watershed (all the land whose rain runs downhill to that pin), then shows three numbers: rain at your pin, average rain over the watershed, and the wettest spot upstream with its distance. It covers the last hours and the forecast. It also replays real disasters with the data that existed at the time.
+
+It exists because flash floods often arrive where it is not raining. In Paiporta, Spain, on 29 Oct 2024 a weather observer network posted at 19:03, "En Paiporta no llueve pero el agua les llega de más hacia arriba" (it is not raining in Paiporta but the water is reaching them from further up). The phone alert came at 20:11.
+
+## Why it is being built
+
+Entry for the **Blind Spot Hackathon**. Kickoff phrase: "After the headlines: build for a problem that left the news and never got solved."
+
+- **Deadline: Sunday 13 Dec 2026, 10:00 AM Pacific. No late submissions.**
+- Judged on Importance (weighted most), Build (a rough working tool beats a polished idea), Neglectedness (say what was searched and what is missing), Honesty (claims match evidence, limits stated).
+- Needs: a new **public** GitHub repo with full history, a deployed prototype link, a README, a 2 to 3 minute narrated demo video that also names who else works on the problem, a description of at most 300 words, and credits for AI tools, libraries and licences.
+
+Long-term aim: a real consumer product on iOS and Android.
+
+## Who you are working with
+
+The owner is Sai. Sai is **very new to coding**, learns best from **analogies**, and wants plain words, tips and step-by-step help. Claude writes the code. Explain what you did and why in simple sentences. When Sai must do something by hand, give exact clicks.
+
+## Current state
+
+Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). The build follows `docs/ROADMAP.md`. Check `docs/PROGRESS.md` for what is done.
+
+## Key decisions so far (details in docs/DECISIONS.md)
+
+1. First version is an **installable web app** (opens from a link, can be added to a phone's home screen), not a native App Store app. Native wrapping comes after the hackathon.
+2. Stack: TypeScript, React, Vite, MapLibre GL JS. No backend, no database, no accounts, **no API keys** in version 1.
+3. Watershed outline from the Global Watersheds API (mghydro.com). Rainfall from Open-Meteo, always asking for the finest regional weather model available at that place.
+4. The result is **three numbers** (pin, basin average, wettest upstream spot), not one risk score.
+5. The app never says "safe" and never predicts flood depth or extent.
+6. Replays use real archived model data, labelled as such, shown next to published gauge measurements.
+
+## Development rules (Sai's words, keep verbatim)
+
+- Prioritize the core functionality above unnecessary features.
+- Maintain the established visual identity.
+- Keep the interface clean and intentional.
+- Use real data whenever available.
+- Never fabricate functionality or present simulated results as real.
+- Avoid unnecessary dependencies.
+- Write modular, maintainable code.
+- Protect API keys and sensitive information.
+- Minimize unnecessary operating costs.
+- Test functionality after meaningful changes.
+- Maintain compatibility with mobile devices.
+- Update project documentation after significant decisions.
+- Challenge my suggestions when a better alternative exists.
+- Avoid unnecessary architectural complexity.
+- Preserve existing working functionality when implementing changes.
+- Maintain a running record of progress and outstanding tasks.
+
+## Rules that follow from the above
+
+- **Honesty is a judged criterion.** Every number shown in the app or written in the README must trace to a source in `docs/RESEARCH.md` or `docs/DATA_SOURCES.md`. If something is modelled, estimated or unverified, say so on screen.
+- Never commit secrets. Version 1 needs none. If one is ever needed, it goes in a `.env` file that is listed in `.gitignore`, and never in the browser bundle.
+- Never send anything to a third party except the pin's coordinates, which the watershed and weather services need. No analytics, no tracking.
+- After each meaningful change: run the tests, then update `docs/PROGRESS.md`. After each decision: add a dated entry to `docs/DECISIONS.md`.
+- Before adding a dependency, ask: can 30 lines of our own tested code do this? If yes, write the 30 lines.
+- Phone first. Design and test at 390 px wide before anything else.
+- Small commits with clear messages. The public history is part of the submission.
+
+## Map of the documents
+
+| File | What it holds |
+|---|---|
+| `docs/PROJECT_OVERVIEW.md` | The idea, the problem, who it is for, what success means |
+| `docs/RESEARCH.md` | Evidence: scale, case studies, the science, live test results, limits |
+| `docs/COMPETITORS.md` | What exists, what is missing, the exact searches run |
+| `docs/DATA_SOURCES.md` | Every data service: what it gives, limits, licence, backups |
+| `docs/ARCHITECTURE.md` | Stack, diagram, how data flows, project structure |
+| `docs/FEATURES.md` | Features in four tiers, with what was cut and why |
+| `docs/DESIGN_SYSTEM.md` | Colours, type, spacing, components, motion, accessibility |
+| `docs/USER_FLOW.md` | Screens, wireframes, the user's journey |
+| `docs/TESTING.md` | How we check the code and how we check the science |
+| `docs/ROADMAP.md` | Ten phases with times, and what Sai must do personally |
+| `docs/DECISIONS.md` | Dated log of decisions and open questions |
+| `docs/PROGRESS.md` | Running record of done and outstanding work |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm install` | Downloads the libraries (once) |
+| `npm run dev` | Runs the app on your computer while developing |
+| `npm test` | Runs the unit tests |
+| `npm run build` | Type-checks and builds the app into `dist/` |
+| `npm run replays` | Rebuilds the replay files from the real archives (needs network) |
+
+In a sandbox that needs a proxy for Node's fetch, prefix network scripts with `NODE_USE_ENV_PROXY=1`.
+
+## Code conventions
+
+- Imports name the file exactly, with its `.ts` or `.tsx` ending, so the same code runs in Node scripts and in the browser build.
+- `src/core/` is pure logic: no network, no screen code. Everything there has unit tests.
+- `src/services/` has one file per outside service. Parsing is a separate, tested function from fetching.
+- Recorded real answers for tests live in `tests/fixtures/`. Never invent fixture data.
+- All colours, type sizes and spacing come from `src/design/tokens.css`.

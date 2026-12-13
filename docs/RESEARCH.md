@@ -1,0 +1,122 @@
+# Research — Dry Sky
+
+Everything the app and the submission may claim, with where it comes from and how sure we are. Collected Sat 12 Dec 2026.
+
+Labels: **Opened** means we read the page. **Title only** means we saw it in search results and did not open it. **Tested** means we ran it ourselves.
+
+## 1. Case studies
+
+### Valencia, Spain, 29 Oct 2024
+
+| Fact | Value | Source | Confidence |
+|---|---|---|---|
+| Confirmed deaths | 241 (233 Valencia region, 7 Castilla-La Mancha, 1 Andalucía) | [Spanish Government update, 19 Oct 2026](https://www.lamoncloa.gob.es/info-dana/Paginas/2026/191026-datos-seguimiento-actuaciones-gobierno.aspx) | Opened. Older sources give 221 to 228; always quote the date |
+| Deaths in Paiporta | 45 | [EFE via Valencia Plaza, 29 Nov 2024](https://valenciaplaza.com/paiporta-decreta-3-dias-luto-memoria-victimas-45-ellas-su-municipio) | Opened. The article names no counting authority. An early Guardian report said "at least 62"; we use the later figure |
+| Upstream rain | Turís 771.8 mm in 14 hours; Chiva 605.8 mm | [Beneyto and others, UPV, 2025](https://gimha.upv.es/wp-content/uploads/cong-resum-Beneyto-et.-al.-JIA2025_v2.pdf) | Opened. Other sources give different stations and windows |
+| Catchment | Rambla del Poyo, about 420 km², main channel about 40 km | Same | Opened |
+| Rain in Paiporta | No measured figure found. AVAMET at 19:03: "En Paiporta no llueve pero el agua les llega de más hacia arriba" | [Maldita timeline](https://maldita.es/clima/20241108/cronologia-avisos-rio-magro-rambla-poyo/) | Opened |
+| Flow at the upstream gauge | 151.6 m³/s at 17:25; 800.6 at 18:00; 1,686.7 at 18:25; 2,282.9 at 18:55, then the gauge was destroyed | Same | Opened |
+| Water in Paiporta | Streets flooding about 18:55 to 19:00 | Same | Opened |
+| Mobile alert | 20:11 | Same, and [Rombeek and others, HESS 2025](https://hess.copernicus.org/articles/29/6715/2025/) | Opened |
+| Peer-reviewed analysis | Hourly catchment-average rain peaked at 30 to 35 mm/h | HESS 2025, above | Opened |
+
+Caveat: a UPV study says Paiporta's first overflow came from two tributary ravines (Horteta and Gallego), not directly from the Poyo. Our pin's watershed should include them. To check during the build.
+
+### Guadalupe River, Texas, 4 Jul 2025
+
+| Fact | Value | Source | Confidence |
+|---|---|---|---|
+| Deaths | At least 135; sources disagree (135, 136, 139) | Wikipedia and news | Not settled. Say "at least 135" and date it |
+| Camp Mystic | 27 campers and counsellors | [KSAT, 3 Aug 2025](https://www.ksat.com/news/local/2025/08/03/flood-timeline-alerts-emergency-response-and-pivotal-moments-in-july-4-tragedy-in-the-hill-country) | Opened |
+| River at Hunt | Minor flood 3:00 am; record crest 37.52 ft at 5:10 am; gauge destroyed | [NWS monthly report](https://www.weather.gov/media/ewx/Hydro/MonthlyReports/E-5%20EWX%202025-07.pdf) | Opened |
+| Kerrville | Minor flood 5:45 am; crest 37.48 ft at 6:45 am | Same | Opened |
+| Comfort | Minor flood 9:20 am; crest 35.64 ft at 11:00 am | Same | Opened |
+| Warnings | Flash Flood Warning 1:14 am; Flash Flood Emergency about 4:04 am | KSAT | Opened |
+
+**Important.** Heavy rain fell on the camps themselves, so Camp Mystic is not an "upstream rain under a dry sky" case. The argument applies to the towns downstream. We could not verify how much rain fell at Kerrville or Comfort.
+
+### Others (not used in version 1)
+
+- Derna, Libya, Sept 2023: two dams failed; over 5,000 dead ([CIRES](https://cires.colorado.edu/news/dam-failures-intensified-2023-flood-tragedy-libya)). A dam failure, which rainfall data cannot foresee.
+- Mai Mahiu, Kenya, April 2024 and Buckskin Gulch, Utah, March 2023: title only.
+
+## 2. Scale
+
+| Claim | Source | Kind |
+|---|---|---|
+| 1.81 billion people (23% of the world) live where a 1-in-100-year flood exceeds 0.15 m; 89% in low- and middle-income countries | [Rentschler, Salhab, Jafino, Nature Communications 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9240081) | Modelled estimate; ignores flood defences, so likely too high |
+| More than 5,000 flash-flood deaths a year worldwide; flash floods are about 85% of flooding cases | [WMO, 2020](https://wmo.int/media/news/flash-flood-guidance-system-saves-lives) | Estimate, no method given. The 85% is cases, not deaths |
+| US: about 88 inland flood deaths a year; 74% in flash floods; 63% of known-cause deaths in vehicles | [CIRA, 2025](https://www.cira.colostate.edu/science-stories/what-is-responsible-for-most-inland-flood-fatalities/) | Counted, 1996 to 2023 |
+| No clear trend in yearly flood deaths; deaths per event are falling; flash floods are the deadliest type per event | [Jonkman and others, Natural Hazards 2024](https://link.springer.com/article/10.1007/s11069-024-06444-0) | Counted, 1975 to 2022 |
+
+**Do not claim** that flash-flood deaths are rising, or that 1.81 billion people face flash floods specifically.
+
+## 3. Our own live tests (Sat 12 Dec 2026, about 4:10 PM PT)
+
+Run once from a real browser. Method: fetch the watershed for the pin, place a 12-by-12 grid over it, keep the 73 to 77 points that fall inside, and ask Open-Meteo's Historical Forecast API for hourly rain at the pin and at every point. These are quick checks, not a study.
+
+### Valencia: rain from midnight to 17:00 local time on 29 Oct 2024, in mm
+
+| Weather model (grid size) | At the Paiporta pin | Basin average | Wettest sample point |
+|---|---|---|---|
+| AROME France (about 2.5 km) | 19.7 | 88.5 | 251.1 |
+| AROME France HD (about 1.3 km) | 17.4 | 89.9 | 261.6 |
+| UK Met Office global (10 km) | 33.7 | 67.0 | 90.0 |
+| ECMWF IFS (25 km) | 48.9 | 57.2 | 63.5 |
+| ARPEGE Europe (11 km) | 75.7 | 61.7 | 91.0 |
+| ICON-EU (7 km) | 120.3 | 103.4 | 128.9 |
+| GFS (13 to 25 km) | 37.4 | 30.8 | 37.4 |
+
+Reading: only the fine models show what happened, a pin with little rain under a basin with a lot. The coarse models smear the storm, and two of them put more rain on Paiporta than upstream. Even the fine model shows about 20 mm at Paiporta, where observers reported no rain, and its wettest point (251 mm) is far below the 771.8 mm gauge.
+
+Forecast check: for one point near Chiva, the AROME forecast issued the day before predicted 240.8 mm for 29 Oct. So a strong upstream signal existed a day ahead in public data. One point, one run.
+
+### Texas: rain from midnight 3 Jul to 2:00 am 4 Jul 2025, in mm (HRRR, 3 km)
+
+| Pin | Watershed | At the pin | Basin average | Wettest sample point |
+|---|---|---|---|---|
+| Kerrville | 1,260 km² | 26.3 | 15.4 | 178.6 |
+| Comfort | 2,170 km² | 60.3 | 19.3 | 150.8 |
+
+Reading: the basin average is low because a large basin dilutes a concentrated storm. The wettest spot tells the story. This is why the app shows three numbers.
+
+### What these tests do not show
+
+- They use a stitched archive, which is closer to "what the model knew at the time" than to a forecast made hours ahead.
+- Model rain is not measured rain.
+- Two events picked because they were disasters. We have not yet counted how often the same numbers would appear on days when nothing happened. That false-alarm count is the missing half of the validation (see `TESTING.md`).
+
+## 4. The science
+
+| Topic | What we use | Source and limits |
+|---|---|---|
+| Rain over an area | "Catchment-average rainfall" (also "mean areal precipitation"): the average of rain across the watershed | Term used in the HESS 2025 paper. Standard hydrology |
+| Travel time | Time of concentration: how long water takes from the far end of a watershed to the outlet | [US NRCS National Engineering Handbook, Part 630 Ch. 15](https://damtoolbox.org/images/2/20/NEH15.pdf). Its formulas were built on small watersheds (up to about 50 km²). The Kerby-Kirpich method covers up to about 390 km² ([TxDOT](https://www.txdot.gov/manuals/des/hyd/chapter-4--hydrology/section-11--time-of-concentration/kerby-kirpich-method.html)). Our replay basins are larger than every valid range, so we show a **band**, never a single time |
+| Official practice | Flash Flood Guidance: forecasters compare rain over small basins against how much each basin can absorb | [WMO](https://wmo.int/media/news/flash-flood-guidance-system-saves-lives): used in 67 countries, covering over 3 billion people, as a tool for forecasters, not the public |
+| Rain data accuracy | Satellite rain (IMERG Early, 30-minute) underestimates heavy rain by roughly 29% to 83% and almost never detects the heaviest | [Peinó and others, Remote Sensing 2024](https://mdpi.com/2072-4292/16/3/457). Our own Valencia test above shows the model problem |
+| Outline accuracy | Automatic outlines are weak for small basins, flat land, cities and karst | [Global Watersheds help](https://mghydro.com/watersheds/help.html) |
+| Warning psychology | Both very many and very few false alarms worsen decisions; giving an honest likelihood improves trust and action more than cutting false alarms | [LeClerc and Joslyn, Risk Analysis 2015](https://www.stat.berkeley.edu/~aldous/157/Papers/leclerk.pdf) |
+
+### How the app turns this into numbers
+
+1. **Basin average** = mean of hourly rain at the sample points inside the outline.
+2. **Wettest spot** = the sample point with the largest total in the window, with straight-line distance and direction from the pin.
+3. **Travel band** = channel distance from the wettest area to the pin, divided by a slow and a fast flood-wave speed. The speed range still needs a citable source (open question Q4) and must be checked against the Valencia and Texas timings before it ships. If it fails that check, the feature is cut.
+4. **Wording** = fixed, published rules that compare the three numbers. No hidden score.
+
+## 5. What the app must not claim
+
+- That it forecasts floods, depth or extent.
+- That low numbers mean safe.
+- A precise arrival time.
+- Coverage of dam failure, snowmelt, storm surge or city drainage.
+- Accuracy in flat, urban or karst terrain, or where only coarse weather models exist.
+- That it replaces official warnings.
+
+## 6. Could not verify
+
+- Rainfall in mm at Paiporta, Kerrville and Comfort.
+- A definitive Texas death toll.
+- The global share of flood deaths caused by flash floods.
+- A cited flood-wave speed range.
+- Accuracy figures for small-basin outlines.
