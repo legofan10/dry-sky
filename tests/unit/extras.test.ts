@@ -48,7 +48,7 @@ describe('how unusual is this', () => {
     expect(rankText(second, 50, 'future')).toBe('More rain is forecast than fell on 60 of the 61 days on record. Only 1 day was wetter.');
     const dry = rankAgainst(h.days, 0.2);
     expect(dry.dry).toBe(h.days.filter((d) => d.mm < 1).length);
-    expect(rankText(dry, 0.2, 'past')).toBe(`Nothing unusual: under 1 mm fell. ${dry.dry} of the 61 days on record were that dry.`);
+    expect(rankText(dry, 0.2, 'past')).toBe(`Nothing unusual: almost no rain fell. ${dry.dry} of the 61 days on record were that dry.`);
     expect(rankText(rankAgainst([], 5), 5, 'past')).toMatch(/no archive/);
   });
 

@@ -84,8 +84,8 @@ export function rankText(rank: Rank, valueMm: number, tense: 'past' | 'future'):
   if (valueMm < 1) {
     const dry = rank.dry.toLocaleString('en-US');
     return tense === 'future'
-      ? `Nothing unusual: under 1 mm is forecast. ${dry} of the ${n} days on record were that dry.`
-      : `Nothing unusual: under 1 mm fell. ${dry} of the ${n} days on record were that dry.`;
+      ? `Nothing unusual: almost no rain is forecast. ${dry} of the ${n} days on record were that dry.`
+      : `Nothing unusual: almost no rain fell. ${dry} of the ${n} days on record were that dry.`;
   }
   if (rank.above === 0) {
     return tense === 'future'
