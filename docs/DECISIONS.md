@@ -71,7 +71,7 @@ The honest answer to "how deep?" is a measurement. For pins in the US the app no
 
 Sai asked for "alerts based on your location". D10 still holds: true background alerts need a server. What a server-less app can do honestly: "Save this place" became "Watch this place", and the first screen re-checks up to 5 watched places when the app opens and every 30 minutes while it is open and visible, listing places with an official flood alert or upstream rain first. Claude first said "every ten minutes"; it is 30 because each check costs about 70 weather calls and the free tier allows 10,000 a day per device. The list says in plain words that it cannot alert while closed.
 
-## D15. Show the water's route and channel distance; no arrival time, because the estimate failed its test — Built, awaiting Sai's review (Sat 12 Dec 2026, about 6:20 PM PT)
+## D15. Show the water's route and channel distance; no arrival time, because the estimate failed its test — Built, awaiting Sai's review (Sat 12 Dec 2026, about 5:50 PM PT)
 
 Sai asked (5:38 PM PT) whether the app could "calculate whether the rain will reach us" from the terrain. Two parts.
 

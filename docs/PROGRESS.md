@@ -30,7 +30,7 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
   - Watch list: watched places re-checked when the app opens and every half hour while it is open.
 - Tests now: 57 unit tests, 27 walk-through checks. The cloud test machine cannot reach the two US government services, so the walk-through serves their recorded real answers there; they are checked live through the browser on Sai's Mac.
 
-- 5:38 PM — Sai asked whether the app can work out if and when upstream rain reaches the pin. Built by about 6:20 PM (D15): the water's route from the wettest spot is drawn on the map with its channel distance. An arrival-time estimate was tested against all three replays and failed (too early by 2 to 4 hours or more), so none is shown; the test and its numbers are on the method page and in `docs/arrival-check.json`. Tests now: 61 unit tests, 29 walk-through checks.
+- 5:38 PM — Sai asked whether the app can work out if and when upstream rain reaches the pin. Built by about 5:50 PM (D15): the water's route from the wettest spot is drawn on the map with its channel distance. An arrival-time estimate was tested against all three replays and failed (too early by 2 to 4 hours or more), so none is shown; the test and its numbers are on the method page and in `docs/arrival-check.json`. Tests now: 61 unit tests, 29 walk-through checks.
 
 ## Next
 
