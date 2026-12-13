@@ -125,6 +125,7 @@ export function App() {
           units={units}
           dark={dark}
           isSaved={isSaved}
+          saved={saved}
           onPin={dropPin}
           onToggleSave={toggleSave}
           onReplay={(id) => go(`#/replay/${id}`)}
@@ -201,9 +202,9 @@ export function App() {
             ))}
           </ul>
 
-          <h2>Saved places</h2>
+          <h2>Watch list</h2>
           {saved.length === 0 ? (
-            <p className="caption">None yet. Drop a pin, pull the panel up and choose "Save this place".</p>
+            <p className="caption">None yet. Drop a pin, pull the panel up and choose "Watch this place". Watched places are re-checked each time you open Dry Sky.</p>
           ) : (
             <ul className="list">
               {saved.map((p) => (
@@ -244,7 +245,7 @@ export function App() {
                 }}
               >
                 Erase everything saved on this device
-                <small>Saved places, unit choice and cached outlines</small>
+                <small>Watch list, unit choice and cached outlines and archives</small>
               </button>
             </li>
           </ul>

@@ -5,11 +5,14 @@
  *   NODE_USE_ENV_PROXY=1 node tests/e2e/walkthrough.mjs
  *
  * Requests to the outside services are passed through Node's fetch, so the test
- * sees real, live answers. Playwright is expected to be installed globally or at
+ * sees real, live answers. The two US government services (weather.gov alerts and
+ * NOAA river gauges) are tried live first; where the machine running the test cannot
+ * reach them, the recorded real answers in tests/fixtures are served instead, and the
+ * test says so. Playwright is expected to be installed globally or at
  * PLAYWRIGHT_PATH; it is not a dependency of the app.
  */
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '/opt/node-tools/node_modules/playwright');
@@ -32,18 +35,42 @@ const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(String(e)));
 
+/** Recorded real answers for the US services, used only when they cannot be reached from here. */
+const recorded = (url) => {
+  const file = url.includes('api.weather.gov/alerts')
+    ? 'nws-alerts-point.json'
+    : /nwps\/v1\/gauges\?/.test(url)
+      ? 'nwps-gauges-bbox.json'
+      : /gauges\/(KRRT2|HNFT2)$/.test(url)
+        ? `nwps-gauge-${url.match(/gauges\/(\w+)$/)[1]}.json`
+        : /gauges\/HNFT2\/stageflow\/observed$/.test(url)
+          ? 'nwps-stageflow-HNFT2.json'
+          : null;
+  return file ? readFileSync(new URL(`../fixtures/${file}`, import.meta.url)) : null;
+};
+let usedRecorded = false;
+
 await page.route('**/*', async (route) => {
   const url = route.request().url();
   if (url.startsWith(BASE) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+  const usGov = /api\.weather\.gov|api\.water\.noaa\.gov/.test(url);
   try {
-    const r = await fetch(url);
+    const r = await fetch(url, usGov ? { signal: AbortSignal.timeout(8000) } : undefined);
     await route.fulfill({
       status: r.status,
       headers: { 'content-type': r.headers.get('content-type') ?? 'application/octet-stream', 'access-control-allow-origin': '*' },
       body: Buffer.from(await r.arrayBuffer()),
     });
   } catch {
-    await route.abort();
+    const body = usGov ? recorded(url) : null;
+    if (body) {
+      usedRecorded = true;
+      await route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body });
+    } else if (usGov) {
+      await route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+    } else {
+      await route.abort();
+    }
   }
 });
 
@@ -104,10 +131,21 @@ check('source line names the weather model', await page.getByText(/via Open-Mete
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${SHOTS}/6-live-open.png` });
 
-// 7. Save, then find it in the menu
-await page.getByRole('button', { name: 'Save this place' }).click();
+// 6b. How unusual is this? Real archive, fetched on request.
+await page.getByRole('button', { name: 'Compare with the last two years' }).click();
+await page.getByText(/days on record/).first().waitFor({ timeout: 150000 });
+const unusual = (await page.getByTestId('unusual').innerText()).replace(/\s+/g, ' ');
+check('rarity compares with about two years of days', /The wettest day on record here was \d+ \w+ 20\d\d/.test(unusual) && /7\d\d calendar days/.test(unusual), unusual.slice(0, 200));
+check('rarity says it is a rank, not a chance of flooding', /This is a rank, not a chance of flooding/.test(unusual));
+check('outside the US the app says official data is not connected', /United States only so far/.test(await page.getByTestId('official').innerText()));
+await page.getByTestId('unusual').scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${SHOTS}/6b-unusual.png` });
+
+// 7. Watch the place, then find it in the menu
+await page.getByRole('button', { name: 'Watch this place' }).click();
 await page.getByRole('button', { name: 'Menu' }).click();
-check('saved place appears in the menu', await page.getByRole('button', { name: /^Pin 39\.430/ }).isVisible());
+check('watched place appears in the menu', await page.getByRole('button', { name: /^Pin 39\.430/ }).isVisible());
 await page.screenshot({ path: `${SHOTS}/7-menu.png` });
 
 // 8. Units
@@ -128,6 +166,31 @@ await page.screenshot({ path: `${SHOTS}/8-how.png` });
 await page.goto(`${BASE}#/pin/30,-40`);
 await page.getByText(/No watershed here/).waitFor({ timeout: 30000 });
 check('a pin in the sea gets a plain explanation', true);
+
+// 11. The watch list on the first screen re-checks the watched place
+await page.goto(BASE);
+await page.getByTestId('watchlist').waitFor({ timeout: 15000 });
+await page.waitForFunction(() => /last 6 h|next 24 h|No rain data/.test(document.querySelector('[data-testid=watchlist]')?.textContent ?? ''), null, { timeout: 60000 });
+const watch = (await page.getByTestId('watchlist').innerText()).replace(/\s+/g, ' ');
+check('watch list shows the watched place with its three numbers', /Pin 39\.430/.test(watch) && /At the pin .* basin average .* wettest point/.test(watch), watch.slice(0, 200));
+check('watch list says it cannot alert while closed', /cannot alert you while it is closed/.test(watch));
+await page.waitForTimeout(1500);
+await page.screenshot({ path: `${SHOTS}/9-watchlist.png` });
+
+// 12. A pin in the United States: official warnings and measured river levels
+await page.goto(`${BASE}#/pin/30.0525,-99.1635`);
+await page.getByTestId('sentence').waitFor({ timeout: 45000 });
+await page.getByRole('button', { name: 'Show more' }).click();
+await page.getByRole('heading', { name: 'Official warnings' }).waitFor();
+await page.waitForFunction(() => !/Asking the US|Looking for river gauges/.test(document.querySelector('[data-testid=official]')?.textContent ?? ''), null, { timeout: 30000 });
+const official = (await page.getByTestId('official').innerText()).replace(/\s+/g, ' ');
+check('US pin shows the official warnings section with its source', /Source: US National Weather Service/.test(official), official.slice(0, 200));
+check('US pin shows measured river levels or says none are fresh', /on the gauge\.|No gauge with a fresh reading/.test(official), official.slice(0, 400));
+console.log(usedRecorded ? '     (US services not reachable from here: recorded real answers were used)' : '     (US services answered live)');
+console.log('     ' + official.slice(0, 700));
+await page.getByTestId('official').scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${SHOTS}/10-official.png` });
 
 const real = errors.filter((e) => !/404/.test(e));
 check('no errors in the browser console', real.length === 0, real.slice(0, 3).join(' | '));

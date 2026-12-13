@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MapView, RAIN_STEPS, rainRamp } from '../components/MapView.tsx';
+import { Official } from '../components/Official.tsx';
 import { RainBars } from '../components/RainBars.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { StatTrio } from '../components/StatTrio.tsx';
+import { Unusual } from '../components/Unusual.tsx';
+import { WatchList } from '../components/WatchList.tsx';
 import { HUGE_BASIN_KM2, MIN_SPACING_KM, TARGET_SAMPLES, TINY_BASIN_KM2 } from '../config.ts';
 import { hourlyBasinAverage, isEmpty, nowIndex, rainVolumeMillionM3, summarise } from '../core/basin.ts';
 import { distanceKm, sampleGrid } from '../core/geo.ts';
@@ -10,6 +13,7 @@ import { ageText, areaText, distanceText, rainText, type UnitSystem } from '../c
 import { NOT_SAFETY, sentence, sentenceKind } from '../core/wording.ts';
 import { fetchRain } from '../services/rainfall.ts';
 import { fetchWatershed, NoWatershedError } from '../services/watershed.ts';
+import type { SavedPlace } from '../storage/local.ts';
 import type { LngLat, RainSeries, Watershed } from '../types.ts';
 
 type Status = 'idle' | 'outline' | 'rain' | 'ready' | 'error';
@@ -26,13 +30,14 @@ interface Props {
   units: UnitSystem;
   dark: boolean;
   isSaved: boolean;
-  onPin: (at: LngLat) => void;
+  saved: SavedPlace[];
+  onPin: (at: LngLat, name?: string) => void;
   onToggleSave: () => void;
   onReplay: (id: string) => void;
   onHow: () => void;
 }
 
-export function LiveScreen({ pin, units, dark, isSaved, onPin, onToggleSave, onReplay, onHow }: Props) {
+export function LiveScreen({ pin, units, dark, isSaved, saved, onPin, onToggleSave, onReplay, onHow }: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [watershed, setWatershed] = useState<Watershed | null>(null);
   const [series, setSeries] = useState<RainSeries | null>(null);
@@ -128,9 +133,13 @@ export function LiveScreen({ pin, units, dark, isSaved, onPin, onToggleSave, onR
         {status === 'idle' && (
           <div className="stack">
             <p className="sentence">Drop a pin where you are, or where you will be.</p>
-            <p className="muted">
-              Dry Sky outlines the land that drains to that point and shows the rain falling on it. A flood can arrive under a dry sky.
-            </p>
+            {saved.length > 0 ? (
+              <WatchList places={saved} units={units} onOpen={(p) => onPin(p.at, p.name)} />
+            ) : (
+              <p className="muted">
+                Dry Sky outlines the land that drains to that point and shows the rain falling on it. A flood can arrive under a dry sky.
+              </p>
+            )}
             <button className="btn primary wide left" onClick={() => onReplay('valencia-2024')}>
               <span>See what happened in Valencia, 29 Oct 2024</span>
               <span aria-hidden="true">›</span>
@@ -209,6 +218,9 @@ export function LiveScreen({ pin, units, dark, isSaved, onPin, onToggleSave, onR
                 </div>
               </div>
 
+              <Unusual series={series} nowIdx={view.idx} units={units} />
+              {pin && <Official pin={pin} watershed={watershed} series={series} units={units} />}
+
               <div className="banner">{NOT_SAFETY}</div>
               {coarse && (
                 <div className="banner">
@@ -226,7 +238,7 @@ export function LiveScreen({ pin, units, dark, isSaved, onPin, onToggleSave, onR
               )}
 
               <div className="row">
-                <button className="btn" onClick={onToggleSave}>{isSaved ? 'Remove from saved' : 'Save this place'}</button>
+                <button className="btn" onClick={onToggleSave}>{isSaved ? 'Stop watching this place' : 'Watch this place'}</button>
                 <button className="btn" onClick={share}>{shared ? 'Link ready' : 'Share'}</button>
               </div>
 

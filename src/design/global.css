@@ -110,6 +110,15 @@ a { color: var(--water); }
 
 .banner { border-left: 3px solid var(--you); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: var(--s3); font: var(--label); font-weight: 400; }
 .source { font: var(--caption); color: var(--muted); }
+
+/* ---------- lists of facts: warnings, gauges, watched places ---------- */
+.facts { list-style: none; padding: 0; margin: 0; }
+.facts > li + li { margin-top: var(--s2); }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); font: var(--label); font-weight: 400; }
+.fact strong { font-weight: 600; }
+.fact.flagged { border-left: 3px solid var(--you); }
+button.fact.watch { width: 100%; background: none; color: inherit; text-align: left; min-height: var(--touch); }
+.link:disabled { color: var(--muted); text-decoration: none; }
 .divider { height: 1px; background: var(--line); border: 0; margin: var(--s5) 0; }
 
 /* ---------- chart ---------- */

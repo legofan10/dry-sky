@@ -1,5 +1,5 @@
 import { BackIcon } from '../components/Icons.tsx';
-import { WORDING } from '../config.ts';
+import { HISTORY_POINTS, WATCH_MAX, WORDING } from '../config.ts';
 
 /** Method, data, limits, test results, credits and privacy, in plain language. */
 export function HowPage({ onBack }: { onBack: () => void }) {
@@ -41,13 +41,43 @@ export function HowPage({ onBack }: { onBack: () => void }) {
         <h2>What it cannot do</h2>
         <ul>
           <li><strong>It never tells you a place is safe.</strong> Low numbers can be wrong, and floods have other causes.</li>
-          <li>It shows rain, not floods. It does not predict water depth, flood extent or arrival time.</li>
+          <li>It shows rain, not floods. It does not predict water depth, flood extent, arrival time or a chance of flooding. The next section says why.</li>
           <li>The rain numbers are weather-model output, not measurements. Models misplace and weaken small, violent storms.</li>
           <li>The outline comes from terrain data at about 90 m. It is unreliable for very small watersheds, flat land, cities, karst, and where canals or pipes move water.</li>
           <li>It knows nothing about dam releases or failures, snowmelt, storm surge, saturated soil or blocked drains.</li>
-          <li>It has no alerts. It only shows numbers when you open it.</li>
+          <li>It cannot alert you while it is closed. The watch list re-checks your places only while Dry Sky is open.</li>
           <li>It does not replace official warnings. If an official warning says move, move.</li>
         </ul>
+
+        <h2>Why there is no predicted depth and no flood percentage</h2>
+        <p>
+          Rain tells you how hard the tap is running. How deep the water gets also depends on the shape of the tub and the size of the drain: how wet the soil
+          already is, how steep the land is, how wide the channel is where you stand, what is built in it. Dry Sky has none of that, so any depth or percentage
+          it showed would be invented. Instead it shows three honest things.
+        </p>
+        <ul>
+          <li>
+            <strong>How unusual is this?</strong> When you ask, we fetch about two years of daily rain from the archive of the same weather model, at {HISTORY_POINTS} points
+            spread through the basin, and count on how many of those days the basin got less rain than now. It is a rank, not a probability. Two years is far too
+            short to say "once in a hundred years", and the archive is model output, not measurements.
+          </li>
+          <li>
+            <strong>Official warnings</strong> (United States only so far). We ask the US National Weather Service which alerts are in effect at your pin and at
+            two points upstream of it. Their forecasters have the soil, river and radar information we lack.
+          </li>
+          <li>
+            <strong>Measured river levels</strong> (United States only so far). We list river gauges that lie inside your watershed, so their water is heading
+            toward you, with the latest level, the official flood level where one is set, and how much the level changed in the last one and three hours.
+            A gauge level is the height on that gauge's own scale, not the depth of water where you are. Most small streams have no gauge.
+          </li>
+        </ul>
+
+        <h2>The watch list</h2>
+        <p>
+          Places you choose to watch are re-checked when you open Dry Sky and every half hour while it stays open, {WATCH_MAX} places at most. Places with an
+          official flood alert or with most of the rain upstream are listed first. This is not a background alert: a web page cannot wake a sleeping phone
+          without a server, and Dry Sky has no server. For warnings that reach you while your phone is in your pocket, use your country's official alert system.
+        </p>
 
         <h2>What our tests showed, including what failed</h2>
         <p>
@@ -94,6 +124,15 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           <li>
             <strong>Map:</strong> <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a>, © OpenMapTiles, data from OpenStreetMap contributors, drawn with MapLibre GL JS.
           </li>
+          <li>
+            <strong>Rain archive for "How unusual is this?":</strong> the Open-Meteo Historical Forecast API, same models and licence as above.
+          </li>
+          <li>
+            <strong>Official warnings:</strong> <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noreferrer">US National Weather Service API</a>. Public domain.
+          </li>
+          <li>
+            <strong>River levels:</strong> <a href="https://water.noaa.gov/" target="_blank" rel="noreferrer">US National Water Prediction Service</a> (NOAA), with many gauges run by the USGS. Public domain.
+          </li>
           <li><strong>Replay facts and times:</strong> each one is shown with its source inside the replay.</li>
         </ul>
 
@@ -103,13 +142,13 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           <li>Google Flood Hub publishes river forecasts and a flash-flood likelihood on a coarse grid, mainly for cities.</li>
           <li>Global Watersheds draws the outline for any point but shows no rain. We build on it.</li>
           <li>An open-source project called "drainage" does part of this for the United States only.</li>
-          <li>River apps such as RiverApp and Rivercast need a river gauge. Small ravines have none.</li>
+          <li>River apps such as RiverApp and Rivercast show river gauges you pick by name. Dry Sky lists the gauges upstream of any pin, but small ravines have none.</li>
         </ul>
         <p>We searched app stores, GitHub and Product Hunt with seventeen queries and found no public tool that shows rain over the watershed of any pin worldwide. Our search was limited and in English, so we may have missed one.</p>
 
         <h2>Privacy</h2>
         <p>
-          No account, no tracking, no analytics. The only thing that leaves your device is the coordinates of your pin and of the sample points, sent to the watershed and weather services so they can answer. Saved places stay in this browser. You can erase them from the menu.
+          No account, no tracking, no analytics. The only thing that leaves your device is the coordinates of your pin and of the sample points, sent to the watershed and weather services so they can answer. For pins in the United States, the pin and two upstream points are also sent to the US National Weather Service, and the area around the basin to the US river gauge service. Your watch list stays in this browser. You can erase them from the menu.
         </p>
 
         <h2>About</h2>
