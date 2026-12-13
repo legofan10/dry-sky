@@ -56,7 +56,20 @@ What this shows, honestly:
 - **An average can hide a storm.** In the Texas replay, the average over the 1,260 km² above Kerrville was 15 mm at 2 am while one sample point had 167 mm. That is why the app shows the wettest point as its own number.
 - **Models misplace storms.** In the Texas replay the model's wettest point is not where the heaviest rain was reported. The app says so.
 
-**What we have not done.** We replayed two events, chosen because they were disasters. We have not counted how often the same numbers appear on days when nothing happens. Until that false-alarm count exists, these numbers are information, not a warning system.
+**A first false-alarm check.** A method that flags every rainy day is useless, so we ran the same 17:00 calculation for the Paiporta pin on every day the fine model's archive holds: 664 days, from 2 Feb 2024 to 30 Nov 2025 (`npm run false-alarms`; results in [docs/false-alarm-check.json](docs/false-alarm-check.json)).
+
+| What the app would have shown at 17:00 | Days out of 664 |
+|---|---|
+| "Little rain shows in the data" | 605 |
+| "Rain here and upstream is similar" | 52 |
+| "Most of the rain fell upstream of you" or "a concentrated storm upstream" | 7 |
+| Wettest upstream point at 200 mm or more | 1 (the disaster day) |
+
+- The upstream sentences appeared on 7 days, about one day in 95. The disaster day was one of them and stood far apart: 256 mm at the wettest point against 87 mm on the next highest of the seven, and an 85 mm basin average against 36 mm.
+- One other day had a similar basin average (11 Oct 2025, 87 mm). That day the model put 126 mm on the town itself, so the app would have said rain was similar here and upstream.
+- We do not know whether the other six flagged days brought any flooding.
+
+**What this is not.** One basin, one model, one time of day, and a period that includes the event. It is a first check, not a skill score. We replayed only two events, both chosen because they were disasters. These numbers are information, not a warning system.
 
 ## What it must never be mistaken for
 
@@ -110,6 +123,7 @@ npm run dev        # open the address it prints
 npm test           # 37 unit tests
 npm run build      # type-check and build into dist/
 npm run replays    # rebuild the replay files from the real archives
+npm run false-alarms  # rerun the 664-day false-alarm check
 ```
 
 A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playwright installed separately).
@@ -145,7 +159,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 ## What comes next
 
-1. A false-alarm count across ordinary days, and many more events.
+1. False-alarm counts for many more basins and events, checked against flood records.
 2. Measured rain from radar where it exists.
 3. Alerts for saved places.
 4. Our own copy of the watershed service, so the app does not lean on one volunteer's server.

@@ -97,11 +97,33 @@ Two cautions found while building:
 - **Storm placement.** In the Texas archive the model's wettest point lies north of Kerrville. Reports put the heaviest rain upstream around Hunt and Ingram, to the west. The app says this in the replay.
 - **Clock offsets.** The weather service reports today's UTC offset for a place, not the offset on the event day. The replay builder sets the offset that applied on the day (Central Daylight Time for Texas in July). Timestamps themselves are absolute.
 
+### False-alarm check for the Paiporta basin (`scripts/false-alarm-check.ts`, run 13 Dec 2026 UTC)
+
+Same pin, same 67 sample points, same model (AROME France 2.5 km), same calculation as the replay at 17:00 local time, for every day in the archive from 2 Feb 2024 to 30 Nov 2025: 664 days, none skipped for missing data. Full output: `docs/false-alarm-check.json`.
+
+| Sentence the app would have shown at 17:00 | Days |
+|---|---|
+| Little rain | 605 |
+| Similar here and upstream | 52 |
+| Mostly upstream | 5 |
+| Concentrated storm upstream | 2 |
+
+| Threshold by 17:00 | Days |
+|---|---|
+| Basin average at least 20 / 30 / 50 / 85 mm | 8 / 5 / 2 / 2 |
+| Wettest point at least 50 / 100 / 200 mm | 9 / 2 / 1 |
+
+The seven days with an upstream sentence (pin / basin average / wettest, mm): 14 Aug 2024 (2.7 / 12.3 / 29.2), 3 Sep 2024 (6.4 / 14.8 / 86.8), 15 Oct 2024 (1.9 / 15.4 / 61.9), 23 Oct 2024 (58.4 / 9.3 / 58.4), **29 Oct 2024 (19.7 / 85.2 / 255.6)**, 5 Mar 2025 (8.5 / 32.3 / 78.0), 29 Sep 2025 (6.4 / 35.7 / 77.5).
+
+The only other day with a basin average above 36 mm was 11 Oct 2025 (126.3 / 86.6 / 128.4), where the model shows heavy rain on the town itself, so the sentence is "similar".
+
+Limits: one basin; one model; one clock time; the period includes the event; we did not check whether the other flagged days brought flooding; on 23 Oct 2024 the "wettest sample" equals the pin value, which shows the hotspot rule can fire when the storm is at the pin. It is a first check, not a skill score.
+
 ### What these tests do not show
 
 - They use a stitched archive, which is closer to "what the model knew at the time" than to a forecast made hours ahead.
 - Model rain is not measured rain.
-- Two events picked because they were disasters. We have not yet counted how often the same numbers would appear on days when nothing happened. That false-alarm count is the missing half of the validation (see `TESTING.md`).
+- Two events picked because they were disasters. The false-alarm check above covers a single basin; a fair validation needs many basins and events checked against flood records (see `TESTING.md`).
 
 ## 4. The science
 

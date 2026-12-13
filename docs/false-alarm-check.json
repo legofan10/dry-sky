@@ -1,0 +1,156 @@
+{
+  "model": "meteofrance_arome_france",
+  "from": "2024-02-02",
+  "to": "2025-11-30",
+  "daysWithData": 664,
+  "daysSkippedForMissingData": 0,
+  "atLocalHour": 17,
+  "sentences": {
+    "little": 605,
+    "similar": 52,
+    "upstream": 5,
+    "hotspot": 2
+  },
+  "daysWithBasinAverageAtLeast": {
+    "mm20": 8,
+    "mm30": 5,
+    "mm50": 2,
+    "mm85": 2
+  },
+  "daysWithWettestPointAtLeast": {
+    "mm50": 9,
+    "mm100": 2,
+    "mm200": 1
+  },
+  "eventDay": {
+    "day": "2024-10-29",
+    "pin": 19.7,
+    "avg": 85.2,
+    "max": 255.6,
+    "kind": "upstream",
+    "rankByBasinAverage": 2
+  },
+  "daysWithUpstreamOrHotspotSentence": [
+    {
+      "day": "2024-08-14",
+      "pin": 2.7,
+      "avg": 12.3,
+      "max": 29.2,
+      "kind": "upstream"
+    },
+    {
+      "day": "2024-09-03",
+      "pin": 6.4,
+      "avg": 14.8,
+      "max": 86.8,
+      "kind": "hotspot"
+    },
+    {
+      "day": "2024-10-15",
+      "pin": 1.9,
+      "avg": 15.4,
+      "max": 61.9,
+      "kind": "upstream"
+    },
+    {
+      "day": "2024-10-23",
+      "pin": 58.4,
+      "avg": 9.3,
+      "max": 58.4,
+      "kind": "hotspot"
+    },
+    {
+      "day": "2024-10-29",
+      "pin": 19.7,
+      "avg": 85.2,
+      "max": 255.6,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-03-05",
+      "pin": 8.5,
+      "avg": 32.3,
+      "max": 78,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-09-29",
+      "pin": 6.4,
+      "avg": 35.7,
+      "max": 77.5,
+      "kind": "upstream"
+    }
+  ],
+  "topTenByBasinAverage": [
+    {
+      "day": "2025-10-11",
+      "pin": 126.3,
+      "avg": 86.6,
+      "max": 128.4,
+      "kind": "similar"
+    },
+    {
+      "day": "2024-10-29",
+      "pin": 19.7,
+      "avg": 85.2,
+      "max": 255.6,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-09-29",
+      "pin": 6.4,
+      "avg": 35.7,
+      "max": 77.5,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-03-03",
+      "pin": 22,
+      "avg": 35.5,
+      "max": 73.3,
+      "kind": "similar"
+    },
+    {
+      "day": "2025-03-05",
+      "pin": 8.5,
+      "avg": 32.3,
+      "max": 78,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-10-10",
+      "pin": 43.7,
+      "avg": 28.7,
+      "max": 43.7,
+      "kind": "similar"
+    },
+    {
+      "day": "2025-09-30",
+      "pin": 50.8,
+      "avg": 28.1,
+      "max": 66.3,
+      "kind": "similar"
+    },
+    {
+      "day": "2025-03-18",
+      "pin": 27.7,
+      "avg": 20.5,
+      "max": 29.8,
+      "kind": "similar"
+    },
+    {
+      "day": "2025-03-06",
+      "pin": 8.8,
+      "avg": 18.6,
+      "max": 43.3,
+      "kind": "similar"
+    },
+    {
+      "day": "2024-09-04",
+      "pin": 22.8,
+      "avg": 16.2,
+      "max": 30.2,
+      "kind": "similar"
+    }
+  ]
+}

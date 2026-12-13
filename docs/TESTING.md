@@ -61,7 +61,7 @@ Sources in `RESEARCH.md`.
 ### What a proper test needs (and what we can do by Sunday)
 
 1. **Lead time.** For each event, find the first hour when the upstream numbers crossed a fixed trigger, and the first hour the pin number did. Lead time is arrival time minus that hour. *Doable for both replays.*
-2. **False alarms.** Run the same trigger over a long ordinary period for the same pins (for example every day of 2024) and count how often it fires when nothing happened. A trigger that fires every rainy week is useless. *Attempt for one pin if time allows. If not done, the README says so in plain words.*
+2. **False alarms.** Run the same trigger over a long ordinary period for the same pins (for example every day of 2024) and count how often it fires when nothing happened. A trigger that fires every rainy week is useless. *Done for the Paiporta pin over 664 days: an upstream sentence on 7 days, and only the disaster day at 200 mm or more at the wettest point. Details in `RESEARCH.md`.*
 3. **More events.** Two disasters chosen because they were disasters prove little. A fair test needs many events, including ones the method misses. *After the hackathon.*
 4. **Measured rain.** Compare model rain with gauges. For Valencia the model's wettest point (251 mm by 17:00) is far below the 771.8 mm gauge total. *Stated in the app.*
 
@@ -83,6 +83,6 @@ Sources in `RESEARCH.md`.
 - [ ] The words "safe" and "danger" appear nowhere as a verdict.
 - [ ] The method page lists the models that failed our test.
 - [ ] The README states what was searched for competitors and the limits of that search.
-- [ ] The README states what is not validated (false-alarm rate, more events).
+- [ ] The README states what is not validated (false alarms beyond one basin, more events).
 - [ ] AI tools, libraries, data sources and licences are credited.
 - [ ] Nothing in the demo is simulated. If a part is bundled data, the video says so.

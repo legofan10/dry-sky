@@ -10,7 +10,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "replays": "node scripts/build-replays.ts"
+    "replays": "node scripts/build-replays.ts",
+    "false-alarms": "node scripts/false-alarm-check.ts"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",

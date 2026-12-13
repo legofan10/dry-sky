@@ -75,7 +75,12 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           <li>Only the fine model shows what happened: little rain at the town, a lot upstream. Coarse models smear the storm, and three of them put more rain on the town than the basin average. That is why Dry Sky asks for the finest model and tells you when only a coarse one exists.</li>
           <li>Even the fine model is far too low. A gauge at Turís measured 771.8 mm that day. The model's wettest point by 17:00 is 256 mm.</li>
           <li>The model shows about 20 mm at Paiporta. Observers there reported no rain at 19:03.</li>
-          <li>We have replayed two events, both chosen because they were disasters. We have not yet counted how often the same numbers appear on days when nothing happens. Until that false-alarm count exists, nobody should treat these numbers as a warning system.</li>
+          <li>
+            A first false-alarm check: we ran the same 17:00 calculation for Paiporta on all 664 days the fine model's archive holds (2 Feb 2024 to 30 Nov 2025).
+            An "upstream" sentence would have appeared on 7 days, about one in 95. The disaster day was the only day with 200 mm or more at the wettest point
+            (256 mm, against 87 mm on the next highest of the seven). We do not know whether the other six days brought flooding.
+          </li>
+          <li>That is one basin, one model and one time of day. We have replayed only two events, both chosen because they were disasters. Nobody should treat these numbers as a warning system.</li>
         </ul>
 
         <h2>Where the data comes from</h2>

@@ -44,7 +44,7 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 - [ ] Tested on Sai's iPhone
 - [x] README with sources, limits, AI and library credits
 - [x] 300-word description and video script drafted (`docs/SUBMISSION.md`)
-- [ ] False-alarm count for one pin (stretch; README already says it is not done)
+- [x] False-alarm check for the Paiporta pin over 664 days (`npm run false-alarms`)
 - [ ] Sai records the video
 - [ ] Submission form sent
 
