@@ -20,9 +20,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '/opt/node-tools/node_modules/playwright');
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173/';
 const OUT = process.env.OUT ?? '/tmp/drysky-demo';
-const PLACE = process.env.PLACE ?? 'London';
-// A machine without a screen has no location, so the browser is told where it is. The video says so in words.
-const HERE = { name: 'Bali', latitude: -8.5069, longitude: 115.2625 };
+const PLACE = process.env.PLACE ?? 'Skokomish';
+// A machine without a screen has no location, so the browser is told where it is: the centre of Sammamish,
+// Washington, the town Sai asked to be shown as "my location". The clock is set to that town's time as well.
+const HERE = { name: 'Sammamish, Washington', latitude: 47.6163, longitude: -122.0356, timezone: 'America/Los_Angeles' };
 const W = 1280;
 const H = 720;
 const FRAMES = `${OUT}/frames`;
@@ -43,18 +44,18 @@ const WORDS = [
   [43.7, 47.8, 'At noon, the label was already at its top step.'],
   [47.8, 52.3, 'The phone alert came at 8:11 that night.'],
   [52.7, 55.0, 'It works live, anywhere.'],
-  [55.0, 60.5, "Tap Use my location, and it draws your watershed and reads today's rain."],
-  [60.5, 64.8, `For this recording, the browser is placed in ${HERE.name}.`],
-  [65.2, 67.8, 'How unusual is that rain?'],
-  [67.8, 73.8, 'It ranks it against two years of records for the same watershed.'],
-  [74.2, 77.5, 'Add places, like in a weather app.'],
-  [77.5, 85.5, `This is ${PLACE}, with the whole Thames valley above it.`],
-  [85.5, 91.8, 'Tap Watch, and the list shows each place with its label.'],
-  [91.8, 96.8, 'It rechecks them every half hour, and alerts you, while the app is open.'],
-  [97.2, 104.8, 'Dry Sky shows rain, not floods, and never says you are safe.'],
-  [105.5, 108.0, 'Who else works on this?'],
-  [108.0, 113.3, "The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers."],
-  [113.3, 118.6, 'We found no public tool that shows the rain upstream of you.'],
+  [55.0, 61.5, `Tap Use my location. This is ${HERE.name}, and its watershed.`],
+  [61.5, 69.3, 'How unusual is the rain? It ranks it against two years of records for this watershed.'],
+  [69.7, 72.5, 'Add places, like in a weather app.'],
+  [72.5, 77.3, 'This is the Skokomish River, in the same state.'],
+  [77.3, 80.6, 'The label says: worth watching.'],
+  [80.6, 83.5, 'I tap Watch.'],
+  [83.5, 90.5, 'A real flood watch is in effect, and the river gauge is near flood level.'],
+  [90.5, 98.3, 'The app keeps checking my places, and alerts me when one moves up a step.'],
+  [98.7, 105.3, 'Dry Sky shows rain, not floods, and never says you are safe.'],
+  [106.0, 108.3, 'Who else works on this?'],
+  [108.3, 113.7, "The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers."],
+  [113.7, 119.0, 'We found no public tool that shows the rain upstream of you.'],
 ];
 
 // A fixed seed, so two recordings move the pointer the same way.
@@ -75,6 +76,7 @@ const context = await browser.newContext({
   viewport: { width: W, height: H },
   deviceScaleFactor: 1.5,
   locale: 'en-GB',
+  timezoneId: HERE.timezone,
   geolocation: { latitude: HERE.latitude, longitude: HERE.longitude },
 });
 const page = await context.newPage();
@@ -318,25 +320,24 @@ console.log(`       clock now ${await page.getByTestId('replay-clock').textConte
 await sleep(1200);
 await scrollTo(page.getByRole('heading', { name: 'What happened, and when' }), 96, 1300);
 
-// 5. Live, where you are.
-await scene(52.5, `Use my location (the browser is placed in ${HERE.name})`);
+// 5. Live, where you are, and how unusual the rain is.
+const line = async () => `${await page.getByTestId('level').textContent()} | ${await page.getByTestId('sentence').textContent()} | ${(await page.getByTestId('trio').innerText()).replace(/\n/g, ' ')}`;
+await scene(52.5, `Use my location (${HERE.name}); how unusual is this?`);
 await click(page.getByRole('link', { name: 'Dry Sky, back to the start' }));
 await click(page.locator('.sheet').getByRole('button', { name: 'Use my location' }));
 await page.getByTestId('sentence').waitFor({ timeout: 40000 });
 await page.getByTestId('level').waitFor({ timeout: 40000 });
-await sleep(1500);
-await pointAt(page.locator('[data-testid="trio"] > *').nth(2), { fy: 0.3 });
-console.log(`       ${await page.getByTestId('level').textContent()} | ${await page.getByTestId('sentence').textContent()} | ${(await page.getByTestId('trio').innerText()).replace(/\n/g, ' ')}`);
-
-// 6. How unusual is this?
-await scene(65, 'How unusual is this? Two years of records');
+await sleep(1200);
+await pointAt(page.getByTestId('level'), { fx: 0.6 });
+console.log(`       ${await line()}`);
+await sleep(1800);
 await scrollTo(page.getByRole('heading', { name: 'How unusual is this?' }), 110, 1300);
 await click(page.getByRole('button', { name: 'Compare with the last two years' }));
 await page.getByTestId('unusual').getByText(/days on record/).first().waitFor({ timeout: 60000 });
-console.log(`       ${(await page.getByTestId('unusual').innerText()).replace(/\n/g, ' ').slice(0, 260)}`);
+console.log(`       ${(await page.getByTestId('unusual').innerText()).replace(/\n/g, ' ').slice(0, 300)}`);
 
-// 7. Another place, watched, and the list.
-await scene(74, `Add a place: ${PLACE}; the places list`);
+// 6. Another place, with a real official watch; watch it, and the app raises the alert.
+await scene(69.5, `Add a place: ${PLACE}; the alert; the places list`);
 await click(page.getByRole('button', { name: 'Search for a place' }));
 await sleep(450);
 for (const letter of PLACE) {
@@ -346,23 +347,30 @@ for (const letter of PLACE) {
 await click(page.locator('.panel .list .item').first());
 await page.getByTestId('sentence').waitFor({ timeout: 40000 });
 await page.getByTestId('level').waitFor({ timeout: 40000 });
-await pointAt(page.locator('[data-testid="trio"] > *').nth(2), { fy: 0.3 });
-console.log(`       ${await page.getByTestId('level').textContent()} | ${await page.getByTestId('sentence').textContent()} | ${(await page.getByTestId('trio').innerText()).replace(/\n/g, ' ')}`);
-await sleep(1800);
+await pointAt(page.getByTestId('level'), { fx: 0.6 });
+console.log(`       ${await line()}`);
+await sleep(1700);
 await scrollTo(page.getByRole('button', { name: 'Watch this place' }), 430, 1100);
 await click(page.getByRole('button', { name: 'Watch this place' }));
+await sleep(500);
+await scrollTo(page.getByTestId('official'), 100, 1200);
+await pointAt(page.getByTestId('official'), { fx: 0.4, fy: 0.12 });
+console.log(`       ${(await page.getByTestId('official').innerText()).replace(/\n/g, ' ').slice(0, 420)}`);
+const band = page.getByTestId('news');
+await band.waitFor({ timeout: 25000 });
+console.log(`       band at ${stamp(clock())}: ${(await band.innerText()).replace(/\n/g, ' ')}`);
 await sleep(700);
-await click(page.getByRole('button', { name: 'All my places' }));
+await pointAt(band, { fx: 0.35 });
+await sleep(1500);
+await click(page.getByRole('link', { name: 'Dry Sky, back to the start' }));
 await page.getByTestId('watchlist').waitFor();
-await page.getByTestId('watchlist').getByTestId('level').nth(1).waitFor({ timeout: 20000 }).catch(() => undefined);
 console.log(`       ${(await page.getByTestId('watchlist').innerText()).replace(/\n/g, ' ').slice(0, 300)}`);
-await sleep(600);
-await pointAt(page.getByTestId('watchlist').getByTestId('level').first(), { slow: 1.2 });
-await sleep(900);
-await pointAt(page.getByRole('button', { name: 'Turn on alerts on this device' }), { slow: 1.2 }).catch(() => undefined);
+// The panel keeps its place when the screen changes; roll it back to the top of the list.
+await pointAt(page.getByTestId('watchlist'), { fx: 0.3, fy: 0.3 });
+await scrollBy(-500, 700);
 
-// 8. Limits, and who else works on this.
-await scene(97, 'What it cannot do; who else works on this');
+// 7. Limits, and who else works on this.
+await scene(98.5, 'What it cannot do; who else works on this');
 await click(page.getByRole('button', { name: 'Menu' }));
 await sleep(500);
 await pointAt(page.locator('.panel'), { fy: 0.45 });
@@ -371,10 +379,10 @@ await click(page.getByRole('button', { name: /How this works, data and limits/ }
 await page.getByRole('heading', { name: 'How Dry Sky works' }).waitFor();
 await moveTo(980 + between(-20, 20), 420 + between(-20, 20));
 await scrollTo(page.getByRole('heading', { name: 'What it cannot do' }), 70, 1700);
-while (clock() < 105.3) await sleep(20);
+while (clock() < 105.8) await sleep(20);
 await scrollTo(page.getByRole('heading', { name: 'Who else works on this problem' }), 70, 2200);
-await scene(119, 'End');
-await sleep(300);
+await scene(119.2, 'End');
+await sleep(200);
 
 await cdp.send('Page.stopScreencast');
 const total = clock();

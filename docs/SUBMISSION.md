@@ -64,17 +64,19 @@ Both are 1 minute 59 seconds. They are a recording of the real app with live dat
 | 0:13 | Valencia replay opens; the pointer rests on Paiporta | "In October 2024, floods killed 241 people in Spain. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
 | 0:27 | Pointer goes round the outline, up the dashed line, then to the numbers and the label | "This outline is Paiporta's watershed: the land whose rain runs down to the town. The dashed line is the water's route. By 5 pm: 20 millimetres on the town, 256 upstream. The label says: take this seriously." |
 | 0:44 | The time slider is dragged back to 12:00, then the timeline | "At noon, the label was already at its top step. The phone alert came at 8:11 that night." |
-| 0:53 | Start screen, "Use my location", live result | "It works live, anywhere. Tap Use my location, and it draws your watershed and reads today's rain. For this recording, the browser is placed in Bali." |
-| 1:05 | "How unusual is this?", Compare with the last two years | "How unusual is that rain? It ranks it against two years of records for the same watershed." |
-| 1:14 | Search for London, Watch this place, the places list | "Add places, like in a weather app. This is London, with the whole Thames valley above it. Tap Watch, and the list shows each place with its label. It rechecks them every half hour, and alerts you, while the app is open." |
-| 1:37 | Menu, "How this works", "What it cannot do" | "Dry Sky shows rain, not floods, and never says you are safe." |
-| 1:45 | "Who else works on this problem" | "Who else works on this? The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers. We found no public tool that shows the rain upstream of you." |
+| 0:53 | Start screen, "Use my location", live result for Sammamish | "It works live, anywhere. Tap Use my location. This is Sammamish, Washington, and its watershed." |
+| 1:02 | "How unusual is this?", Compare with the last two years | "How unusual is the rain? It ranks it against two years of records for this watershed." |
+| 1:10 | Search for Skokomish, live result, "Watch this place" | "Add places, like in a weather app. This is the Skokomish River, in the same state. The label says: worth watching. I tap Watch." |
+| 1:24 | Official warnings and measured river levels | "A real flood watch is in effect, and the river gauge is near flood level." |
+| 1:31 | The alert band appears; the places list | "The app keeps checking my places, and alerts me when one moves up a step." |
+| 1:39 | Menu, "How this works", "What it cannot do" | "Dry Sky shows rain, not floods, and never says you are safe." |
+| 1:46 | "Who else works on this problem" | "Who else works on this? The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers. We found no public tool that shows the rain upstream of you." |
 
-Tips: speak a little slower than feels natural, and pause after each number. Paiporta is said "pie-POR-ta". The live numbers for Bali and London were real at the moment of recording, so the script does not read them out.
+Tips: speak a little slower than feels natural, and pause after each number. Paiporta is said "pie-POR-ta" and Skokomish "sko-KOH-mish". You can add "where I live" after Sammamish if you want to.
 
-**About "Use my location" in the video.** The recording is made on a cloud computer, which has no location of its own, and a public video should not show where you live. So the recording browser is told it is in Ubud, Bali, where it was raining, and the video says so in words. Everything shown for that spot is the app's real, live answer.
+**What is real in the live part.** Everything. It was recorded on Sat 12 Dec 2026 at about 7:40 PM Pacific. "Use my location" is set to the centre of Sammamish, Washington (the town, not an address), because the recording runs on a cloud computer that has no location of its own. The Skokomish River really had a Flood Watch from the US National Weather Service (issued 12 Dec at 2:57 PM, in effect until 16 Dec at 4:00 AM Pacific), and its gauge near Potlatch really read 4.78 m, with flooding starting at 5.03 m. The alert band is the app's own check finding that place at step 2. If you record again another day, these will have changed.
 
-**What is not in the video, and why.** Two minutes is the limit, so the video shows the core path. Left out: official US warnings and US river gauges (the recording computer cannot reach those two services, and a recorded answer must never be shown as live), the two Texas replays, the light and dark switch, and the forecast tab. Judges can try all of them in the app.
+**What is not in the video, and why.** Two minutes is the limit. Left out: the two Texas replays, the light and dark switch, and the forecast tab. The pop-up notification is also not visible, because a pop-up appears outside the page and a recording of the page cannot capture it; the band across the top is the same alert inside the app. Judges can try all of these in the app.
 
 ## 6. URL to your application
 
