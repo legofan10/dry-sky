@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MapView, RAIN_COLOURS, RAIN_STEPS } from '../components/MapView.tsx';
+import { MapView, RAIN_STEPS, rainRamp } from '../components/MapView.tsx';
 import { RainBars } from '../components/RainBars.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { StatTrio } from '../components/StatTrio.tsx';
@@ -202,7 +202,7 @@ export function LiveScreen({ pin, units, dark, isSaved, onPin, onToggleSave, onR
                 <div className="swatches" aria-label="Map dot colours">
                   {RAIN_STEPS.map((step, i) => (
                     <span key={step} className="row" style={{ gap: 0 }}>
-                      <i style={{ background: RAIN_COLOURS[i] }} />
+                      <i style={{ background: rainRamp(dark)[i] }} />
                       <span>{rainText(step, units)}+</span>
                     </span>
                   ))}

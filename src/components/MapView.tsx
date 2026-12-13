@@ -10,11 +10,14 @@ import type { LngLat, Watershed } from '../types.ts';
 /** Rain ramp steps in mm, and their colours (same values as tokens.css). */
 export const RAIN_STEPS = [1, 5, 20, 50, 100, 200];
 export const RAIN_COLOURS = ['#DCE9F3', '#A9CBE4', '#6FA6D0', '#3A7DB5', '#1F5F99', '#0E3A66'];
+/** On a dark map the heaviest rain must be the brightest, so the ramp runs the other way. */
+export const RAIN_COLOURS_DARK = ['#1E3A52', '#2B5A82', '#3A7DB5', '#6FA6D0', '#A9CBE4', '#DCE9F3'];
+export const rainRamp = (dark: boolean) => (dark ? RAIN_COLOURS_DARK : RAIN_COLOURS);
 
-function rainColour(mm: number): string {
+function rainColour(mm: number, dark: boolean): string {
   let i = 0;
   while (i < RAIN_STEPS.length - 1 && mm >= RAIN_STEPS[i + 1]) i++;
-  return RAIN_COLOURS[i];
+  return rainRamp(dark)[i];
 }
 
 interface Props {
@@ -133,14 +136,14 @@ export function MapView({ pin, watershed, dots, wettestAt, dark, onPick }: Props
         .filter((d) => d.mm >= RAIN_STEPS[0])
         .map((d) => ({
           type: 'Feature' as const,
-          properties: { colour: rainColour(d.mm), radius: 4 + Math.min(5, Math.sqrt(d.mm) / 3) },
+          properties: { colour: rainColour(d.mm, dark), radius: 4 + Math.min(5, Math.sqrt(d.mm) / 3) },
           geometry: { type: 'Point' as const, coordinates: d.at },
         })),
     });
     (map.getSource('wettest') as maplibregl.GeoJSONSource | undefined)?.setData(
       wettestAt ? { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: wettestAt } } : empty,
     );
-  }, [dots, wettestAt, ready]);
+  }, [dots, wettestAt, ready, dark]);
 
   // Pin.
   useEffect(() => {
