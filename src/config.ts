@@ -85,3 +85,11 @@ export const ROUTE_TOLERANCE_KM = 1.5;
 export const WAVE_PACE_KMH: [number, number] = [7, 12];
 /** The same pace in miles per hour (6.6 to 11.5 km/h is 4.1 to 7.1 mph). */
 export const WAVE_PACE_MPH: [number, number] = [4, 7];
+
+/**
+ * Triggers for the three-step "how seriously to take this" label, in mm at the wettest point.
+ * They are borrowed from Spain's weather agency (AEMET): for 12 hours of rain in most of the
+ * country it issues an orange warning at 80 mm and a red one at 120 mm. They are provisional,
+ * we apply them to windows of 6 to 24 hours, and the right numbers differ between climates.
+ */
+export const LEVEL = { heavyMm: 80, seriousMm: 120 };

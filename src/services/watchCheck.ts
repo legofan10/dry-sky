@@ -1,6 +1,7 @@
 import { MIN_SPACING_KM, TARGET_SAMPLES } from '../config.ts';
 import { isEmpty, nowIndex, summarise } from '../core/basin.ts';
 import { sampleGrid } from '../core/geo.ts';
+import { levelOf, officialLevel, type Level, type OfficialLevel } from '../core/level.ts';
 import { pickHeadline, type Headline } from '../core/watch.ts';
 import type { SavedPlace } from '../storage/local.ts';
 import { fetchAlerts, type Alert } from './alerts.ts';
@@ -9,6 +10,9 @@ import { fetchWatershed } from './watershed.ts';
 
 export interface WatchResult {
   headline: Headline;
+  /** The three-step label for that window, official flood alerts included. */
+  level: Level;
+  official: OfficialLevel;
   /** Official flood alerts in effect at the pin (United States only). */
   floodAlerts: Alert[];
   checkedAt: number;
@@ -33,5 +37,6 @@ export async function checkPlace(place: SavedPlace, signal?: AbortSignal): Promi
     if ((err as Error).name === 'AbortError') throw err;
     // The rain check still stands without the official alerts.
   }
-  return { headline, floodAlerts, checkedAt: Date.now() };
+  const official = officialLevel(floodAlerts.map((a) => a.event));
+  return { headline, level: levelOf(headline.summary, headline.kind, official), official, floodAlerts, checkedAt: Date.now() };
 }

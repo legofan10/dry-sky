@@ -24,8 +24,9 @@ export function pickHeadline(past6: Summary, next24: Summary): Headline {
   return a.summary.wettestMm > b.summary.wettestMm ? a : b;
 }
 
-/** Order for the list: official warnings first, then by sentence, then by the wettest point. */
-export function watchOrder(a: { headline: Headline; warnings: number }, b: { headline: Headline; warnings: number }): number {
+/** Order for the list: highest step first, then official warnings, then by sentence, then by the wettest point. */
+export function watchOrder(a: { headline: Headline; warnings: number; level?: number }, b: { headline: Headline; warnings: number; level?: number }): number {
+  if ((a.level ?? 1) !== (b.level ?? 1)) return (b.level ?? 1) - (a.level ?? 1);
   if ((a.warnings > 0) !== (b.warnings > 0)) return a.warnings > 0 ? -1 : 1;
   const diff = attention(b.headline.kind) - attention(a.headline.kind);
   if (diff !== 0) return diff;

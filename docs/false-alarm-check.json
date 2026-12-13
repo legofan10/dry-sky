@@ -11,6 +11,27 @@
     "upstream": 5,
     "hotspot": 2
   },
+  "levels": {
+    "nothingStandsOut": 656,
+    "worthWatching": 6,
+    "takeThisSeriously": 2
+  },
+  "daysAtTakeThisSeriously": [
+    {
+      "day": "2024-10-29",
+      "pin": 19.7,
+      "avg": 85.2,
+      "max": 255.6,
+      "kind": "upstream"
+    },
+    {
+      "day": "2025-10-11",
+      "pin": 126.3,
+      "avg": 86.6,
+      "max": 128.4,
+      "kind": "similar"
+    }
+  ],
   "daysWithBasinAverageAtLeast": {
     "mm20": 8,
     "mm30": 5,

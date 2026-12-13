@@ -5,12 +5,15 @@ import { changeText, stageText } from '../../src/core/units.ts';
 import { attention, pickHeadline, watchOrder, watchText } from '../../src/core/watch.ts';
 import { inUsBounds, mergeAlerts, parseAlerts } from '../../src/services/alerts.ts';
 import { categoryText, chooseGauges, parseFloodStages, stageChange } from '../../src/services/gauges.ts';
+import { LEVEL_NAME, levelAdvice, levelOf, officialLevel } from '../../src/core/level.ts';
+import { summarise } from '../../src/core/basin.ts';
+import { sentenceKind } from '../../src/core/wording.ts';
 import { chainSegments, routeTo } from '../../src/core/route.ts';
 import { distanceKm } from '../../src/core/geo.ts';
 import { parseFlowpath } from '../../src/services/flowpath.ts';
 import { parseDaily } from '../../src/services/history.ts';
 import { parseWatershed } from '../../src/services/watershed.ts';
-import type { LngLat, Summary } from '../../src/types.ts';
+import type { LngLat, Replay, Summary } from '../../src/types.ts';
 
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
 
@@ -207,6 +210,62 @@ describe("the water's route to the pin (recorded from the real terrain service)"
     expect(routeTo(chainSegments(segments, chiva), chiva, madrid, 1.5)).toBeNull();
     expect(routeTo([], chiva, paiporta, 1.5)).toBeNull();
     expect(parseFlowpath({ message: 'Sorry, no nearby river segment found.' })).toEqual([]);
+  });
+});
+
+describe('how serious is this: the three steps', () => {
+  const summary = (pinMm: number, basinAvgMm: number, wettestMm: number): Summary => ({
+    hours: 6, pinMm, basinAvgMm, wettestMm, wettestAt: null, wettestDistanceKm: null, wettestDirection: null, pointTotals: [],
+  });
+  const replay = (id: string) => JSON.parse(readFileSync(new URL(`../../src/data/replays/${id}.json`, import.meta.url), 'utf8')) as Replay;
+  const firstHourAt = (r: Replay, step: number) => {
+    for (let i = 5; i < r.series.time.length; i++) {
+      const s = summarise(r.series, r.pin, 0, i + 1);
+      if (levelOf(s, sentenceKind(s)) >= step) return new Date((r.series.time[i] + r.series.utcOffsetSeconds) * 1000).toISOString().slice(8, 16);
+    }
+    return null;
+  };
+
+  it('follows the published rules', () => {
+    expect(levelOf(summary(0, 0, 2), 'little')).toBe(1);
+    expect(levelOf(summary(30, 30, 40), 'similar')).toBe(1);
+    expect(levelOf(summary(2.7, 12.3, 29.2), 'upstream')).toBe(2); // 14 Aug 2024 in the 664-day check
+    expect(levelOf(summary(60, 60, 85), 'similar')).toBe(2);
+    expect(levelOf(summary(126.3, 86.6, 128.4), 'similar')).toBe(3); // 11 Oct 2025
+    expect(levelOf(summary(19.7, 85.2, 255.6), 'upstream')).toBe(3); // 29 Oct 2024
+  });
+
+  it('lets official flood alerts raise the step, and only flood alerts', () => {
+    expect(officialLevel([])).toBe(0);
+    expect(officialLevel(['Flood Watch'])).toBe(2);
+    expect(officialLevel(['Flood Advisory', 'Flash Flood Warning'])).toBe(3);
+    expect(officialLevel(['Flash Flood Emergency'])).toBe(3);
+    expect(levelOf(summary(0, 0, 0), 'little', 3)).toBe(3);
+    expect(levelOf(summary(0, 0, 0), 'little', 2)).toBe(2);
+    const fromRecording = parseAlerts(fixture('nws-alerts-point.json'), 'pin').filter((a) => a.flood).map((a) => a.event);
+    expect(officialLevel(fromRecording)).toBe(3); // the recorded Flood Warning
+  });
+
+  it('reaches step 3 in the Valencia replay from 12:00, hours before the water and the phone alert', () => {
+    const r = replay('valencia-2024');
+    expect(firstHourAt(r, 2)).toBe('29T07:00');
+    expect(firstHourAt(r, 3)).toBe('29T12:00');
+  });
+
+  it('reaches step 3 in both Texas replays from 01:00', () => {
+    expect(firstHourAt(replay('texas-2025-kerrville'), 3)).toBe('04T01:00');
+    expect(firstHourAt(replay('texas-2025-comfort'), 3)).toBe('04T01:00');
+  });
+
+  it('never calls a place safe, and step 1 says it is not an all-clear', () => {
+    for (const level of [1, 2, 3] as const) {
+      for (const official of [0, 2, 3] as const) {
+        for (const tense of ['past', 'future'] as const) {
+          expect(`${LEVEL_NAME[level]} ${levelAdvice(level, official, tense)}`).not.toMatch(/\bsafe\b|no danger|no risk|will flood|will not flood/i);
+        }
+      }
+    }
+    expect(levelAdvice(1, 0, 'past')).toMatch(/not an all-clear/);
   });
 });
 

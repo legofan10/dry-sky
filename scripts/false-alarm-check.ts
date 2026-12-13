@@ -13,6 +13,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { summarise } from '../src/core/basin.ts';
+import { levelOf } from '../src/core/level.ts';
 import { sentenceKind } from '../src/core/wording.ts';
 import type { LngLat, RainSeries, Replay } from '../src/types.ts';
 
@@ -65,7 +66,7 @@ const local = series.time.map((t) => {
   return { day: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 });
 
-interface Day { day: string; pin: number; avg: number; max: number; kind: string; missing: boolean }
+interface Day { day: string; pin: number; avg: number; max: number; kind: string; level: number; missing: boolean }
 const days: Day[] = [];
 for (let i = 0; i < series.time.length; i++) {
   if (local[i].hour !== 0) continue;
@@ -73,7 +74,7 @@ for (let i = 0; i < series.time.length; i++) {
   if (end >= series.time.length || local[end].hour !== AT_HOUR || local[end].day !== local[i].day) continue; // skips the two clock-change days
   const missing = series.pin.slice(i, end + 1).some((v) => v == null) || series.points.some((p) => p.mm.slice(i, end + 1).some((v) => v == null));
   const s = summarise(series, replay.pin, i, end + 1);
-  days.push({ day: local[i].day, pin: s.pinMm, avg: s.basinAvgMm, max: s.wettestMm, kind: sentenceKind(s), missing });
+  days.push({ day: local[i].day, pin: s.pinMm, avg: s.basinAvgMm, max: s.wettestMm, kind: sentenceKind(s), level: levelOf(s, sentenceKind(s)), missing });
 }
 
 const good = days.filter((d) => !d.missing);
@@ -93,6 +94,8 @@ const result = {
     upstream: count((d) => d.kind === 'upstream'),
     hotspot: count((d) => d.kind === 'hotspot'),
   },
+  levels: { nothingStandsOut: count((d) => d.level === 1), worthWatching: count((d) => d.level === 2), takeThisSeriously: count((d) => d.level === 3) },
+  daysAtTakeThisSeriously: good.filter((d) => d.level === 3).map((d) => ({ day: d.day, pin: +d.pin.toFixed(1), avg: +d.avg.toFixed(1), max: +d.max.toFixed(1), kind: d.kind })),
   daysWithBasinAverageAtLeast: { mm20: count((d) => d.avg >= 20), mm30: count((d) => d.avg >= 30), mm50: count((d) => d.avg >= 50), mm85: count((d) => d.avg >= 85) },
   daysWithWettestPointAtLeast: { mm50: count((d) => d.max >= 50), mm100: count((d) => d.max >= 100), mm200: count((d) => d.max >= 200) },
   eventDay: event && { day: event.day, pin: +event.pin.toFixed(1), avg: +event.avg.toFixed(1), max: +event.max.toFixed(1), kind: event.kind, rankByBasinAverage: byAvg.findIndex((d) => d.day === event.day) + 1 },
