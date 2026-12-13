@@ -34,6 +34,8 @@ Deadline: **Sunday 13 Dec 2026, 10:00 AM PT.** Target: submit by 9:00 AM.
 
 - 5:56 PM — Sai asked for a deadly-or-not verdict, an intro for first-time users, automatic use of location, a weather-app style list of places, and constant monitoring with alerts. Built by about 6:10 PM (D16, D17): the three-step "how serious is this" label with its tests; first-time intro; "Use my location" that is remembered; places list on the start screen; checks that run on every screen with a band and optional notifications when a place moves up a step; light/dark switch. Tests now: 66 unit tests, 38 walk-through checks.
 
+- 6:36 PM — Sai pasted the real submission form and asked for the demo video. Recorded by about 7:05 PM (D18): a 1 min 58 s silent video of the real app with live data, plus a read-along version with the voice-over lines underneath; `docs/SUBMISSION.md` rewritten to match the form (key phrase, 2000-character description, background research).
+
 ## Next
 
 1. Sai: say whether the new features (D12 to D14) should stay as built.

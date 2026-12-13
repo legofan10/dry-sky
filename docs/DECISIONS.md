@@ -104,6 +104,10 @@ Sai asked for a first-time explanation, automatic use of the device's location, 
 - **Still true (D10):** nothing can run while the app is closed. On an iPhone that means when you leave the app. Real background alerts need a server that holds each person's places, which means accounts, cost and privacy work. That is the first job after the hackathon, and the app says plainly what it can and cannot do.
 - **Light and dark:** both are right. The app follows the device, and the menu now lets the person pick.
 
+## D18. The demo video is two minutes and is recorded by a script — Done (Sat 12 Dec 2026, about 7:05 PM PT)
+
+Sai asked for a three-minute demo video with a natural-looking mouse. The submission form Sai pasted says judges will not watch past two minutes, so the video is 1 minute 58 seconds. It is a recording of the real built app made by `tests/e2e/demo-video.mjs`: the app talks to the real services while it is recorded and loading times are left in. The only thing added is a mouse pointer, because a browser without a screen draws none. The live place is Petrópolis, Brazil, picked because it was raining there at the time; no US place is used because the recording machine cannot reach the two US government services, and a recorded answer must never be shown as live. Sai records the voice. The form also asks for a two-sentence link to the key phrase and a description of at most 2000 characters, so `docs/SUBMISSION.md` was rewritten to follow the form.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

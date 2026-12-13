@@ -16,7 +16,7 @@ Entry for the **Blind Spot Hackathon**. Kickoff phrase: "After the headlines: bu
 
 - **Deadline: Sunday 13 Dec 2026, 10:00 AM Pacific. No late submissions.**
 - Judged on Importance (weighted most), Build (a rough working tool beats a polished idea), Neglectedness (say what was searched and what is missing), Honesty (claims match evidence, limits stated).
-- Needs: a new **public** GitHub repo with full history, a deployed prototype link, a README, a 2 to 3 minute narrated demo video that also names who else works on the problem, a description of at most 300 words, and credits for AI tools, libraries and licences.
+- Needs: a new **public** GitHub repo with full history, a deployed prototype link, a README, a narrated demo video of **2 minutes at most** (the form says judges stop watching there) that also names who else works on the problem, a two-sentence link to the key phrase, a description of at most **2000 characters**, a background-research answer, and a declaration of AI tools, libraries and licences. `docs/SUBMISSION.md` follows the form field by field.
 
 Long-term aim: a real consumer product on iOS and Android.
 
@@ -87,7 +87,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `docs/ROADMAP.md` | Ten phases with times, and what Sai must do personally |
 | `docs/DECISIONS.md` | Dated log of decisions and open questions |
 | `docs/PROGRESS.md` | Running record of done and outstanding work |
-| `docs/SUBMISSION.md` | The 300-word description, video script and credits for the form |
+| `docs/SUBMISSION.md` | Every answer for the submission form, the timed voice-over script, and how to add the voice |
 
 ## Commands
 
@@ -99,6 +99,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `npm run build` | Type-checks and builds the app into `dist/` |
 | `npm run replays` | Rebuilds the replay files from the real archives (needs network) |
 | `npm run false-alarms` | Re-runs the 664-day false-alarm check for the Paiporta basin (needs network) |
+| `NODE_USE_ENV_PROXY=1 node tests/e2e/demo-video.mjs` | Records the silent 2-minute demo video of the built app with live data (needs the preview server, Playwright and ffmpeg) |
 | `npm run arrival-check` | Re-runs the flood-wave pace and arrival-time tests behind D15 (needs network) |
 
 In a sandbox that needs a proxy for Node's fetch, prefix network scripts with `NODE_USE_ENV_PROXY=1`.
