@@ -1,0 +1,119 @@
+import { BackIcon } from '../components/Icons.tsx';
+import { WORDING } from '../config.ts';
+
+/** Method, data, limits, test results, credits and privacy, in plain language. */
+export function HowPage({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="overlay">
+      <article className="page">
+        <button className="icon-btn" onClick={onBack} aria-label="Back to the map"><BackIcon /></button>
+        <h1>How Dry Sky works</h1>
+        <p>
+          Dry Sky shows the rain falling on the land that drains to you. It exists because a flash flood can arrive where it is not raining.
+        </p>
+
+        <h2>What a watershed is</h2>
+        <p>
+          Think of a bathtub. Wherever water lands in the tub, it runs to the drain. A watershed is the tub: all the land whose rain runs downhill
+          to one point. You are standing at the drain. A weather app tells you whether water is dripping on the drain. Dry Sky looks at the whole tub.
+        </p>
+
+        <h2>How the three numbers are made</h2>
+        <ol>
+          <li>You drop a pin. We ask the Global Watersheds service for the outline of the land that drains to it.</li>
+          <li>We place a grid of sample points inside the outline, about 70 of them, never closer together than 1.5 km.</li>
+          <li>We ask Open-Meteo for hourly rain at your pin and at every sample point, from the finest weather model that covers the place.</li>
+          <li><strong>At your pin</strong> is the rain at the pin. <strong>Basin average</strong> is the average of the sample points. <strong>Wettest upstream</strong> is the sample point with the most rain, with its straight-line distance and direction from you.</li>
+        </ol>
+        <p>
+          We show the wettest point because an average can hide a storm. In our Texas replay the average over 1,260 km² was 15 mm while one part of the basin had 167 mm.
+        </p>
+
+        <h2>How the sentence is chosen</h2>
+        <p>There is no risk score. One of four sentences is picked by plain comparisons. The trigger values are provisional.</p>
+        <ul>
+          <li>If the wettest point had under {WORDING.littleMm} mm: little rain shows in the data.</li>
+          <li>If the wettest point had at least {WORDING.hotspotMinMm} mm and at least {WORDING.hotspotRatio} times the basin average: a concentrated storm upstream.</li>
+          <li>If the basin average is at least {WORDING.upstreamMinAvgMm} mm and at least {WORDING.upstreamRatio} times the rain at your pin: most of the rain is upstream of you.</li>
+          <li>Otherwise: rain here and upstream is similar.</li>
+        </ul>
+
+        <h2>What it cannot do</h2>
+        <ul>
+          <li><strong>It never tells you a place is safe.</strong> Low numbers can be wrong, and floods have other causes.</li>
+          <li>It shows rain, not floods. It does not predict water depth, flood extent or arrival time.</li>
+          <li>The rain numbers are weather-model output, not measurements. Models misplace and weaken small, violent storms.</li>
+          <li>The outline comes from terrain data at about 90 m. It is unreliable for very small watersheds, flat land, cities, karst, and where canals or pipes move water.</li>
+          <li>It knows nothing about dam releases or failures, snowmelt, storm surge, saturated soil or blocked drains.</li>
+          <li>It has no alerts. It only shows numbers when you open it.</li>
+          <li>It does not replace official warnings. If an official warning says move, move.</li>
+        </ul>
+
+        <h2>What our tests showed, including what failed</h2>
+        <p>
+          We replayed 29 October 2024 for Paiporta, Spain, using archived model data. Rain from midnight to 17:00 local time, in mm. The phone alert was sent at 20:11.
+        </p>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Weather model (grid)</th><th className="num">Pin</th><th className="num">Basin avg</th><th className="num">Wettest</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AROME France (2.5 km), used in the replay</td><td className="num">19.7</td><td className="num">85.2</td><td className="num">255.6</td></tr>
+              <tr><td>UK Met Office global (10 km)</td><td className="num">33.7</td><td className="num">67.0</td><td className="num">90.0</td></tr>
+              <tr><td>ECMWF IFS (25 km)</td><td className="num">48.9</td><td className="num">57.2</td><td className="num">63.5</td></tr>
+              <tr><td>ARPEGE Europe (11 km)</td><td className="num">75.7</td><td className="num">61.7</td><td className="num">91.0</td></tr>
+              <tr><td>ICON-EU (7 km)</td><td className="num">120.3</td><td className="num">103.4</td><td className="num">128.9</td></tr>
+              <tr><td>GFS (13 to 25 km)</td><td className="num">37.4</td><td className="num">30.8</td><td className="num">37.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="caption">
+          The first row is the app's own replay data. The other rows are from a one-off check on 12 Dec 2026 with a slightly different sample grid (77 points).
+        </p>
+        <ul>
+          <li>Only the fine model shows what happened: little rain at the town, a lot upstream. Coarse models smear the storm, and three of them put more rain on the town than the basin average. That is why Dry Sky asks for the finest model and tells you when only a coarse one exists.</li>
+          <li>Even the fine model is far too low. A gauge at Turís measured 771.8 mm that day. The model's wettest point by 17:00 is 256 mm.</li>
+          <li>The model shows about 20 mm at Paiporta. Observers there reported no rain at 19:03.</li>
+          <li>We have replayed two events, both chosen because they were disasters. We have not yet counted how often the same numbers appear on days when nothing happens. Until that false-alarm count exists, nobody should treat these numbers as a warning system.</li>
+        </ul>
+
+        <h2>Where the data comes from</h2>
+        <ul>
+          <li>
+            <strong>Watershed outlines:</strong> <a href="https://mghydro.com/watersheds/" target="_blank" rel="noreferrer">Global Watersheds</a> by Matthew Heberger (2022), built on MERIT-Hydro terrain data (Yamazaki and others, 2019). A free service run by one person.
+          </li>
+          <li>
+            <strong>Rain:</strong> <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (CC BY 4.0), which redistributes national weather models such as AROME (Météo-France), HRRR (NOAA), ICON (DWD) and UKV (UK Met Office). Free tier, non-commercial use.
+          </li>
+          <li>
+            <strong>Map:</strong> <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a>, © OpenMapTiles, data from OpenStreetMap contributors, drawn with MapLibre GL JS.
+          </li>
+          <li><strong>Replay facts and times:</strong> each one is shown with its source inside the replay.</li>
+        </ul>
+
+        <h2>Who else works on this problem</h2>
+        <ul>
+          <li>National weather services issue official warnings, usually for a district. In several countries forecasters use the WMO Flash Flood Guidance System, which looks at rain basin by basin. It is a tool for forecasters, not the public.</li>
+          <li>Google Flood Hub publishes river forecasts and a flash-flood likelihood on a coarse grid, mainly for cities.</li>
+          <li>Global Watersheds draws the outline for any point but shows no rain. We build on it.</li>
+          <li>An open-source project called "drainage" does part of this for the United States only.</li>
+          <li>River apps such as RiverApp and Rivercast need a river gauge. Small ravines have none.</li>
+        </ul>
+        <p>We searched app stores, GitHub and Product Hunt with seventeen queries and found no public tool that shows rain over the watershed of any pin worldwide. Our search was limited and in English, so we may have missed one.</p>
+
+        <h2>Privacy</h2>
+        <p>
+          No account, no tracking, no analytics. The only thing that leaves your device is the coordinates of your pin and of the sample points, sent to the watershed and weather services so they can answer. Saved places stay in this browser. You can erase them from the menu.
+        </p>
+
+        <h2>About</h2>
+        <p>
+          Built for the Blind Spot Hackathon, December 2026, with Claude (Anthropic) as the coding assistant. The code, the research notes and the full history are public at{' '}
+          <a href="https://github.com/legofan10/dry-sky" target="_blank" rel="noreferrer">github.com/legofan10/dry-sky</a>.
+        </p>
+        <p><button className="btn primary" onClick={onBack}>Back to the map</button></p>
+      </article>
+    </div>
+  );
+}

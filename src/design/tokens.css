@@ -1,0 +1,65 @@
+/*
+ * Design tokens. Every colour, type size and spacing value in the app comes from here.
+ * The one rule of colour: blue (--water) means upstream, amber (--you) means you.
+ * There is no green and no red anywhere, because the app never says "safe" or "danger".
+ * Contrast ratios are listed in docs/DESIGN_SYSTEM.md; all text pairs pass 4.5 to 1.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: #f5f2ea;
+  --surface: #ffffff;
+  --ink: #16222b;
+  --muted: #56636d;
+  --line: #dcd6c8;
+  --water: #1f5f99;
+  --water-soft: rgba(31, 95, 153, 0.1);
+  --you: #a85a00;
+  --on-water: #ffffff;
+  --skeleton: #e9e4d8;
+
+  /* Rain ramp, light to heavy. One hue, so it also reads in greyscale. */
+  --rain-1: #dce9f3;
+  --rain-2: #a9cbe4;
+  --rain-3: #6fa6d0;
+  --rain-4: #3a7db5;
+  --rain-5: #1f5f99;
+  --rain-6: #0e3a66;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 600 2.5rem/2.75rem var(--font);
+  --title: 600 1.375rem/1.75rem var(--font);
+  --body: 400 1.0625rem/1.5rem var(--font);
+  --label: 500 0.9375rem/1.25rem var(--font);
+  --caption: 400 0.8125rem/1.125rem var(--font);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --radius: 12px;
+  --radius-sheet: 20px;
+  --touch: 44px;
+  --ease: 200ms ease-out;
+  --sheet-shadow: 0 -2px 16px rgba(22, 34, 43, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1418;
+    --surface: #162027;
+    --ink: #e8eef2;
+    --muted: #9ba8b1;
+    --line: #27343d;
+    --water: #6db3ea;
+    --water-soft: rgba(109, 179, 234, 0.14);
+    --you: #f2a65a;
+    --on-water: #0d1418;
+    --skeleton: #1f2c35;
+    --sheet-shadow: 0 -2px 16px rgba(0, 0, 0, 0.5);
+  }
+}
