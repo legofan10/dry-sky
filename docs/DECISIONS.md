@@ -112,6 +112,8 @@ Amended at about 7:25 PM PT: Sai asked for the video to show "Use my location", 
 
 Amended again at about 7:45 PM PT: Sai asked for their own location (Sammamish, Washington, given by Sai for this purpose), for the US features to be shown, and for a real alert. With Sai's approval the recording machine was allowed to reach `api.weather.gov` and `api.water.noaa.gov`, so the US warnings and river gauges in the video are live requests like everything else. The location is set to the centre of the town, not an address. The added place is Skokomish, Washington, found by reading the National Weather Service's active alerts: a real Flood Watch for Mason County was in effect and the Skokomish River gauge near Potlatch read 4.78 m against a flood level of 5.03 m. Watching it makes the app's own check raise the band, which is the alert shown. The system notification itself cannot appear in a recording of the page, and the video does not pretend it does.
 
+Amended a third time at about 8:05 PM PT: Sai asked for Bali to be shown after Sammamish in place of Skokomish, because its rain looked more severe. Bali is now shown (rain upstream, and the two-year comparison is run there), but its label was "Nothing stands out", so it raises no alert. Skokomish is kept, shortened, because it is the only place in the video where the alert truly fires. Sai also asked for the written answers to lead with benefits and scope and keep limits brief, and for the credits to say that Sai directed the work with Claude as the tool; both are done in `docs/SUBMISSION.md` and the README without removing the disclosure that Claude wrote the code and ran the searches.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

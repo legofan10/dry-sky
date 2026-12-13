@@ -12,29 +12,37 @@ https://github.com/legofan10/dry-sky
 
 The 2024 Valencia flood made headlines because water reached towns where it was not raining, but when the headlines ended the public still had no way to see the rain falling upstream of them. Dry Sky is that missing tool: drop a pin anywhere on Earth and it shows the rain over the land that drains to it.
 
-## 3. Description (maximum 2000 characters; this is 1933)
+## 3. Description (maximum 2000 characters; this is 1942)
 
-Dry Sky shows the rain falling on the land that drains to you, not only the rain falling on you.
+Dry Sky answers a question no weather app answers: how much rain is falling on the land that drains to me?
 
-WHY IT MATTERS. On 29 October 2024 floods killed 241 people in Spain, 45 of them in one town, Paiporta. At 7:03 pm a weather observer network posted: "It is not raining in Paiporta, but the water is reaching them from further up." A gauge upstream measured 771.8 mm. The phone alert came at 8:11 pm, after the water. In July 2025 a flood wave on the Guadalupe River in Texas took hours to reach towns downstream. About 1.8 billion people live in flood-exposed places (a modelled estimate). The headlines ended, and weather apps still only answer "is it raining on me?"
+WHY IT MATTERS. A flash flood often hits a place where it is not raining. The rain falls upstream and the water arrives later. On 29 October 2024 floods killed 241 people in Spain. In the town of Paiporta the sky was dry. At 7:03 pm observers posted: "It is not raining in Paiporta, but the water is reaching them from further up." The phone alert came at 8:11 pm, after the water. For hours the danger was building upstream, where no ordinary person could see it. About 1.8 billion people live in flood-exposed places (a modelled estimate). Forecasters have tools that look upstream. The public has none.
 
-HOW IT WORKS. Drop a pin anywhere on Earth, search, or use your location. Dry Sky outlines your watershed (all the land whose rain runs downhill to that point), reads hourly rain from the finest weather model available there, and shows three numbers: rain at your pin, the average over the watershed, and the wettest spot upstream, with the route that water takes to you. One label follows fixed, published rules: Nothing stands out, Worth watching, or Take this seriously. You can keep a list of places, and it rechecks them every half hour while open. No account, no tracking, open data.
+WHAT IT GIVES YOU
+- Your watershed on a map: the exact land whose rain runs down to you, anywhere on Earth.
+- Three plain numbers: rain on you, the average upstream, and the wettest spot upstream, with the route that water takes to you.
+- One plain label: Nothing stands out, Worth watching, or Take this seriously.
+- Context: how unusual the rain is against two years of records and, in the US, official flood warnings and river gauges upstream of you.
+- A watch list: your location and saved places are rechecked every half hour, with an alert when one moves up a step.
+Free, no account, no tracking. It opens from a link on any phone.
 
-DOES IT WORK? Replaying Valencia with the weather-model data archived from that day: by 5 pm, 20 mm on Paiporta and 256 mm at the wettest point, 35 km upstream. The top label shows from noon, eight hours before the phone alert. Over 664 ordinary days for the same basin it showed on two, both real storms.
+PROOF. Replaying Valencia with the weather-model data archived from that day, Dry Sky shows 20 mm on Paiporta and 256 mm upstream by 5 pm. It says "Take this seriously" from noon: eight hours before the phone alert. Across 664 ordinary days for the same place, that top label appeared twice, both in real storms.
 
-HONEST LIMITS. It shows rain, not floods. It never predicts depth, never says "safe", and cannot alert you while closed. We tested an arrival-time estimate; it failed all three replays, so we left it out and say so in the app. One basin and three floods are evidence, not proof.
+LIMITS. It shows rain, not floods: it does not predict water depth, never says "safe", and alerts only while it is open. So far it is tested on three past floods.
 
-Built during the hackathon with Claude Code. Every figure is sourced in the repository.
+I built Dry Sky during the hackathon, using Claude Code as my tool. Every figure is sourced in the repository.
 
 ## 4. Background research
 
-EVIDENCE. Deaths: Spanish Government (241) and EFE (Paiporta, 45). The 7:03 pm post and 8:11 pm alert: Maldita.es timeline, 8 Nov 2024. Upstream rain of 771.8 mm at Turís: Beneyto and others, Universitat Politècnica de València, 2025. Texas gauge times: US National Weather Service. 1.81 billion people flood-exposed: Rentschler, Salhab and Jafino, Nature Communications, 2022 (modelled).
+WHY A PUBLIC TOOL FOR UPSTREAM RAIN MATTERS. In a flash flood the warning sign is rain on the hills above you, not rain on you. In Paiporta the sky was dry while a gauge upstream at Turís measured 771.8 mm, and the phone alert came after the water. Forecasters could see that. Residents could not. Dry Sky gives residents the same upstream view.
 
-WHO ELSE WORKS ON THIS, AND WHAT IS MISSING. We ran seventeen searches across app stores, GitHub and Product Hunt. Weather services warn by district. The WMO Flash Flood Guidance System looks at rain basin by basin, but it is for forecasters. Google Flood Hub forecasts rivers. Global Watersheds draws a watershed for any point but shows no rain (we build on it). An open-source project, "drainage", does part of this for the US only. River apps need gauges, and ravines have none. We found no public tool that shows rain over the watershed of any pin worldwide. Our search was limited and in English, so we may have missed one.
+EVIDENCE. Deaths: Spanish Government (241) and EFE (Paiporta, 45). The 7:03 pm post and 8:11 pm alert: Maldita.es timeline, 8 Nov 2024. Turís rainfall: Beneyto and others, Universitat Politècnica de València, 2025. Texas gauge times: US National Weather Service. 1.81 billion people flood-exposed: Rentschler, Salhab and Jafino, Nature Communications, 2022 (modelled).
 
-TESTS WE RAN. (1) Three replays (Paiporta 2024; Kerrville and Comfort, Texas 2025) using archived weather-model data, locked by automated tests. (2) 664 ordinary days for the Paiporta basin: the top label appeared on 2, the middle one on 6. (3) An arrival-time estimate failed all three replays (always too early), so it was cut. (4) We declined to show a flood depth or percentage because we could not back one with evidence. The label thresholds (80 and 120 mm) are borrowed from Spain's weather agency and were chosen before testing. Coarse weather models missed the Valencia storm, and the app says so.
+WHO ELSE WORKS ON THIS, AND WHAT IS MISSING. I searched app stores, GitHub and Product Hunt with seventeen queries. Weather services warn by district. The WMO Flash Flood Guidance System looks at rain basin by basin, but it is for forecasters. Google Flood Hub forecasts rivers. Global Watersheds draws a watershed for any point but shows no rain (Dry Sky builds on it). An open-source project, "drainage", does part of this for the US only. River apps need gauges, and ravines have none. I found no public tool that shows rain over the watershed of any pin worldwide. The search was limited and in English, so one may exist.
 
-TOOLS DECLARED. Built with Claude (Anthropic) through Claude Code, which wrote the code, tests and documents under my direction and ran the web research. The demo video is a recording of the real app using live data, driven by a script. No code existed before kickoff. Libraries: React, MapLibre GL JS, Vite, TypeScript, Vitest. Data: Global Watersheds (MERIT-Hydro), Open-Meteo, US National Weather Service, NOAA river gauges, OpenFreeMap and OpenStreetMap. Full sources and failed tests: docs/RESEARCH.md and docs/COMPETITORS.md in the repository.
+TESTS. (1) Three past floods replayed with archived weather-model data (Paiporta 2024; Kerrville and Comfort, Texas 2025), locked by automated tests. (2) 664 ordinary days for the Paiporta basin: the top label appeared on 2, the middle one on 6. (3) An arrival-time estimate failed all three replays, so I left it out. (4) I left out flood depth and flood percentage because nothing could back them up. The label thresholds (80 and 120 mm) come from Spain's weather agency and were chosen before testing.
+
+HOW I WORKED, AND TOOLS. I used Claude (Anthropic's AI, through Claude Code) as my tool. I chose the problem, wrote the prompts, set the rules and made each decision. Claude wrote the code, tests and documents and ran the web searches I asked for. The demo video is a recording of the real app with live data, driven by a script. No code existed before kickoff. Libraries: React, MapLibre GL JS, Vite, TypeScript, Vitest. Data: Global Watersheds (MERIT-Hydro), Open-Meteo, US National Weather Service, NOAA river gauges, OpenFreeMap and OpenStreetMap. Full sources and failed tests: docs/RESEARCH.md and docs/COMPETITORS.md in the repository.
 
 ## 5. Demo video link
 
@@ -56,25 +64,24 @@ Both are 1 minute 59 seconds. They are a recording of the real app with live dat
 
 **Getting the link (YouTube):** go to youtube.com, click **Create**, **Upload video**, choose the exported file, pick "No, it's not made for kids", and on the Visibility step choose **Unlisted**. Copy the link it gives you. Open that link in a private window to check that it plays without signing in.
 
-### What to say (236 words)
+### What to say (233 words)
 
 | From | On screen | Say |
 |---|---|---|
 | 0:00 | The intro screen | "This is Dry Sky. A flash flood can arrive where it is not raining. Dry Sky shows the rain on the land that drains to you." |
-| 0:13 | Valencia replay opens; the pointer rests on Paiporta | "In October 2024, floods killed 241 people in Spain. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
-| 0:27 | Pointer goes round the outline, up the dashed line, then to the numbers and the label | "This outline is Paiporta's watershed: the land whose rain runs down to the town. The dashed line is the water's route. By 5 pm: 20 millimetres on the town, 256 upstream. The label says: take this seriously." |
-| 0:44 | The time slider is dragged back to 12:00, then the timeline | "At noon, the label was already at its top step. The phone alert came at 8:11 that night." |
-| 0:53 | Start screen, "Use my location", live result for Sammamish | "It works live, anywhere. Tap Use my location. This is Sammamish, Washington, and its watershed." |
-| 1:02 | "How unusual is this?", Compare with the last two years | "How unusual is the rain? It ranks it against two years of records for this watershed." |
-| 1:10 | Search for Skokomish, live result, "Watch this place" | "Add places, like in a weather app. This is the Skokomish River, in the same state. The label says: worth watching. I tap Watch." |
-| 1:24 | Official warnings and measured river levels | "A real flood watch is in effect, and the river gauge is near flood level." |
-| 1:31 | The alert band appears; the places list | "The app keeps checking my places, and alerts me when one moves up a step." |
+| 0:12 | Valencia replay opens; the pointer rests on Paiporta | "In October 2024, floods killed 241 people in Spain. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
+| 0:26 | Pointer goes round the outline, up the dashed line, then to the numbers and the label | "This outline is Paiporta's watershed: the land whose rain runs down to the town. The dashed line is the water's route. By 5 pm: 20 millimetres on the town, 256 upstream. The label says: take this seriously." |
+| 0:42 | The time slider is dragged back to 12:00, then the timeline | "The label said so from noon. The phone alert came at 8:11 that night: eight hours later." |
+| 0:51 | Start screen, "Use my location", live result for Sammamish | "It works live, for any place on Earth. Tap Use my location: this is Sammamish, Washington, and its watershed." |
+| 1:00 | Search for Ubud, live result, "How unusual is this?" | "Search anywhere. This is Ubud, in Bali. More rain upstream than at the pin. How unusual is it? Dry Sky ranks it against two years of records." |
+| 1:17 | Search for Skokomish, live result, "Watch this place" | "Save places, like in a weather app. The Skokomish River, in my state, has a real flood watch today. I tap Watch." |
+| 1:30 | Official warning and river gauges; the alert band; the places list | "The app alerts me, and keeps checking every place on my list." |
 | 1:39 | Menu, "How this works", "What it cannot do" | "Dry Sky shows rain, not floods, and never says you are safe." |
-| 1:46 | "Who else works on this problem" | "Who else works on this? The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers. We found no public tool that shows the rain upstream of you." |
+| 1:45 | "Who else works on this problem" | "Who else works on this? WMO flash flood guidance is for forecasters. Google Flood Hub is for rivers. We found no public tool for the rain upstream of you. Now anyone can look." |
 
-Tips: speak a little slower than feels natural, and pause after each number. Paiporta is said "pie-POR-ta" and Skokomish "sko-KOH-mish". You can add "where I live" after Sammamish if you want to.
+Tips: speak a little slower than feels natural, and pause after each number. Paiporta is said "pie-POR-ta", Ubud "OO-bood" and Skokomish "sko-KOH-mish". You can add "where I live" after Sammamish if you want to.
 
-**What is real in the live part.** Everything. It was recorded on Sat 12 Dec 2026 at about 7:40 PM Pacific. "Use my location" is set to the centre of Sammamish, Washington (the town, not an address), because the recording runs on a cloud computer that has no location of its own. The Skokomish River really had a Flood Watch from the US National Weather Service (issued 12 Dec at 2:57 PM, in effect until 16 Dec at 4:00 AM Pacific), and its gauge near Potlatch really read 4.78 m, with flooding starting at 5.03 m. The alert band is the app's own check finding that place at step 2. If you record again another day, these will have changed.
+**What is real in the live part.** Everything. It was recorded on Sat 12 Dec 2026 at about 7:55 PM Pacific. "Use my location" is set to the centre of Sammamish, Washington (the town, not an address), because the recording runs on a cloud computer that has no location of its own. Ubud really had 1.5 mm at the pin and 10 mm at the wettest point upstream in the last six hours, and 24 mm in the last day, more than on 684 of the 730 days on record. Its label was "Nothing stands out", so it raises no alert, and the video does not pretend it does. The alert comes from the Skokomish River, which really had a Flood Watch from the US National Weather Service (issued 12 Dec at 2:57 PM, in effect until 16 Dec at 4:00 AM Pacific) and a gauge reading of 4.78 m against a flood level of 5.03 m. If you record again another day, these will have changed.
 
 **What is not in the video, and why.** Two minutes is the limit. Left out: the two Texas replays, the light and dark switch, and the forecast tab. The pop-up notification is also not visible, because a pop-up appears outside the page and a recording of the page cannot capture it; the band across the top is the same alert inside the app. Judges can try all of these in the app.
 
