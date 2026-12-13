@@ -2,6 +2,8 @@
 
 Everything the app and the submission may claim, with where it comes from and how sure we are. Collected Sat 12 Dec 2026.
 
+How it was gathered: Sai wrote the research brief, which set the questions, the facts to record for each idea, the scoring and the rules (verify every significant claim, never inflate a statistic, never claim that no competitor exists from a limited search). Claude Code ran the web searches against that brief. Sai judged what came back, turned down the first ideas, and chose this problem.
+
 Labels: **Opened** means we read the page. **Title only** means we saw it in search results and did not open it. **Tested** means we ran it ourselves.
 
 ## 1. Case studies
