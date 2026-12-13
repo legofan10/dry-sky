@@ -135,6 +135,8 @@ The AI credit in the README and in the form is now one sentence: Claude Code (An
 
 Amended at about 8:35 PM PT: Sai asked for a voice-over with full, natural sentences in place of the clipped lines. The script was rewritten (276 words) and redrawn under the same take of the video with `CAPTIONS_ONLY=1`; nothing on screen changed.
 
+Amended at about 8:45 PM PT: Sai read that script in 100 seconds and asked for a longer one. It now has 315 words, sized to Sai's speaking pace for each scene. New lines: why the rain upstream matters, the result of the two-year comparison as shown on screen (the last day wetter than nine days out of ten, 684 of 730), the US warnings and gauges, and what was searched before saying no public tool was found. The video stays under two minutes, so the voice is cut at its pauses and each sentence is started on its own moment in the film.
+
 ## Open questions
 
 | # | Question | Who | Needed by |
