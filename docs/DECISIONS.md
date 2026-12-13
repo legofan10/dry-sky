@@ -114,6 +114,19 @@ Amended again at about 7:45 PM PT: Sai asked for their own location (Sammamish, 
 
 Amended a third time at about 8:05 PM PT: Sai asked for Bali to be shown after Sammamish in place of Skokomish, because its rain looked more severe. Bali is now shown (rain upstream, and the two-year comparison is run there), but its label was "Nothing stands out", so it raises no alert. Skokomish is kept, shortened, because it is the only place in the video where the alert truly fires. Sai also asked for the written answers to lead with benefits and scope and keep limits brief, and for the credits to say that Sai directed the work with Claude as the tool; both are done in `docs/SUBMISSION.md` and the README without removing the disclosure that Claude wrote the code and ran the searches.
 
+## D19. The form answers are Sai's own text, fact-checked — Done (Sat 12 Dec 2026, about 8:20 PM PT)
+
+Sai wrote the project description and the background research themselves (in a "we" voice, with ChatGPT's help on wording) and asked for the final answers to be "like this". Their text now stands in `docs/SUBMISSION.md` sections 2 to 4 and, ready to paste, in `docs/FORM_ANSWERS.txt`. It was checked line by line against `docs/RESEARCH.md` and `docs/COMPETITORS.md`, and only these things were changed:
+
+- The video disclosure said the browser location was set to Ubud, Bali. That was true of an earlier take. The final video sets "Use my location" to the centre of Sammamish, Washington; Ubud and the Skokomish River are searched places.
+- "Rainfall measurements" became "rainfall data" where Dry Sky is meant, because the app uses weather-model output, not gauges.
+- Google Flood Hub also publishes a flash-flood likelihood on about 20 km squares, mainly for cities. The app's own "Who else" page says so, so the form does too.
+- The 17 searches covered the open web as well as the app stores, GitHub and Product Hunt.
+- The 1.81 billion figure is marked as a modelled estimate.
+- "Three historical flooding scenarios" stays as scenarios (three places, two floods).
+- Added: the noon label in the Valencia replay, a "Testing Our Approach" section (replays, 664 ordinary days, the failed arrival-time test, where the thresholds come from, and the gap between the model's 256 mm and the measured 771.8 mm), and the AEMET source.
+- Claude is credited in both answers ("Built with Claude Code." in the description; the full role in the disclosure), next to Sai's own line about ChatGPT.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

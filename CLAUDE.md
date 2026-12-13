@@ -88,6 +88,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `docs/DECISIONS.md` | Dated log of decisions and open questions |
 | `docs/PROGRESS.md` | Running record of done and outstanding work |
 | `docs/SUBMISSION.md` | Every answer for the submission form, the timed voice-over script, and how to add the voice |
+| `docs/FORM_ANSWERS.txt` | Form fields 2 to 4 as plain text, ready to paste (Sai's own words, fact-checked, D19) |
 
 ## Commands
 
