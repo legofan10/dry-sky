@@ -24,7 +24,7 @@ const PLACE = process.env.PLACE ?? 'Skokomish';
 // A far-away place where it was raining upstream when the video was made.
 const FAR = { search: 'Ubud', spoken: 'Ubud, in Bali' };
 // A machine without a screen has no location, so the browser is told where it is: the centre of Sammamish,
-// Washington, the town Sai asked to be shown as "my location". The clock is set to that town's time as well.
+// Washington, the town shown as "my location". The clock is set to that town's time as well.
 const HERE = { name: 'Sammamish, Washington', latitude: 47.6163, longitude: -122.0356, timezone: 'America/Los_Angeles' };
 const W = 1280;
 const H = 720;

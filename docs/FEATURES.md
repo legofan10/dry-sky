@@ -71,7 +71,7 @@ Difficulty: S is under an hour, M is one to two hours, L is more.
 |---|---|
 | A single risk score or traffic-light colour | It would be an invented number, and green would mean "safe" |
 | Accounts and sign-in | Nothing needs them, and they add privacy risk |
-| A chat assistant | Sai's own test: if a chatbot could do it, it is not the product |
+| A chat assistant | The project's own test: if a chatbot could do it, it is not the product |
 | Onboarding carousel | One sentence on the empty screen does the job |
 | Social features, streaks, badges | Not what this is for |
 | Radar animation | Every weather app has it; it pulls attention from the three numbers |

@@ -53,7 +53,7 @@ pin ──> watershed outline ──> grid of sample points inside it ──> ra
 
 ## Technology choices
 
-Sai asked for each option to be evaluated. "Needed now" means needed for the hackathon prototype.
+Each option was evaluated. "Needed now" means needed for the hackathon prototype.
 
 | Technology | What it does | Verdict | Why | Cost | Needed now |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Sai asked for each option to be evaluated. "Needed now" means needed for the hac
 | **Vite** | Runs the app while developing and bundles it for release | **Use** | Fast, simple, little configuration | Free | Yes |
 | **MapLibre GL JS** | Draws the interactive map | **Use** | Open source, no key, smooth on phones | Free | Yes |
 | **OpenFreeMap** | Supplies the map imagery | **Use** | No key and no stated limit; donation-funded, so we keep a backup | Free | Yes |
-| **Vitest and Playwright** | Automatic tests: logic, and a robot tapping through the app at phone size | **Use** | Sai's rule: test after meaningful changes | Free | Yes |
+| **Vitest and Playwright** | Automatic tests: logic, and a robot tapping through the app at phone size | **Use** | Project rule: test after meaningful changes | Free | Yes |
 | **GitHub Pages** | Hosts the public link | **Use** | Repo must be public anyway; no extra account | Free | Yes |
 | **Expo / React Native** | Native iOS and Android apps from one codebase | **Later** | Best route to the stores, but too slow for tonight and judges cannot open it from a link | Free; stores cost $99/yr Apple, $25 once Google | No |
 | **Capacitor** | Wraps a web app as a store app | **Later, recommended route** | Reuses 100% of version 1 | Free | No |

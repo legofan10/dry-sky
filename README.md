@@ -156,7 +156,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 ## Credits and declarations
 
-**AI tools.** Claude Code (Anthropic) was used for the coding and for large web searches, under the author's direction; every figure used here is listed with its source in [docs/RESEARCH.md](docs/RESEARCH.md).
+**AI tools.** Claude Code (Anthropic) was used for the coding and for large web searches. Every figure used here is listed with its source in [docs/RESEARCH.md](docs/RESEARCH.md).
 
 **No earlier code.** Everything in this repository was written after the hackathon kickoff on 12 December 2026. The commit history is complete.
 

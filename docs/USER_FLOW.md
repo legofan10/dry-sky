@@ -188,4 +188,4 @@ A single scrolling page in plain language:
 
 ## Wireframes versus mockups
 
-The drawings above are wireframes: the skeleton, not the skin. The three rain figures in them come from our Valencia test; distances, travel times and data ages are placeholders. Proposal (`DECISIONS.md` D11): the first working screen, in real colours on Sai's phone, serves as the visual mockup for review before the rest is built.
+The drawings above are wireframes: the skeleton, not the skin. The three rain figures in them come from our Valencia test; distances, travel times and data ages are placeholders. Proposal (`DECISIONS.md` D11): the first working screen, in real colours on a phone, serves as the visual mockup for review before the rest is built.

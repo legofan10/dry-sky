@@ -70,9 +70,9 @@ Our first version of the idea was "it is dry where you are, but raining upstream
 - That it replaces official warnings.
 - That it covers dam failures, snowmelt, storm surge or city drains.
 
-## Open questions for Sai
+## Open questions
 
-These need an answer from Sai, not a guess:
+These need a decision, not a guess:
 
 1. Team name and school for the submission form.
 2. Keep the name "Dry Sky"?

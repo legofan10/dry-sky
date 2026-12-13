@@ -4,7 +4,7 @@
 
 A calm field instrument. Something a hydrologist would trust and a camper could read in three seconds. Closer to a well-printed map than to a weather app.
 
-Reference points from Sai's list: Apple Weather (one big number first), Flighty (dense facts made calm), Linear (restraint), Gentler Streak (kind wording).
+Reference points: Apple Weather (one big number first), Flighty (dense facts made calm), Linear (restraint), Gentler Streak (kind wording).
 
 ## Three directions we considered
 

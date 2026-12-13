@@ -70,6 +70,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 - Before adding a dependency, ask: can 30 lines of our own tested code do this? If yes, write the 30 lines.
 - Phone first. Design and test at 390 px wide before anything else.
 - Small commits with clear messages. The public history is part of the submission.
+- The README and everything in `docs/` describe the project, its tests and its research in a neutral voice. No names and no narration of who asked for or did what; the tools used are declared in the submission form and listed in the README credits.
 
 ## Map of the documents
 
@@ -84,7 +85,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `docs/DESIGN_SYSTEM.md` | Colours, type, spacing, components, motion, accessibility |
 | `docs/USER_FLOW.md` | Screens, wireframes, the user's journey |
 | `docs/TESTING.md` | How we check the code and how we check the science |
-| `docs/ROADMAP.md` | Ten phases with times, and what Sai must do personally |
+| `docs/ROADMAP.md` | Ten phases with times, and what the project needs |
 | `docs/DECISIONS.md` | Dated log of decisions and open questions |
 | `docs/PROGRESS.md` | Running record of done and outstanding work |
 

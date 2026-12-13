@@ -163,7 +163,7 @@ Limits: one basin; one model; one clock time; the period includes the event; we 
 
 ## Live check of the features added Sat 12 Dec, 5:40 PM PT
 
-Run against the public site from the browser on Sai's Mac at about 5:45 PM PT (01:45 UTC, 13 Dec 2026), pin at Kerrville, Texas (30.0525, -99.1635). A quiet evening, so this shows the features working, not that they catch a flood.
+Run against the public site from a browser on a Mac at about 5:45 PM PT (01:45 UTC, 13 Dec 2026), pin at Kerrville, Texas (30.0525, -99.1635). A quiet evening, so this shows the features working, not that they catch a flood.
 
 - **Official warnings:** the US National Weather Service answered; none in effect at the pin or at the two upstream points.
 - **Measured river levels:** three gauges returned live. Guadalupe River at Kerrville, 1.4 ft, "below flood level", official flood level 9.0 ft, steady over three hours, at the pin. Guadalupe River above Bear Creek at Kerrville, 3.2 ft, 3.5 km away and inside the watershed. Guadalupe River near Centerpoint, 4.5 ft, 8.9 km away and outside the watershed, so labelled "not upstream".

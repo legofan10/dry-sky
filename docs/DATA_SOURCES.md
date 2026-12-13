@@ -100,7 +100,7 @@ River flow from the GloFAS model, 5 km, daily values (Documented). Too coarse an
 
 ## 8. United States extras (warnings and gauges are in the app since Sat 12 Dec, 5:40 PM PT)
 
-**Tested from the browser on Sai's Mac, 13 Dec 2026 about 01:00 UTC:**
+**Tested from a browser on a Mac, 13 Dec 2026 about 01:00 UTC:**
 
 - `https://api.weather.gov/alerts/active?point=lat,lng` answers cross-origin with a list of alerts (`properties.event`, `headline`, `severity`, `areaDesc`, `senderName`, `ends`, `expires`). A point outside the US gets HTTP 400 "out of bounds", so the app does not ask there at all. A Flood Warning for the St Johns River, Florida, was recorded as a test fixture.
 - `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=…&bbox.ymin=…&bbox.xmax=…&bbox.ymax=…&srid=EPSG_4326` answers cross-origin: six gauges around Kerrville, each with position, latest level in feet, flow, the service's flood category and the time of the reading.

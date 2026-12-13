@@ -17,10 +17,10 @@ Honesty is a judged criterion, so the second matters as much as the first.
 | Service tests | Vitest with recorded real responses | That we read the services' answers correctly, including errors (pin in the sea, server down, empty data) | Same |
 | Walk-through | Playwright at 390 by 844 px (iPhone size) | Open app, open replay, drag the slider, drop a pin, see three numbers, open the method page. No errors in the browser console | Before every deploy |
 | Type check | TypeScript | No type errors | On every push |
-| Real phone | Sai's iPhone, Safari | Touch feel, sheet dragging, text size, add to home screen, dark mode, location permission | At the first working screen and before submission |
-| Live services | The browser on Sai's Mac | That the real services still answer | Before recording the video |
+| Real phone | An iPhone, Safari | Touch feel, sheet dragging, text size, add to home screen, dark mode, location permission | At the first working screen and before submission |
+| Live services | A browser on a Mac | That the real services still answer | Before recording the video |
 
-The walk-through also covers "How unusual is this?" (against the live archive), the watch list, and a United States pin with official warnings and river gauges. The cloud machine that runs it cannot reach `api.weather.gov` or `api.water.noaa.gov`, so for those two the walk-through tries the live service and falls back to the recorded real answers, and prints which one it used. On that machine the Kerrville pin therefore shows a recorded Florida flood warning: that is a layout check only. The live behaviour of both services is checked through the browser on Sai's Mac.
+The walk-through also covers "How unusual is this?" (against the live archive), the watch list, and a United States pin with official warnings and river gauges. The cloud machine that runs it cannot reach `api.weather.gov` or `api.water.noaa.gov`, so for those two the walk-through tries the live service and falls back to the recorded real answers, and prints which one it used. On that machine the Kerrville pin therefore shows a recorded Florida flood warning: that is a layout check only. The live behaviour of both services is checked through a browser on a Mac.
 
 Recorded responses are real ones captured from the services, saved with the date and address they came from. They are never invented.
 
@@ -30,7 +30,7 @@ Recorded responses are real ones captured from the services, saved with the date
 - Do not re-run a passing suite if nothing changed.
 - A test is never skipped or deleted to make a run pass.
 
-### iPhone checklist for Sai (about ten minutes)
+### iPhone checklist (about ten minutes)
 
 1. Open the link in Safari. The first time, an intro appears. Read it once: does it make sense? Tap "Use my location" and allow it. Does the map show your area with an outline and a label such as "Nothing stands out"?
 2. Tap "See what happened in Valencia". Do you understand the screen without explanation?
@@ -48,7 +48,7 @@ Recorded responses are real ones captured from the services, saved with the date
 14. Menu, "Appearance": try Light and Dark. Both should be readable.
 15. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
 
-Tell Claude anything that confused you. Confusion is a bug.
+Write down anything that was confusing. Confusion is a bug.
 
 ## 2. Scientific validation
 
