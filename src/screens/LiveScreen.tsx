@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { MapView, RAIN_STEPS, rainRamp } from '../components/MapView.tsx';
 import { Official } from '../components/Official.tsx';
 import { RainBars } from '../components/RainBars.tsx';
+import { RouteNote } from '../components/RouteNote.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { StatTrio } from '../components/StatTrio.tsx';
 import { Unusual } from '../components/Unusual.tsx';
 import { WatchList } from '../components/WatchList.tsx';
-import { HUGE_BASIN_KM2, MIN_SPACING_KM, TARGET_SAMPLES, TINY_BASIN_KM2 } from '../config.ts';
+import { useRoute } from '../components/useRoute.ts';
+import { HUGE_BASIN_KM2, MIN_SPACING_KM, TARGET_SAMPLES, TINY_BASIN_KM2, WORDING } from '../config.ts';
 import { hourlyBasinAverage, isEmpty, nowIndex, rainVolumeMillionM3, summarise } from '../core/basin.ts';
 import { distanceKm, sampleGrid } from '../core/geo.ts';
 import { ageText, areaText, distanceText, rainText, type UnitSystem } from '../core/units.ts';
@@ -104,6 +106,10 @@ export function LiveScreen({ pin, units, dark, isSaved, saved, onPin, onToggleSa
     };
   }, [series, pin, win, units]);
 
+  // The route from the wettest spot down to the pin, traced only when there is rain to follow.
+  const raining = !!view && view.summary.wettestMm >= WORDING.littleMm;
+  const route = useRoute(raining ? view.summary.wettestAt : null, watershed?.outlet ?? null);
+
   const share = async () => {
     if (!pin) return;
     const url = `${location.origin}${location.pathname}#/pin/${pin[1].toFixed(4)},${pin[0].toFixed(4)}`;
@@ -126,6 +132,7 @@ export function LiveScreen({ pin, units, dark, isSaved, saved, onPin, onToggleSa
         watershed={watershed}
         dots={view?.dots ?? []}
         wettestAt={view?.summary.wettestAt ?? null}
+        route={route?.line}
         dark={dark}
         onPick={onPin}
       />
@@ -217,6 +224,8 @@ export function LiveScreen({ pin, units, dark, isSaved, saved, onPin, onToggleSa
                   ))}
                 </div>
               </div>
+
+              <RouteNote raining={raining} route={route} units={units} onHow={onHow} />
 
               <Unusual series={series} nowIdx={view.idx} units={units} />
               {pin && <Official pin={pin} watershed={watershed} series={series} units={units} />}

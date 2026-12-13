@@ -69,6 +69,7 @@ await page.route('**/*', async (route) => {
     } else if (usGov) {
       await route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
     } else {
+      console.log(`     (could not fetch ${url.slice(0, 120)})`);
       await route.abort();
     }
   }
@@ -102,6 +103,15 @@ await page.getByText('What happened, and when').waitFor();
 check('timeline shows the alert time', await page.getByText('Phone alert (ES-Alert) is sent').isVisible());
 check('timeline counts the gap to the alert', await page.getByText('3 h 11 min after the time shown above').isVisible());
 check('measured gauge figure is shown', await page.getByText(/771\.8 mm at Turís/).isVisible());
+await page.waitForFunction(() => /of channel/.test(document.querySelector('[data-testid=route]')?.textContent ?? ''), null, { timeout: 30000 });
+const routeText = (await page.getByTestId('route').innerText()).replace(/\s+/g, ' ');
+const routeKm = Number(routeText.match(/about (\d+) km of channel/)?.[1]);
+check('replay traces the route from the wettest spot: more channel than the 35 km straight line', routeKm > 40 && routeKm < 65, routeText.slice(0, 260));
+check('route note gives no arrival time and says why', /No arrival time is shown/.test(routeText) && !/\barrive in\b|\bwill arrive at\b/.test(routeText));
+await page.getByTestId('route').scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${SHOTS}/3b-route.png` });
+await page.locator('.sheet-body').evaluate((el) => el.scrollTo(0, 0));
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${SHOTS}/3-replay-open.png` });
 

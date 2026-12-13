@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MapView } from '../components/MapView.tsx';
 import { RainBars } from '../components/RainBars.tsx';
+import { RouteNote } from '../components/RouteNote.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { StatTrio } from '../components/StatTrio.tsx';
+import { useRoute } from '../components/useRoute.ts';
+import { WORDING } from '../config.ts';
 import { hourlyBasinAverage, summarise } from '../core/basin.ts';
 import { areaText, clock, distanceText, type UnitSystem } from '../core/units.ts';
 import { NOT_SAFETY, sentence, sentenceKind } from '../core/wording.ts';
@@ -73,6 +76,10 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
     };
   }, [replay, idx, sinceStart, units]);
 
+  // The route from the wettest spot to the town, when there is rain to trace and a connection to ask with.
+  const raining = !!view && view.summary.wettestMm >= WORDING.littleMm;
+  const route = useRoute(raining ? view.summary.wettestAt : null, replay?.watershed.outlet ?? null);
+
   if (failed) {
     return (
       <Sheet open onToggle={() => undefined}>
@@ -96,6 +103,7 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
         watershed={replay?.watershed ?? null}
         dots={view?.dots ?? []}
         wettestAt={view?.summary.wettestAt ?? null}
+        route={route?.line}
         dark={dark}
       />
       <Sheet open={open} onToggle={setOpen}>
@@ -164,6 +172,8 @@ export function ReplayScreen({ id, units, dark, onOpen, onLive }: Props) {
                   <span>Paler bars are after the time shown</span>
                 </div>
               </div>
+
+              <RouteNote raining={raining} route={route} units={units} />
 
               <div className="stack">
                 <h2 className="label">What was actually measured</h2>

@@ -32,7 +32,8 @@ How many people this touches: about 1.81 billion people live where a 1-in-100-ye
 6. **How unusual is this?** On request it ranks the basin's rain against about two years of the same weather model's archive for that basin ("more rain than on 712 of the 730 days on record"). A rank, not a flood probability.
 7. For pins in the **United States** it adds two official sources: warnings in effect at the pin and upstream (National Weather Service), and **measured river levels from the gauges that lie inside your watershed**, with the official flood level and how fast the level is changing.
 8. A **watch list**: the places you choose are re-checked every time you open the app and every half hour while it stays open.
-9. It says plainly what it cannot know.
+9. **Is that water heading for you?** When rain shows upstream it draws the route the water takes from the wettest spot down to your pin and gives its length along the channel. It gives **no arrival time**: we tested an estimate against all three replays and it was wrong every time (numbers in the app and in [docs/RESEARCH.md](docs/RESEARCH.md)).
+10. It says plainly what it cannot know.
 
 **Why no predicted flood depth or percentage?** Rain is how hard the tap is running. Depth also depends on the shape of the tub and the size of the drain: soil wetness, slope, the channel where you stand. We do not have those, so any depth or percentage would be invented. We show a rank, official warnings and real gauge readings instead.
 
@@ -79,7 +80,7 @@ What this shows, honestly:
 ## What it must never be mistaken for
 
 - It never says a place is safe.
-- It shows rain, not floods. No predicted depth, no extent, no arrival time, no flood probability.
+- It shows rain, not floods. No predicted depth, no extent, no arrival time, no flood probability. An arrival estimate was built, tested against the replays, found wrong by hours, and left out.
 - It uses weather-model output, not measurements.
 - Watershed outlines are unreliable for very small basins, flat land, cities and karst.
 - It knows nothing about dams, snowmelt, storm surge, soil wetness or drains.
@@ -161,6 +162,7 @@ A phone-size walk-through test lives in `tests/e2e/walkthrough.mjs` (needs Playw
 
 - Watershed outlines: Heberger, Matthew (2022), *Global Watersheds* (web application), mghydro.com/watersheds, built on MERIT-Hydro (Yamazaki and others, 2019; CC BY-NC 4.0 or ODbL 1.0).
 - Rainfall: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), free non-commercial tier, redistributing models from Météo-France, NOAA, DWD, the UK Met Office and others.
+- The water's route: Global Watersheds flow-path service (same author and terrain data as the outlines). Flood-wave pace quoted in the app: our calculation from US National Weather Service gauge times; comparison figure from Marchi, Borga, Preciso and Gaume, *Journal of Hydrology* 394 (2010).
 - Rain archive for "How unusual is this?": Open-Meteo Historical Forecast API (same licence).
 - Official warnings: [US National Weather Service API](https://www.weather.gov/documentation/services-web-api) (public domain).
 - River levels: [US National Water Prediction Service](https://water.noaa.gov/) (NOAA), many gauges run by the USGS (public domain).

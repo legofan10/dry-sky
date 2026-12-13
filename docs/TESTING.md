@@ -43,7 +43,8 @@ Recorded responses are real ones captured from the services, saved with the date
 9. Turn on aeroplane mode and open the app. Do the replays still work?
 10. (Aeroplane mode off again.) Search for "Kerrville", pull the sheet up and scroll down. Do you see "Official warnings" and "Measured river levels" with real gauges?
 11. On the same screen tap "Compare with the last two years". Does an answer appear within a minute, and does the sentence make sense to you?
-12. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
+12. Open the Valencia replay again. Can you see the dashed line from the ringed wettest spot to the town? Pull the panel up: does "Is that water heading for you?" make sense?
+13. Tap "Watch this place", then tap "Dry Sky" at the top left. Is Kerrville on "Your watch list" with its three numbers?
 
 Tell Claude anything that confused you. Confusion is a bug.
 

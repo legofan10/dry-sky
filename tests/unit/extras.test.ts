@@ -5,6 +5,9 @@ import { changeText, stageText } from '../../src/core/units.ts';
 import { attention, pickHeadline, watchOrder, watchText } from '../../src/core/watch.ts';
 import { inUsBounds, mergeAlerts, parseAlerts } from '../../src/services/alerts.ts';
 import { categoryText, chooseGauges, parseFloodStages, stageChange } from '../../src/services/gauges.ts';
+import { chainSegments, routeTo } from '../../src/core/route.ts';
+import { distanceKm } from '../../src/core/geo.ts';
+import { parseFlowpath } from '../../src/services/flowpath.ts';
 import { parseDaily } from '../../src/services/history.ts';
 import { parseWatershed } from '../../src/services/watershed.ts';
 import type { LngLat, Summary } from '../../src/types.ts';
@@ -168,6 +171,42 @@ describe('watch list', () => {
     const quiet = pickHeadline(summary(0, 0, 0), summary(0, 0, 0));
     expect(watchText(quiet)).toBe('Little rain upstream, last 6 h and next 24 h');
     expect(watchText(quiet)).not.toMatch(/safe|no risk|all clear/i);
+  });
+});
+
+describe("the water's route to the pin (recorded from the real terrain service)", () => {
+  const chiva: LngLat = [-0.72, 39.47];
+  const paiporta: LngLat = [-0.415, 39.43];
+  const segments = parseFlowpath(fixture('flowpath-chiva.json'));
+
+  it('joins the river pieces into one line from the starting point to the sea', () => {
+    expect(segments.length).toBe(8);
+    const line = chainSegments(segments, chiva);
+    expect(distanceKm(line[0], chiva)).toBeLessThan(1);
+    expect(line[line.length - 1][0]).toBeCloseTo(-0.2758, 3); // the lagoon by the coast
+    // No jumps: every step is a neighbouring cell of the 90 m terrain grid.
+    for (let i = 1; i < line.length; i++) expect(distanceKm(line[i - 1], line[i])).toBeLessThan(0.3);
+  });
+
+  it('gives the same line whatever order the pieces arrive in', () => {
+    const shuffled = [segments[3], segments[7], segments[0], segments[5], segments[1], segments[6], segments[2], segments[4]].map((s) => s.slice().reverse());
+    expect(chainSegments(shuffled, chiva)).toEqual(chainSegments(segments, chiva));
+  });
+
+  it('measures about 36 km of channel from near Chiva to Paiporta, against 27 km in a straight line', () => {
+    const route = routeTo(chainSegments(segments, chiva), chiva, paiporta, 1.5)!;
+    expect(route.km).toBeGreaterThan(35.5);
+    expect(route.km).toBeLessThan(37);
+    expect(distanceKm(chiva, paiporta)).toBeCloseTo(26.6, 0);
+    expect(distanceKm(route.line[route.line.length - 1], paiporta)).toBeLessThan(0.5);
+    expect(route.line[0]).toEqual(chiva);
+  });
+
+  it('refuses a point the line never passes', () => {
+    const madrid: LngLat = [-3.7, 40.4];
+    expect(routeTo(chainSegments(segments, chiva), chiva, madrid, 1.5)).toBeNull();
+    expect(routeTo([], chiva, paiporta, 1.5)).toBeNull();
+    expect(parseFlowpath({ message: 'Sorry, no nearby river segment found.' })).toEqual([]);
   });
 });
 

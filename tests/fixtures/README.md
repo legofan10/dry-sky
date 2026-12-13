@@ -9,6 +9,7 @@ These are real answers recorded from the live services on 13 Dec 2026 (UTC). Not
 | `probe-texas.json` | Open-Meteo forecast at 30.05, -99.16 asking for four models |
 | `probe-delhi.json` | The same probe at 28.6, 77.2, where no regional model applies |
 | `geocode-paiporta.json` | `https://geocoding-api.open-meteo.com/v1/search?name=Paiporta&count=2&language=en` |
+| `flowpath-chiva.json` | `https://mghydro.com/app/flowpath_api?lat=39.47&lng=-0.72&precision=high`: the route water takes from near Chiva to the sea, passing Paiporta |
 | `history-daily-3-points.json` | Open-Meteo Historical Forecast, `daily=precipitation_sum`, three points in the Paiporta basin, 1 Oct to 30 Nov 2024, model `meteofrance_arome_france` |
 | `nws-alerts-point.json` | `https://api.weather.gov/alerts/active?point=28.982,-81.402` (a Flood Warning on the St Johns River, Florida). The long `description`, `instruction`, `geocode` and `parameters` fields were removed |
 | `nws-alerts-outside.json` | The same service asked about `point=39.43,-0.415` (Spain): its HTTP 400 answer |

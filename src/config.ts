@@ -2,6 +2,8 @@ import type { ModelInfo } from './types.ts';
 
 /** Every outside address the app talks to, in one place. No keys are needed. */
 export const WATERSHED_API = 'https://mghydro.com/app/watershed_api';
+/** The route water takes downhill from a point. Same service and terrain data as the outline. */
+export const FLOWPATH_API = 'https://mghydro.com/app/flowpath_api';
 export const FORECAST_API = 'https://api.open-meteo.com/v1/forecast';
 export const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
 /** Archive of past model runs, for "How unusual is this?". Same provider as the live rain. */
@@ -72,3 +74,14 @@ export const GAUGE_STALE_MS = 6 * 60 * 60 * 1000;
 /** Watch list: how many places are re-checked, and how often while the app stays open. */
 export const WATCH_MAX = 5;
 export const WATCH_EVERY_MS = 30 * 60 * 1000;
+
+/** A traced route counts as "the route to the pin" only if it passes this close to the pin's stream point. */
+export const ROUTE_TOLERANCE_KM = 1.5;
+/**
+ * How fast the July 2025 Guadalupe flood wave moved between river gauges, in km per hour, rounded.
+ * Measured: US National Weather Service crest and flood-stage times, divided into the channel
+ * distances this app traces (see docs/RESEARCH.md). Shown for scale only, never as an arrival time.
+ */
+export const WAVE_PACE_KMH: [number, number] = [7, 12];
+/** The same pace in miles per hour (6.6 to 11.5 km/h is 4.1 to 7.1 mph). */
+export const WAVE_PACE_MPH: [number, number] = [4, 7];

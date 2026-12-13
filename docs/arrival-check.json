@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-13T01:43:45.527Z",
+  "windingFactor": 1.4,
+  "floodWaveBetweenGauges": [
+    {
+      "reach": "Hunt to Kerrville",
+      "channelKm": 18.2,
+      "straightKm": 15.4,
+      "floodStageHours": 2.75,
+      "floodStageKmPerHour": 6.6,
+      "crestHours": 1.58,
+      "crestKmPerHour": 11.5
+    },
+    {
+      "reach": "Kerrville to Comfort",
+      "channelKm": 41,
+      "straightKm": 27.6,
+      "floodStageHours": 3.58,
+      "floodStageKmPerHour": 11.4,
+      "crestHours": 4.25,
+      "crestKmPerHour": 9.7
+    },
+    {
+      "reach": "Hunt to Comfort",
+      "channelKm": 59,
+      "straightKm": 42.8,
+      "floodStageHours": 6.33,
+      "floodStageKmPerHour": 9.3,
+      "crestHours": 5.83,
+      "crestKmPerHour": 10.1
+    }
+  ],
+  "arrivalEstimateAtReplayStart": [
+    {
+      "replay": "valencia-2024",
+      "lookingAt": "29 17:00",
+      "halfDueAt_3.5m_s": "29 11:52",
+      "halfDueAt_2.5m_s": "29 13:06",
+      "halfDueAt_1.5m_s": "29 15:55",
+      "whatHappened": "water in the streets of Paiporta at 18:55"
+    },
+    {
+      "replay": "texas-2025-kerrville",
+      "lookingAt": "4 02:00",
+      "halfDueAt_3.5m_s": "4 01:41",
+      "halfDueAt_2.5m_s": "4 02:10",
+      "halfDueAt_1.5m_s": "4 03:17",
+      "whatHappened": "river at Kerrville reached flood stage at 05:45 and crested at 06:45"
+    },
+    {
+      "replay": "texas-2025-comfort",
+      "lookingAt": "4 02:00",
+      "halfDueAt_3.5m_s": "4 02:16",
+      "halfDueAt_2.5m_s": "4 03:46",
+      "halfDueAt_1.5m_s": "4 07:04",
+      "whatHappened": "river at Comfort reached flood stage at 09:20 and crested at 11:00"
+    }
+  ]
+}

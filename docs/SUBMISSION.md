@@ -29,7 +29,7 @@ The headlines moved on. The gap did not. Rain apps still answer "is it raining o
 
 **Limits.** Dry Sky shows rain, not floods: no predicted depth, no flood percentage. It never says "safe". Weather models misplace storms; coarse ones missed Valencia. Over 664 archived days for this basin, an upstream message appeared on seven. One basin is not proof.
 
-## Video script (2 to 3 minutes, about 390 words)
+## Video script (2 to 3 minutes, about 410 words)
 
 Record the screen and read this aloud. No face needed. Left column: what to do on screen. Right column: what to say.
 
@@ -37,7 +37,7 @@ Record the screen and read this aloud. No face needed. Left column: what to do o
 |---|---|
 | The app's first screen | "This is Dry Sky. It answers a question no weather app answers: how much rain is falling on the land that drains to me?" |
 | Tap "See what happened in Valencia" | "On the 29th of October 2024, floods killed 241 people in Spain. Forty-five of them were in one town, Paiporta. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
-| Point at the outline and the dots | "This outline is Paiporta's watershed: all the land whose rain runs down to the town. These dots are rain from the weather model that was available that day." |
+| Point at the outline and the dots | "This outline is Paiporta's watershed: all the land whose rain runs down to the town. These dots are rain from the weather model that was available that day. The dashed line is the route water takes from the wettest spot down to the town." |
 | Point at the three numbers | "By five in the afternoon: twenty millimetres at the town. Eighty-five averaged over the watershed. Two hundred and fifty-six at the wettest point, thirty-five kilometres upstream." |
 | Pull the sheet up, show the timeline | "Water reached the streets at 6:55. The phone alert came at 8:11. That is three hours after these numbers." |
 | Drag the slider back to 11:00 | "And the pattern was already there at eleven that morning." |

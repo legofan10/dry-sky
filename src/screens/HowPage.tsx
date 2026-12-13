@@ -72,6 +72,41 @@ export function HowPage({ onBack }: { onBack: () => void }) {
           </li>
         </ul>
 
+        <h2>Will that water reach you, and when?</h2>
+        <p>
+          <strong>Will it reach you?</strong> If it runs off, yes. That is what the outline means: every point inside it is uphill of your pin. When rain shows
+          upstream, Dry Sky asks the same terrain service for the route water takes from the wettest spot down to you, draws it as a dashed line, and measures
+          its length along the channel. A channel winds, so that length is longer than the straight-line distance: 1.2 to 1.5 times longer on the five routes we measured.
+        </p>
+        <p>
+          <strong>When?</strong> We do not say, because our estimate failed its test. We shifted each sample point's hourly rain by its channel distance
+          divided by a flood-wave speed of 1.5 to 3.5 metres per second, and asked when half of the rain that had fallen so far would be due at the pin.
+        </p>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Replay, looking at</th><th>Our estimate said</th><th>What happened</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Paiporta, 17:00</td><td>11:52 to 15:55, already past</td><td>Water in the streets at 18:55</td></tr>
+              <tr><td>Kerrville, 02:00</td><td>01:41 to 03:17</td><td>Flood stage at 05:45, crest at 06:45</td></tr>
+              <tr><td>Comfort, 02:00</td><td>02:16 to 07:04</td><td>Flood stage at 09:20, crest at 11:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Wrong three times out of three, and each time too early, which is the dangerous direction: it would have told people the water had already gone by.
+          The weather model puts the rain too early and too light, and the ground takes time to shed water that we do not model. So the app shows the route and
+          the distance, and no clock time.
+        </p>
+        <p>
+          One thing we could measure. In the July 2025 Texas flood, the US National Weather Service recorded when each river gauge reached flood stage and
+          crested. Dividing our traced channel distances by those times, the flood wave moved at 6.6 to 11.5 km per hour between Hunt, Kerrville and Comfort
+          (18, 41 and 59 km of channel). A study of 25 extreme flash floods in Europe found a typical speed of 3 metres per second, about 11 km per hour
+          (<a href="https://doi.org/10.1016/j.jhydrol.2010.07.017" target="_blank" rel="noreferrer">Marchi and others, Journal of Hydrology, 2010</a>). The app
+          quotes the Texas figure for scale only. It is one flood on one river, and rain that falls nearer to you arrives sooner.
+        </p>
+
         <h2>The watch list</h2>
         <p>
           Places you choose to watch are re-checked when you open Dry Sky and every half hour while it stays open, {WATCH_MAX} places at most. Places with an

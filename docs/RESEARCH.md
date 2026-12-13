@@ -171,3 +171,30 @@ Run against the public site from the browser on Sai's Mac at about 5:45 PM PT (0
 - The same comparison for the Paiporta basin (AROME France HD) gave 11 Oct 2025 as the wettest of 730 days, 121 mm. That archive begins on 13 Dec 2024, so it does **not** contain the 29 Oct 2024 disaster. The 664-day false-alarm check above used the older, coarser AROME France archive, which does.
 
 **What is not tested:** none of these three features has been seen during a real flood. The gauge "rate of rise" logic is tested only on a recording of a steady river.
+
+
+## Can we say when upstream water arrives? Tested, and no (`scripts/arrival-check.ts`, 13 Dec 2026 UTC)
+
+Full output: `docs/arrival-check.json`. Rule set before the test (`FEATURES.md` C2): an arrival band ships only if it matches the replay timings.
+
+**1. Measured flood-wave pace, Guadalupe River, 4 July 2025.** Times: US National Weather Service Austin/San Antonio, monthly hydrology report for July 2025 ([form E-5](https://www.weather.gov/media/ewx/Hydro/MonthlyReports/E-5%20EWX%202025-07.pdf)). Channel distances: traced by this app's own route code between the gauge positions.
+
+| Reach | Channel (straight line) | Flood stage to flood stage | Crest to crest |
+|---|---|---|---|
+| Hunt to Kerrville | 18.2 km (15.4) | 2 h 45 min, 6.6 km/h | 1 h 35 min, 11.5 km/h |
+| Kerrville to Comfort | 41.0 km (27.6) | 3 h 35 min, 11.4 km/h | 4 h 15 min, 9.7 km/h |
+| Hunt to Comfort | 59.0 km (42.8) | 6 h 20 min, 9.3 km/h | 5 h 50 min, 10.1 km/h |
+
+So 6.6 to 11.5 km/h, or 1.8 to 3.2 m/s. Published comparison: a study of 25 extreme flash floods in Europe (60 basins, 9.5 to 1,856 km²) found a characteristic velocity of 3 m/s for basins under 350 km² ([Marchi, Borga, Preciso and Gaume, *Journal of Hydrology* 394, 2010](https://doi.org/10.1016/j.jhydrol.2010.07.017); figure read from the abstract). Limits: one flood, one river, three gauges; the 90 m terrain line is shorter than the real meandering river, so true water speeds were somewhat higher.
+
+Channel distance against straight-line distance on the five routes we traced: 1.18, 1.48, 1.38 (Texas), 1.37 and 1.45 (Poyo basin).
+
+**2. Arrival estimate against the replays.** For every sample point, its hourly model rain up to the replay's starting time was delayed by (straight-line distance × 1.4) ÷ speed, and we noted when half of that rain would be "due" at the pin.
+
+| Replay, looking at | Half due at 3.5 / 2.5 / 1.5 m/s | What happened (sources in the replays) |
+|---|---|---|
+| Paiporta, 17:00 | 11:52 / 13:06 / 15:55 | Water in the streets at 18:55 |
+| Kerrville, 02:00 | 01:41 / 02:10 / 03:17 | Flood stage 05:45, crest 06:45 |
+| Comfort, 02:00 | 02:16 / 03:46 / 07:04 | Flood stage 09:20, crest 11:00 |
+
+**Result: failed, three out of three, always too early.** Likely reasons: the model's rain is too light and too early compared with what gauges measured (Valencia's heaviest rain fell from about 16:00); rain kept falling after the look time; and the delay while hillsides shed water into channels is not modelled. A number that says "already passed" while the flood is still coming is worse than no number, so the app shows the route and its length and no time.

@@ -26,6 +26,8 @@ interface Props {
   /** Rain total at each sample point for the window being shown. */
   dots: { at: LngLat; mm: number }[];
   wettestAt: LngLat | null;
+  /** The route water takes from the wettest spot to the pin, if known. */
+  route?: LngLat[] | null;
   dark: boolean;
   /** Called when the person taps the map. Omit to make the map read-only. */
   onPick?: (at: LngLat) => void;
@@ -35,7 +37,7 @@ maplibregl.setWorkerUrl(workerUrl);
 
 const empty = { type: 'FeatureCollection' as const, features: [] };
 
-export function MapView({ pin, watershed, dots, wettestAt, dark, onPick }: Props) {
+export function MapView({ pin, watershed, dots, wettestAt, route, dark, onPick }: Props) {
   const holder = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<maplibregl.Marker | null>(null);
@@ -69,6 +71,7 @@ export function MapView({ pin, watershed, dots, wettestAt, dark, onPick }: Props
       map.addSource('basin', { type: 'geojson', data: empty });
       map.addSource('dots', { type: 'geojson', data: empty });
       map.addSource('wettest', { type: 'geojson', data: empty });
+      map.addSource('route', { type: 'geojson', data: empty });
       map.addLayer({ id: 'basin-fill', type: 'fill', source: 'basin', paint: { 'fill-color': water, 'fill-opacity': 0.08 } });
       map.addLayer({ id: 'basin-line', type: 'line', source: 'basin', paint: { 'line-color': water, 'line-width': 2 } });
       map.addLayer({
@@ -82,6 +85,21 @@ export function MapView({ pin, watershed, dots, wettestAt, dark, onPick }: Props
           'circle-stroke-color': dark ? '#0D1418' : '#FFFFFF',
           'circle-stroke-width': 1,
         },
+      });
+      // The route is drawn over the dots: a pale band first, then a dark dashed line, so it reads on any background.
+      map.addLayer({
+        id: 'route-band',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': dark ? '#0D1418' : '#FFFFFF', 'line-width': 6, 'line-opacity': 0.85 },
+      });
+      map.addLayer({
+        id: 'route',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': dark ? '#F5F2EA' : '#16222B', 'line-width': 2.5, 'line-dasharray': [2, 1.5] },
       });
       map.addLayer({
         id: 'wettest',
@@ -144,6 +162,15 @@ export function MapView({ pin, watershed, dots, wettestAt, dark, onPick }: Props
       wettestAt ? { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: wettestAt } } : empty,
     );
   }, [dots, wettestAt, ready, dark]);
+
+  // The water's route from the wettest spot to the pin.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    (map.getSource('route') as maplibregl.GeoJSONSource | undefined)?.setData(
+      route && route.length > 1 ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route } } : empty,
+    );
+  }, [route, ready]);
 
   // Pin.
   useEffect(() => {

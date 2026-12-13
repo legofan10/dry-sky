@@ -20,6 +20,8 @@ Checked on Sat 12 Dec 2026. Three levels of confidence are used:
 | Official warnings (US) | US National Weather Service alerts API | Link to weather.gov |
 | Measured river levels (US) | NOAA National Water Prediction Service API | None; the section says no gauge was found |
 
+| The water's route to the pin | Global Watersheds flow-path API (`/app/flowpath_api`), same terrain data as the outline | No line is drawn; the text still explains the outline |
+
 All of these are free and need no key.
 
 ---
@@ -132,3 +134,8 @@ River flow from the GloFAS model, 5 km, daily values (Documented). Too coarse an
 - The watershed service's real capacity under many users.
 - MapLibre's licence text and the backup tile providers' terms.
 - Whether any model finer than 9 km covers South Asia, Africa or Latin America in Open-Meteo. This decides how useful the app is where most exposed people live, and must be stated honestly in the app.
+
+
+## Flow path (in the app since Sat 12 Dec, 6:20 PM PT)
+
+`https://mghydro.com/app/flowpath_api?lat=…&lng=…&precision=high` returns the river line from the nearest stream down to the sea as GeoJSON pieces (8 pieces and 17 KB from near Chiva; 180 KB for the 774 km from the upper Guadalupe to the Gulf, in under a second). The pieces are not in a promised order, so `src/core/route.ts` joins them end to end and cuts the line where it passes the pin's stream point. A point in the ocean gets HTTP 404. Asked once per wettest spot, only when at least 5 mm shows upstream, after a 0.6 second pause so a moving slider does not flood the volunteer-run server. Channel lengths come from a 90 m grid, so they are approximate.

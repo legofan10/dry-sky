@@ -38,6 +38,7 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 6. Replays use real archived model data, labelled as such, shown next to published gauge measurements.
 7. No predicted depth and no flood percentage (Sai asked; declined in D12 because it would be an invented number). In their place: "How unusual is this?" (a rank against about two years of the same model's archive for the basin), official US warnings at the pin and upstream, and measured levels from US river gauges inside the watershed.
 8. "Saved places" is a **watch list**: re-checked when the app opens and every 30 minutes while open. It is not a background alert and says so (D14).
+9. The app draws the water's **route** from the wettest spot to the pin and gives its channel length, but **no arrival time**: the estimate failed its replay test (D15, `npm run arrival-check`). Do not add a time without re-running that test and passing it.
 
 ## Development rules (Sai's words, keep verbatim)
 
@@ -95,6 +96,8 @@ Sai approved the plan on Sat 12 Dec 2026 at 4:18 PM PT (installable web app). Th
 | `npm test` | Runs the unit tests |
 | `npm run build` | Type-checks and builds the app into `dist/` |
 | `npm run replays` | Rebuilds the replay files from the real archives (needs network) |
+| `npm run false-alarms` | Re-runs the 664-day false-alarm check for the Paiporta basin (needs network) |
+| `npm run arrival-check` | Re-runs the flood-wave pace and arrival-time tests behind D15 (needs network) |
 
 In a sandbox that needs a proxy for Node's fetch, prefix network scripts with `NODE_USE_ENV_PROXY=1`.
 

@@ -21,7 +21,8 @@ Difficulty: S is under an hour, M is one to two hours, L is more.
 | # | Feature | Purpose | Size | Notes |
 |---|---|---|---|---|
 | C1 | **Rain dots on the map** | See where in the basin the rain fell | S | Same data as E3, drawn as coloured dots with a legend |
-| C2 | **Travel-time band** | "Water from there could take roughly 2 to 6 hours" | M | Channel distance ÷ speed range. Ships only if it matches the replay timings and the speed range has a source |
+| C2 | ~~Travel-time band~~ | "Water from there could take roughly 2 to 6 hours" | M | **Cut after testing (D15).** The rule was: ships only if it matches the replay timings. It did not, in any of the three |
+| C13 | **The water's route** | Answers "is that water heading for me?": dashed line from the wettest spot to the pin, and its length along the channel | S | Built Sat evening. Global Watersheds flow-path service. No arrival time |
 | C3 | **Replay: Texas 2025, with a time slider** | A second event in a second country; shows the average-versus-hotspot lesson | M | Kerrville and Comfort pins |
 | C4 | **Place search** | Faster than panning the map | S | Open-Meteo geocoding |
 | C5 | **Watch list** (was "Saved places") | Home, campsite, parents' house, re-checked each time the app opens and every half hour while open | S | Phone storage only. Not a background alert (D14) |

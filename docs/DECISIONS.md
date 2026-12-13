@@ -71,6 +71,16 @@ The honest answer to "how deep?" is a measurement. For pins in the US the app no
 
 Sai asked for "alerts based on your location". D10 still holds: true background alerts need a server. What a server-less app can do honestly: "Save this place" became "Watch this place", and the first screen re-checks up to 5 watched places when the app opens and every 30 minutes while it is open and visible, listing places with an official flood alert or upstream rain first. Claude first said "every ten minutes"; it is 30 because each check costs about 70 weather calls and the free tier allows 10,000 a day per device. The list says in plain words that it cannot alert while closed.
 
+## D15. Show the water's route and channel distance; no arrival time, because the estimate failed its test — Built, awaiting Sai's review (Sat 12 Dec 2026, about 6:20 PM PT)
+
+Sai asked (5:38 PM PT) whether the app could "calculate whether the rain will reach us" from the terrain. Two parts.
+
+**Will it reach you?** Yes by definition for any point inside the outline, and the app now says so and draws the route: when rain shows upstream, it asks the Global Watersheds flow-path service for the line from the wettest spot down to the pin and measures its length along the channel.
+
+**When?** Not shown. `FEATURES.md` C2 set the rule in advance: an arrival band ships only if it matches the replay timings. `scripts/arrival-check.ts` tested a time-shift estimate (each sample point's hourly rain delayed by channel distance over 1.5 to 3.5 m/s) at each replay's starting time. It was wrong three times out of three, each time too early: Paiporta 11:52 to 15:55 against water in the streets at 18:55; Kerrville 01:41 to 03:17 against flood stage at 05:45; Comfort 02:16 to 07:04 against flood stage at 09:20. Too early is the dangerous direction, because it reads as "already passed". So the feature stays cut and the app says why.
+
+What we could measure is shown "for scale" only: the 2025 Guadalupe flood wave moved 6.6 to 11.5 km/h between gauges (NWS times over our traced channel distances), in line with the 3 m/s typical of extreme European flash floods (Marchi and others, 2010). This closes open question Q4.
+
 ## Open questions
 
 | # | Question | Who | Needed by |
@@ -78,5 +88,5 @@ Sai asked for "alerts based on your location". D10 still holds: true background 
 | Q1 | Team name and school for the form | Sai | Sunday 8 AM |
 | Q2 | Keep the name "Dry Sky"? | Sai | Before the README |
 | Q3 | English only for version 1? | Sai | Before polish |
-| Q4 | Speed range for the travel-time band needs a citable source | Claude | Before that feature ships |
+| Q4 | ~~Speed range for the travel-time band needs a citable source~~ Closed by D15: a measured range and a published one were found, but the arrival estimate failed its replay test and is not shown | Claude | Done |
 | Q5 | Why the archived data returned nothing for the ERA5-Land model in our test | Claude | Low priority |
