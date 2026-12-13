@@ -49,3 +49,17 @@ export function ageText(ms: number): string {
   if (minutes < 60) return `${minutes} min ago`;
   return `${Math.round(minutes / 60)} h ago`;
 }
+
+const M_PER_FOOT = 0.3048;
+
+/** A river gauge level. Gauges in the US report feet; we show metres when the person chose metric. */
+export function stageText(feet: number, units: UnitSystem): string {
+  return units === 'imperial' ? `${feet.toFixed(1)} ft` : `${(feet * M_PER_FOOT).toFixed(2)} m`;
+}
+
+/** "up 2.1 ft", "down 0.3 ft" or "steady" for a change in gauge level. null when unknown. */
+export function changeText(feet: number | null | undefined, units: UnitSystem): string | null {
+  if (feet == null) return null;
+  if (Math.abs(feet) < 0.05) return 'steady';
+  return `${feet > 0 ? 'up' : 'down'} ${stageText(Math.abs(feet), units)}`;
+}

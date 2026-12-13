@@ -4,6 +4,12 @@ import type { ModelInfo } from './types.ts';
 export const WATERSHED_API = 'https://mghydro.com/app/watershed_api';
 export const FORECAST_API = 'https://api.open-meteo.com/v1/forecast';
 export const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
+/** Archive of past model runs, for "How unusual is this?". Same provider as the live rain. */
+export const HISTORY_API = 'https://historical-forecast-api.open-meteo.com/v1/forecast';
+/** Official alerts from the US National Weather Service. United States only. */
+export const ALERTS_API = 'https://api.weather.gov/alerts/active';
+/** Measured river levels from the US National Water Prediction Service. United States only. */
+export const GAUGES_API = 'https://api.water.noaa.gov/nwps/v1/gauges';
 export const MAP_STYLE_LIGHT = 'https://tiles.openfreemap.org/styles/positron';
 export const MAP_STYLE_DARK = 'https://tiles.openfreemap.org/styles/dark';
 
@@ -52,3 +58,17 @@ export const WORDING = {
   hotspotMinMm: 50,
   hotspotRatio: 5,
 };
+
+/** "How unusual is this?": how many days of archive we ask for, at how many points, and how long we keep it. */
+export const HISTORY_DAYS = 730;
+export const HISTORY_POINTS = 6;
+export const HISTORY_CACHE_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** River gauges: how many to show, how near a gauge outside the basin must be, how old a reading may be. */
+export const GAUGE_MAX = 3;
+export const GAUGE_NEAR_KM = 10;
+export const GAUGE_STALE_MS = 6 * 60 * 60 * 1000;
+
+/** Watch list: how many places are re-checked, and how often while the app stays open. */
+export const WATCH_MAX = 5;
+export const WATCH_EVERY_MS = 30 * 60 * 1000;
