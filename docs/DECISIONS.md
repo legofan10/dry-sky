@@ -137,6 +137,8 @@ Amended at about 8:35 PM PT: Sai asked for a voice-over with full, natural sente
 
 Amended at about 8:45 PM PT: Sai read that script in 100 seconds and asked for a longer one. It now has 315 words, sized to Sai's speaking pace for each scene. New lines: why the rain upstream matters, the result of the two-year comparison as shown on screen (the last day wetter than nine days out of ten, 684 of 730), the US warnings and gauges, and what was searched before saying no public tool was found. The video stays under two minutes, so the voice is cut at its pauses and each sentence is started on its own moment in the film.
 
+Amended at about 9:00 PM PT: Sai asked for the forecast and the other features to be shown, for the light and dark look to be named as style only, and for no subtitles. A fifth take was recorded at about 8:53 PM PT (1 min 59.5 s, all live): it adds the "Next 24 h" forecast and the rain-by-hour chart at Sammamish and the light/dark switch in the menu, and the other scenes were tightened to make room. After the forecast tab is chosen it stays chosen, so Ubud and Skokomish are shown as forecasts. The script has 314 words in 32 sentences, each timed to the thing it describes; the lines that quote numbers (21 and 43 mm at Sammamish, "nine days out of ten" at Ubud) are taken from this take. The recorder now notes the second of each on-screen event (`marks` in its output) and makes the read-along version only when asked (`READ_ALONG=1`). Still left out for time: the Texas replays, the units switch, Share and the "Last 24 h" tab.
+
 ## Open questions
 
 | # | Question | Who | Needed by |

@@ -32,40 +32,40 @@ const FRAMES = `${OUT}/frames`;
 rmSync(FRAMES, { recursive: true, force: true });
 mkdirSync(FRAMES, { recursive: true });
 
-/** The voice-over, sentence by sentence: [second it starts, second it ends, the words]. */
+/** The voice-over, sentence by sentence: [second it starts, second it ends, the words]. Each sentence starts on the thing it describes. */
 const WORDS = [
-  [0.5, 1.9, 'This is Dry Sky.'],
-  [1.9, 6.3, 'A flash flood can arrive where it is not raining, because the rain fell upstream.'],
-  [6.3, 8.6, 'Your forecast shows the rain where you are.'],
-  [8.6, 12.0, 'Dry Sky shows the rain falling on the land that drains to you.'],
-  [12.5, 17.3, 'In October 2024, floods in Spain killed 241 people.'],
-  [17.5, 25.3, 'That evening, observers wrote that it was not raining in Paiporta, but water was arriving from further up.'],
-  [25.7, 30.5, "This outline is Paiporta's watershed, the land that drains to the town."],
-  [30.5, 33.6, 'The dashed line is the route the water takes.'],
-  [33.6, 39.2, 'By 5 pm, the town had 20 millimetres of rain. Upstream, there were 256.'],
-  [39.2, 41.8, 'The label says to take this seriously.'],
-  [42.2, 45.3, 'The label already said so at noon.'],
-  [45.5, 50.3, 'The official phone alert came at 8:11 that night, eight hours later.'],
-  [50.7, 54.0, 'Dry Sky also works live, for any place on Earth.'],
-  [54.0, 59.8, `I tap Use my location, and it draws the watershed for my town, ${HERE.name}.`],
-  [62.6, 65.0, 'I can search for any place in the world.'],
-  [65.0, 66.8, `This is ${FAR.spoken}.`],
-  [66.8, 70.2, 'Right now, there is more rain upstream than at the pin.'],
-  [70.6, 72.0, 'Is that unusual?'],
-  [72.0, 74.5, 'Dry Sky ranks it against the last two years.'],
-  [74.5, 77.3, 'The last day was wetter than nine days out of ten.'],
-  [77.6, 80.5, 'I can save places, like in a weather app.'],
-  [80.6, 85.3, 'The Skokomish River, here in Washington, has a real flood watch today.'],
-  [86.2, 88.6, 'I tap Watch to add it to my list.'],
-  [88.8, 93.8, 'In the US, it also shows official warnings and river gauges upstream.'],
-  [93.9, 95.8, 'The app sends me an alert.'],
-  [95.9, 99.7, 'It rechecks my places every half hour while it is open.'],
-  [99.9, 103.6, 'Dry Sky shows rain, not floods, and it never says you are safe.'],
-  [103.8, 105.2, 'Who else works on this?'],
-  [105.2, 109.4, 'WMO flash flood guidance is built for forecasters.'],
-  [109.4, 112.0, 'Google Flood Hub mainly covers rivers.'],
-  [112.0, 118.0, 'We searched app stores, GitHub and Product Hunt, and found no public tool for the rain upstream of you.'],
-  [118.0, 119.5, 'Now anyone can look.'],
+  [0.6, 1.8, 'This is Dry Sky.'],
+  [1.8, 6.6, 'A flash flood can arrive where it is not raining, because the rain fell upstream.'],
+  [6.6, 10.7, 'Dry Sky shows the rain falling on the land that drains to you.'],
+  [10.9, 15.6, 'In October 2024, floods in Spain killed 241 people.'],
+  [15.6, 23.2, 'That evening, observers wrote that it was not raining in Paiporta, but water was arriving from further up.'],
+  [23.2, 27.6, "This outline is Paiporta's watershed, the land that drains to the town."],
+  [27.6, 30.7, 'The dashed line is the route the water takes.'],
+  [31.0, 34.9, 'By 5 pm, the town had 20 millimetres of rain.'],
+  [34.9, 37.3, 'Upstream, there were 256.'],
+  [37.3, 40.4, 'The label says to take this seriously.'],
+  [40.4, 42.9, 'The label already said so at noon.'],
+  [42.9, 47.3, 'The phone alert came at 8:11 that night, eight hours later.'],
+  [47.3, 48.9, 'Dry Sky also works live.'],
+  [48.9, 54.8, `I tap Use my location, and it draws the watershed for my town, ${HERE.name}.`],
+  [54.8, 60.8, 'It is dry now, but the forecast shows 21 millimetres here and 43 upstream.'],
+  [60.8, 63.6, 'I can search for any place on Earth.'],
+  [65.4, 67.3, `This is ${FAR.spoken}.`],
+  [67.3, 70.7, 'The forecast shows more rain upstream than at the pin.'],
+  [70.7, 73.3, 'Dry Sky ranks that against the last two years.'],
+  [73.3, 76.7, 'The last day here was wetter than nine days out of ten.'],
+  [76.7, 79.6, 'I can save places, like in a weather app.'],
+  [79.6, 84.2, 'The Skokomish River, here in Washington, has a real flood watch today.'],
+  [84.2, 86.6, 'I tap Watch to add it to my list.'],
+  [86.6, 91.7, 'For US places, it also shows official warnings and river gauges.'],
+  [91.7, 93.6, 'The app sends me an alert.'],
+  [93.6, 97.6, 'It rechecks my places every half hour while it is open.'],
+  [97.6, 101.4, 'There is a light and a dark look, which is only style.'],
+  [102.0, 106.0, 'Dry Sky shows rain, not floods, and it never says you are safe.'],
+  [106.0, 110.1, 'WMO flash flood guidance is built for forecasters.'],
+  [110.1, 112.7, 'Google Flood Hub mainly covers rivers.'],
+  [112.7, 117.8, 'We searched app stores, GitHub and Product Hunt, and found no public tool for upstream rain.'],
+  [117.8, 119.4, 'Now anyone can look.'],
 ];
 
 // A fixed seed, so two recordings move the pointer the same way.
@@ -264,6 +264,9 @@ async function startRecording() {
 const clock = () => (Date.now() - began) / 1000;
 const stamp = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const scenes = [];
+const marks = {};
+/** Note the second at which something happens on screen, so the voice can be placed on it. */
+const mark = (name) => { marks[name] = Number(clock().toFixed(2)); };
 /** Wait until the recording is `s` seconds old, then start the next scene. */
 async function scene(s, name) {
   const late = clock() - s;
@@ -282,24 +285,24 @@ await startRecording();
 
 // 1. The idea.
 await scene(0, 'Intro: the idea');
-await sleep(2400);
-await pointAt(page.locator('.intro-picture'), { fx: 0.46, fy: 0.25, slow: 1.3 });
 await sleep(2000);
+await pointAt(page.locator('.intro-picture'), { fx: 0.46, fy: 0.25, slow: 1.3 });
+await sleep(1700);
 await pointAt(page.locator('.intro-picture'), { fx: 0.75, fy: 0.84, slow: 1.5 });
-await sleep(2400);
+await sleep(1900);
 await pointAt(page.getByRole('button', { name: /Show me a real flood/ }), { slow: 1.2 });
-while (clock() < 11.3) await sleep(20);
+while (clock() < 9.8) await sleep(20);
 await press();
 
 // 2. Valencia.
-await scene(12, 'Valencia, 29 October 2024');
+await scene(10.5, 'Valencia, 29 October 2024');
 await page.getByTestId('level').waitFor();
 const pin = page.locator('.maplibregl-marker');
-await sleep(4000);
+await sleep(3500);
 await pointAt(pin, { slow: 1.4 });
 
 // 3. The watershed, the route, the numbers, the label.
-await scene(25.5, 'Watershed, route, three numbers, label');
+await scene(23, 'Watershed, route, three numbers, label');
 await follow([[1120, 330], [900, 235], [640, 225], [470, 215]], 560);
 await sleep(500);
 await follow([[1236, 453]], 900);
@@ -308,13 +311,15 @@ await follow([[1100, 428], [1040, 372], [940, 357], [850, 292], [720, 345], [640
 await sleep(900);
 const stats = page.locator('[data-testid="trio"] > *');
 await pointAt(stats.nth(0), { fy: 0.35 });
+mark('numbers');
 await sleep(1100);
 await pointAt(stats.nth(2), { fy: 0.3 });
 await sleep(1900);
 await pointAt(page.getByTestId('level'), { fx: 0.6 });
+mark('label');
 
 // 4. Back in time.
-await scene(42, 'Back to noon; the timeline');
+await scene(39, 'Back to noon; the timeline');
 const slider = page.locator('#replay-time');
 const range = await slider.evaluate((el) => {
   const r = el.getBoundingClientRect();
@@ -328,8 +333,9 @@ await sleep(150);
 await stroke(thumbX(range.value - 5), range.y + between(-2, 2), 1900);
 await sleep(200);
 await page.mouse.up();
+mark('noon');
 console.log(`       clock now ${await page.getByTestId('replay-clock').textContent()}, label ${await page.getByTestId('level').textContent()}`);
-await sleep(1300);
+await sleep(1000);
 await scrollTo(page.getByRole('heading', { name: 'What happened, and when' }), 96, 1300);
 
 // 5. Live, where you are.
@@ -343,69 +349,101 @@ const search = async (text) => {
   }
   await click(page.locator('.panel .list .item').first());
   const asked = clock();
+  // The last place's answer stays on screen for a moment; wait for it to go before waiting for the new one.
+  await page.getByTestId('level').waitFor({ state: 'detached', timeout: 4000 }).catch(() => undefined);
   await page.getByTestId('sentence').waitFor({ timeout: 40000 });
   await page.getByTestId('level').waitFor({ timeout: 40000 });
   console.log(`       ${text}: asked at ${asked.toFixed(1)} s, answered after ${(clock() - asked).toFixed(1)} s`);
 };
-await scene(50.5, `Use my location (${HERE.name})`);
+await scene(46.5, `Use my location (${HERE.name}); the forecast`);
 await click(page.getByRole('link', { name: 'Dry Sky, back to the start' }));
 await click(page.locator('.sheet').getByRole('button', { name: 'Use my location' }));
+mark('useMyLocation');
 await page.getByTestId('sentence').waitFor({ timeout: 40000 });
 await page.getByTestId('level').waitFor({ timeout: 40000 });
-await sleep(1000);
+mark('hereAnswer');
+await sleep(600);
 await pointAt(page.getByTestId('level'), { fx: 0.6 });
 console.log(`       ${await line()}`);
+await sleep(700);
+// The forecast: the same three numbers for the next 24 hours, and the rain hour by hour.
+await click(page.getByRole('tab', { name: 'Next 24 h' }));
+mark('forecast');
+await sleep(500);
+await pointAt(page.locator('[data-testid="trio"] > *').nth(2), { fy: 0.3 });
+console.log(`       next 24 h: ${await line()}`);
+await sleep(900);
+await scrollTo(page.getByRole('heading', { name: 'Rain by hour' }), 330, 1000);
+mark('rainByHour');
 
 // 6. Anywhere else: rain upstream, and how unusual it is.
-await scene(60, `Search: ${FAR.spoken}; how unusual is this?`);
+await scene(59.8, `Search: ${FAR.spoken}; how unusual is this?`);
 await search(FAR.search);
+mark('farAnswer');
 await pointAt(page.locator('[data-testid="trio"] > *').nth(2), { fy: 0.3 });
 console.log(`       ${await line()}`);
-await sleep(1500);
+await sleep(500);
 await scrollTo(page.getByRole('heading', { name: 'How unusual is this?' }), 110, 1200);
 await click(page.getByRole('button', { name: 'Compare with the last two years' }));
+mark('compare');
 const compared = clock();
 await page.getByTestId('unusual').getByText(/days on record/).first().waitFor({ timeout: 60000 });
+mark('compared');
 console.log(`       two-year comparison: asked at ${compared.toFixed(1)} s, answered after ${(clock() - compared).toFixed(1)} s`);
 console.log(`       ${(await page.getByTestId('unusual').innerText()).replace(/\n/g, ' ').slice(0, 300)}`);
 
 // 7. A place with a real official watch; watch it, and the app raises the alert.
-await scene(76.5, `Add a place: ${PLACE}; the alert; the places list`);
+await scene(73.6, `Add a place: ${PLACE}; the alert; the places list`);
 await search(PLACE);
+mark('placeAnswer');
 await pointAt(page.getByTestId('level'), { fx: 0.6 });
 console.log(`       ${await line()}`);
-await sleep(1200);
+await sleep(300);
 await scrollTo(page.getByRole('button', { name: 'Watch this place' }), 430, 1100);
 await click(page.getByRole('button', { name: 'Watch this place' }));
+mark('watch');
 await sleep(400);
 await scrollTo(page.getByTestId('official'), 100, 1200);
 await pointAt(page.getByTestId('official'), { fx: 0.4, fy: 0.12 });
+mark('official');
 console.log(`       ${(await page.getByTestId('official').innerText()).replace(/\n/g, ' ').slice(0, 420)}`);
 const band = page.getByTestId('news');
 await band.waitFor({ timeout: 25000 });
+mark('alert');
 console.log(`       band at ${stamp(clock())}: ${(await band.innerText()).replace(/\n/g, ' ')}`);
-await sleep(600);
+await sleep(300);
 await pointAt(band, { fx: 0.35 });
-await sleep(1100);
+await sleep(800);
 await click(page.getByRole('link', { name: 'Dry Sky, back to the start' }));
 await page.getByTestId('watchlist').waitFor();
+mark('places');
 console.log(`       ${(await page.getByTestId('watchlist').innerText()).replace(/\n/g, ' ').slice(0, 300)}`);
 // The panel keeps its place when the screen changes; roll it back to the top of the list.
 await pointAt(page.getByTestId('watchlist'), { fx: 0.3, fy: 0.3 });
 await scrollBy(-500, 600);
 
 // 8. Limits, and who else works on this.
-await scene(99, 'What it cannot do; who else works on this');
+await scene(95.2, 'The menu: a light or a dark look');
 await click(page.getByRole('button', { name: 'Menu' }));
-await sleep(400);
+await sleep(300);
 await pointAt(page.locator('.panel'), { fy: 0.45 });
-await scrollTo(page.getByRole('button', { name: /How this works, data and limits/ }), 440, 900);
+await scrollTo(page.getByRole('tab', { name: 'Dark' }), 330, 600);
+await click(page.getByRole('tab', { name: 'Dark' }));
+mark('dark');
+await sleep(1000);
+await click(page.getByRole('tab', { name: 'Light', exact: true }));
+mark('light');
+await sleep(200);
+
+await scene(101.6, 'What it cannot do; who else works on this');
 await click(page.getByRole('button', { name: /How this works, data and limits/ }));
 await page.getByRole('heading', { name: 'How Dry Sky works' }).waitFor();
 await moveTo(980 + between(-20, 20), 420 + between(-20, 20));
-await scrollTo(page.getByRole('heading', { name: 'What it cannot do' }), 70, 1500);
-while (clock() < 105.0) await sleep(20);
-await scrollTo(page.getByRole('heading', { name: 'Who else works on this problem' }), 70, 2200);
+await scrollTo(page.getByRole('heading', { name: 'What it cannot do' }), 70, 1100);
+mark('limits');
+while (clock() < 105.6) await sleep(20);
+await scrollTo(page.getByRole('heading', { name: 'Who else works on this problem' }), 70, 1700);
+mark('whoElse');
 await scene(119.4, 'End');
 await sleep(100);
 
@@ -426,11 +464,13 @@ execFileSync('ffmpeg', [
   '-vf', 'fps=30,scale=1920:1080:flags=lanczos,format=yuv420p',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-movflags', '+faststart', `${OUT}/dry-sky-demo.mp4`,
 ]);
-writeFileSync(`${OUT}/scenes.json`, JSON.stringify({ seconds: total, frames: frames.length, scenes, errors }, null, 2));
+writeFileSync(`${OUT}/scenes.json`, JSON.stringify({ seconds: total, frames: frames.length, scenes, marks, errors }, null, 2));
 console.log(`\n${frames.length} frames, ${total.toFixed(1)} s, ${errors.length} console errors`);
+console.log(JSON.stringify(marks));
 errors.forEach((e) => console.log(`  ${e}`));
 }
 
+if (process.env.CAPTIONS_ONLY || process.env.READ_ALONG) {
 // ---- the read-along version: the same film at nine tenths size, with the words to say underneath ----
 const FONT = process.env.FONT ?? '/usr/share/fonts/opentype/inter/Inter-Medium.otf';
 const wrap = (text, width = 78) => {
@@ -459,4 +499,6 @@ execFileSync('ffmpeg', [
   '-y', '-loglevel', 'error', '-i', `${OUT}/dry-sky-demo.mp4`, '-filter_complex_script', `${OUT}/captions.filter`, '-map', '[out]',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-movflags', '+faststart', `${OUT}/dry-sky-demo-read-along.mp4`,
 ]);
+console.log(`${OUT}/dry-sky-demo-read-along.mp4`);
+}
 console.log(`${OUT}/dry-sky-demo.mp4`);
