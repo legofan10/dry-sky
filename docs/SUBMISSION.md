@@ -43,7 +43,7 @@ Yours to add after you record your voice. The video files are in the project's s
 - `dry-sky-demo-read-along.mp4`: the demo with your lines shown underneath, each for as long as you have to say it. **Use this one.** Reading the words as they appear keeps you in time, and the words also help a judge who watches with the sound off.
 - `dry-sky-demo-clean.mp4`: the same demo with no words on it, in case you prefer it.
 
-Both are 1 minute 58 seconds. They are a recording of the real app with live data; `tests/e2e/demo-video.mjs` made them.
+Both are 1 minute 59 seconds. They are a recording of the real app with live data; `tests/e2e/demo-video.mjs` made them.
 
 **Adding your voice on the Mac (iMovie, free, already installed on most Macs):**
 
@@ -56,20 +56,25 @@ Both are 1 minute 58 seconds. They are a recording of the real app with live dat
 
 **Getting the link (YouTube):** go to youtube.com, click **Create**, **Upload video**, choose the exported file, pick "No, it's not made for kids", and on the Visibility step choose **Unlisted**. Copy the link it gives you. Open that link in a private window to check that it plays without signing in.
 
-### What to say (251 words)
+### What to say (236 words)
 
 | From | On screen | Say |
 |---|---|---|
-| 0:00 | The intro screen | "This is Dry Sky. A flash flood can arrive where it is not raining. Weather apps show the rain falling on you. Dry Sky shows the rain on the land that drains to you." |
-| 0:15 | Valencia replay opens; the pointer rests on Paiporta | "On the 29th of October 2024, floods killed 241 people in Spain. Forty-five of them were in one town, Paiporta. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
-| 0:32 | Pointer goes round the outline, up the dashed line, then to the numbers and the label | "This outline is Paiporta's watershed: all the land whose rain runs down to the town. The dashed line is the route that water takes. By 5 pm the weather model showed 20 millimetres on the town, but 256 at the wettest spot upstream. The label says: take this seriously." |
-| 0:53 | The time slider is dragged back to 12:00, then the timeline | "Go back in time: at noon, the label was already at its top step. Water reached the streets at 6:55 pm. The phone alert came at 8:11." |
-| 1:06 | "What was actually measured" | "We show the limits too: a real gauge measured 771 millimetres, far more than the model." |
-| 1:14 | Search for Petropolis, live result, forecast, Watch this place, the places list | "It works live, anywhere. This is Petrópolis in Brazil, right now. Its watershed, the last six hours of rain, and the forecast. I can keep a list of places, like a weather app, and it rechecks them every half hour while it is open." |
-| 1:36 | Menu, "How this works", "What it cannot do" | "Dry Sky shows rain, not floods, and never says you are safe." |
-| 1:44 | "Who else works on this problem" | "Who else works on this? The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers. We found no public tool that shows the rain upstream of you." |
+| 0:00 | The intro screen | "This is Dry Sky. A flash flood can arrive where it is not raining. Dry Sky shows the rain on the land that drains to you." |
+| 0:13 | Valencia replay opens; the pointer rests on Paiporta | "In October 2024, floods killed 241 people in Spain. That evening, observers wrote: it is not raining in Paiporta, but the water is reaching them from further up." |
+| 0:27 | Pointer goes round the outline, up the dashed line, then to the numbers and the label | "This outline is Paiporta's watershed: the land whose rain runs down to the town. The dashed line is the water's route. By 5 pm: 20 millimetres on the town, 256 upstream. The label says: take this seriously." |
+| 0:44 | The time slider is dragged back to 12:00, then the timeline | "At noon, the label was already at its top step. The phone alert came at 8:11 that night." |
+| 0:53 | Start screen, "Use my location", live result | "It works live, anywhere. Tap Use my location, and it draws your watershed and reads today's rain. For this recording, the browser is placed in Bali." |
+| 1:05 | "How unusual is this?", Compare with the last two years | "How unusual is that rain? It ranks it against two years of records for the same watershed." |
+| 1:14 | Search for London, Watch this place, the places list | "Add places, like in a weather app. This is London, with the whole Thames valley above it. Tap Watch, and the list shows each place with its label. It rechecks them every half hour, and alerts you, while the app is open." |
+| 1:37 | Menu, "How this works", "What it cannot do" | "Dry Sky shows rain, not floods, and never says you are safe." |
+| 1:45 | "Who else works on this problem" | "Who else works on this? The WMO's flash flood guidance is for forecasters. Google Flood Hub forecasts rivers. We found no public tool that shows the rain upstream of you." |
 
-Tips: speak a little slower than feels natural, and pause after each number. Petrópolis is said "peh-TROH-po-lis". The live numbers for Petrópolis were real at the moment of recording, so the script does not read them out.
+Tips: speak a little slower than feels natural, and pause after each number. Paiporta is said "pie-POR-ta". The live numbers for Bali and London were real at the moment of recording, so the script does not read them out.
+
+**About "Use my location" in the video.** The recording is made on a cloud computer, which has no location of its own, and a public video should not show where you live. So the recording browser is told it is in Ubud, Bali, where it was raining, and the video says so in words. Everything shown for that spot is the app's real, live answer.
+
+**What is not in the video, and why.** Two minutes is the limit, so the video shows the core path. Left out: official US warnings and US river gauges (the recording computer cannot reach those two services, and a recorded answer must never be shown as live), the two Texas replays, the light and dark switch, and the forecast tab. Judges can try all of them in the app.
 
 ## 6. URL to your application
 
